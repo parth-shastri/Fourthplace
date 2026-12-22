@@ -1,10 +1,11 @@
 import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SiInstagram } from "@icons-pack/react-simple-icons";
 import { Button } from "@/components/ui/button";
 import GalleryMasonry from "@/components/GalleryMasonry";
 const Sketchbook = lazy(() => import("@/components/Sketchbook"));
+const SpinWheel = lazy(() => import("@/components/SpinWheel"));
 import { site } from "@/lib/site";
 export default function Home() {
   return (
@@ -37,9 +38,9 @@ export default function Home() {
               variant="outline"
               className="border-white/50 bg-white/10 text-white backdrop-blur-xl hover:bg-white/20 hover:text-white"
             >
-              <Link to="/location">
-                <MapPin />
-                Find us
+              <Link to="/spin">
+                Spin for a treat
+                <ArrowUpRight />
               </Link>
             </Button>
           </div>
@@ -72,11 +73,15 @@ export default function Home() {
           </Button>
         </div>
       </section>
-      <section className="border-y border-border bg-[#eaf0e6]">
+      <section className="favorites-room">
         <div className="page-width py-14">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <h2 className="section-heading">A few favorites.</h2>
-            <Button asChild variant="outline">
+            <Button
+              asChild
+              variant="outline"
+              className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+            >
               <Link to="/menu">
                 The full menu
                 <ArrowUpRight />
@@ -86,33 +91,84 @@ export default function Home() {
           <div className="grid gap-6 md:grid-cols-3">
             {[
               [
-                "Coconut Cloud Americano",
-                "Coconut water, espresso, and cold foam.",
+                "Cheesy Loaded Fries",
+                "Crisp fries with melted cheese and cheese sauce.",
                 179,
+                "/assets/photos/cheese-fries.jpg",
               ],
               [
-                "Double Chicken OG Smash",
-                "Two chicken patties, double cheese, and caramelized onions.",
-                279,
+                "Classic Salted Fries",
+                "Golden fries with sea salt.",
+                119,
+                "/assets/photos/peri-peri-fries.jpg",
               ],
               [
-                "Hot Chocolate Fudge Sundae",
-                "A warm brownie, vanilla ice cream, and hot fudge.",
-                179,
+                "Canvas Painting",
+                "Start with a small canvas, or go a little bigger.",
+                249,
+                "/assets/photos/art-table.jpg",
               ],
-            ].map(([name, text, price]) => (
-              <div key={name} className="border-t border-[#a9bda7] pt-5">
+            ].map(([name, text, price, image]) => (
+              <div key={name}>
+                <Link
+                  to="/menu"
+                  className="mb-5 block overflow-hidden rounded-xl"
+                >
+                  <img
+                    src={image}
+                    alt={name}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                </Link>
                 <div className="flex items-start justify-between gap-5">
                   <h3 className="text-2xl">{name}</h3>
                   <span className="numeric shrink-0">₹{price}</span>
                 </div>
-                <p className="mt-3 text-muted-foreground">{text}</p>
+                <p className="mt-3 text-white/80">{text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
       <GalleryMasonry />
+      <section className="page-width pb-16">
+        <div className="spin-room grid items-center gap-10 rounded-2xl p-6 md:grid-cols-[1.2fr_1fr] md:p-12">
+          <div>
+            <h2 className="section-heading">
+              Leave a little
+              <br />
+              to chance.
+            </h2>
+            <p className="mt-5 max-w-md text-lg text-white/85">
+              A coffee, a discount, or something from the specials. Register and
+              see where the wheel stops.
+            </p>
+            <p className="mt-4 text-sm text-white/70">
+              One spin per website account. Your coupons stay in your wallet.
+            </p>
+            <Button
+              asChild
+              className="mt-7 bg-brand-lime text-brand-forest hover:bg-white"
+            >
+              <Link to="/spin">
+                Spin for a treat <ArrowUpRight />
+              </Link>
+            </Button>
+          </div>
+          <div className="spin-board rounded-2xl p-6">
+            <Suspense
+              fallback={
+                <div className="h-72" role="status">
+                  Loading the wheel…
+                </div>
+              }
+            >
+              <SpinWheel preview />
+            </Suspense>
+          </div>
+        </div>
+      </section>
       <div id="sketchbook">
         <Suspense
           fallback={

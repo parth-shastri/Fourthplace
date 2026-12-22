@@ -4,7 +4,7 @@
 
 The logo used geometric letters, but the website used italic Fraunces headings and Sora body text. The interface also used grain, cursor decoration, a fixed introduction, and repeated decorative labels.
 
-The menu repeated one café photograph across unrelated dishes. Its descriptions and categories did not match the supplied menu. The API proxy also removed a prefix that the menu endpoint required.
+Some original menu records used photographs of other items. Their descriptions and categories did not match the supplied menu. The API proxy also removed a prefix that the menu endpoint required.
 
 The sketchbook lacked undo, redo, persistent storage, and download controls. Its toolbar and drawing behavior used custom code.
 
@@ -19,6 +19,10 @@ shadcn/ui supplies controls, dialogs, sheets, tabs, tables, tooltips, and notifi
 Application code composes these components and connects them to the APIs. The interface does not replace library keyboard or focus behavior with custom controls.
 
 The build loads public pages, the sketchbook, and administration screens in separate bundles. Fonts use local files.
+
+The public website uses the original forest, moss, and sage greens. The navigation includes Spin and Guestbook. The spin page shows its wheel before sign-in. The registration page returns guests to the wheel when they arrive from that page.
+
+The preview includes copies of the original public gallery and menu photos. `photo-sources.json` records their public URLs. API gallery records replace the default gallery. Uploaded menu photos take priority over bundled photos. The menu import preserves existing uploaded photos.
 
 ## Menu source and import
 
@@ -53,6 +57,8 @@ All 57 backend tests pass. The tests include existing database updates, menu his
 The production frontend builds successfully. The dependency audit reports no known frontend vulnerabilities. Ruff reports no findings in the new loyalty service and tests.
 
 Browser checks cover desktop and 390-pixel mobile layouts. They include menu search, printed pages, menu edits, staff navigation, purchases, and redemptions.
+
+The restored spin flow returns a signed-in guest to the wheel. The preview spin matches its result and saves the coupon in the wallet. The sign-out control clears the website session.
 
 The browser checks use card IDs. A physical NFC reader still needs a hardware check.
 

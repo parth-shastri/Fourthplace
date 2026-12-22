@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { Menu, ArrowUpRight, MapPin, Phone } from "lucide-react";
+import { Menu, ArrowUpRight, MapPin, Phone, LogOut } from "lucide-react";
 import { SiInstagram, SiWhatsapp } from "@icons-pack/react-simple-icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,12 +16,14 @@ import { useAuth } from "../auth.jsx";
 const links = [
   ["/menu", "Menu"],
   ["/about", "Our story"],
+  ["/spin", "Spin"],
   ["/#sketchbook", "Sketchbook"],
+  ["/feedback", "Guestbook"],
   ["/location", "Find us"],
 ];
 export default function Layout() {
   const [open, setOpen] = useState(false);
-  const { customer } = useAuth();
+  const { customer, logoutCustomer } = useAuth();
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -31,7 +33,7 @@ export default function Layout() {
         <div className="page-width flex min-h-22 items-center justify-between gap-5">
           <Link to="/" aria-label="Fourth Place home">
             <img
-              src="/assets/fourthplace-logo-day.png"
+              src="/assets/fourthplace-logo-night.png"
               alt="Fourth Place"
               className="w-40 sm:w-48"
               width="512"
@@ -39,7 +41,7 @@ export default function Layout() {
             />
           </Link>
           <nav
-            className="hidden items-center gap-7 md:flex"
+            className="hidden items-center gap-5 lg:flex"
             aria-label="Main navigation"
           >
             {links.map(([to, label]) =>
@@ -55,18 +57,33 @@ export default function Layout() {
             )}
           </nav>
           <div className="flex items-center gap-2">
-            <Button asChild variant="outline" className="hidden sm:inline-flex">
+            <Button
+              asChild
+              variant="outline"
+              className="header-join hidden sm:inline-flex"
+            >
               <Link to={customer ? "/wallet" : "/register"}>
                 {customer ? "Your wallet" : "Become a regular"}
                 <ArrowUpRight />
               </Link>
             </Button>
+            {customer && (
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Sign out"
+                onClick={logoutCustomer}
+                className="hidden text-white hover:bg-white/10 hover:text-white sm:inline-flex"
+              >
+                <LogOut />
+              </Button>
+            )}
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <Button
                   size="icon"
                   variant="ghost"
-                  className="md:hidden"
+                  className="text-white lg:hidden"
                   aria-label="Open navigation"
                 >
                   <Menu />
@@ -100,6 +117,18 @@ export default function Layout() {
                       <Link to={to}>{label}</Link>
                     </Button>
                   ))}
+                  {customer && (
+                    <Button
+                      variant="ghost"
+                      className="justify-start"
+                      onClick={() => {
+                        logoutCustomer();
+                        setOpen(false);
+                      }}
+                    >
+                      Sign out <LogOut />
+                    </Button>
+                  )}
                 </nav>
               </SheetContent>
             </Sheet>
@@ -109,11 +138,11 @@ export default function Layout() {
       <main id="main-content">
         <Outlet />
       </main>
-      <footer className="mt-20 border-t border-border bg-[#edf1e9]">
+      <footer className="public-footer mt-20">
         <div className="page-width grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
           <div>
             <img
-              src="/assets/fourthplace-logo-day.png"
+              src="/assets/fourthplace-logo-night.png"
               alt="Fourth Place"
               className="w-52"
               width="512"

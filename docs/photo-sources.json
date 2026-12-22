@@ -1,0 +1,56 @@
+[
+  {
+    "asset": "frontend/public/assets/photos/art-table.jpg",
+    "source": "https://ytzedxfunihunhqzkxni.supabase.co/storage/v1/object/public/fourthplace-uploads/a83947086f3b40da87c72fc1560ae262.jpg",
+    "source_page": "https://www.fourthplace.cafe/",
+    "source_title": "OUR STUFF UR ART"
+  },
+  {
+    "asset": "frontend/public/assets/photos/painting-together.jpg",
+    "source": "https://ytzedxfunihunhqzkxni.supabase.co/storage/v1/object/public/fourthplace-uploads/60f7fe42f14f4efc9969d328d638dee9.jpg",
+    "source_page": "https://www.fourthplace.cafe/",
+    "source_title": "PAINT UR IDEAS"
+  },
+  {
+    "asset": "frontend/public/assets/photos/cafe-moments.webp",
+    "source": "https://ytzedxfunihunhqzkxni.supabase.co/storage/v1/object/public/fourthplace-uploads/a1a4acb825024a7b9e59b4b68cafdca3.webp",
+    "source_page": "https://www.fourthplace.cafe/",
+    "source_title": ""
+  },
+  {
+    "asset": "frontend/public/assets/photos/art-collection.jpg",
+    "source": "https://ytzedxfunihunhqzkxni.supabase.co/storage/v1/object/public/fourthplace-uploads/5266c80097584c2eb1288d406a974af1.jpg",
+    "source_page": "https://www.fourthplace.cafe/",
+    "source_title": "OUT COLLECTION"
+  },
+  {
+    "asset": "frontend/public/assets/photos/creative-workshop.jpg",
+    "source": "https://ytzedxfunihunhqzkxni.supabase.co/storage/v1/object/public/fourthplace-uploads/b5672b969789423890f81c9f4a3b7db1.jpg",
+    "source_page": "https://www.fourthplace.cafe/",
+    "source_title": "Creativity"
+  },
+  {
+    "asset": "frontend/public/assets/photos/peri-peri-fries.jpg",
+    "source": "https://ytzedxfunihunhqzkxni.supabase.co/storage/v1/object/public/fourthplace-uploads/0a68084ef71b463b8be265b2ee7291c3.jpg",
+    "source_page": "https://www.fourthplace.cafe/",
+    "source_title": "Ochre Dust (Peri-Peri Fries)"
+  },
+  {
+    "asset": "frontend/public/assets/photos/cheese-fries.jpg",
+    "source": "https://ytzedxfunihunhqzkxni.supabase.co/storage/v1/object/public/fourthplace-uploads/0ec122c301dc438a989eff700a5113e8.jpg",
+    "source_page": "https://www.fourthplace.cafe/",
+    "source_title": "Molten Cheese Fries"
+  },
+  {
+    "asset": "frontend/public/assets/photos/cold-mocha.webp",
+    "source": "https://ytzedxfunihunhqzkxni.supabase.co/storage/v1/object/public/fourthplace-uploads/ae7623d31f034b219a0d1f4c1cf9744e.webp",
+    "source_page": "https://www.fourthplace.cafe/",
+    "source_title": "Hazelnut Coffee"
+  },
+  {
+    "asset": "frontend/public/assets/photos/citrus-cooler.jpg",
+    "source": "https://ytzedxfunihunhqzkxni.supabase.co/storage/v1/object/public/fourthplace-uploads/24ee1b623ae44ebcb879ff78a173bac2.jpg",
+    "source_page": "https://www.fourthplace.cafe/",
+    "source_title": "The Amber Solstice"
+  }
+]

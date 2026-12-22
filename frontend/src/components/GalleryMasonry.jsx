@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "@/api";
 import { Button } from "@/components/ui/button";
+import { galleryPhotos } from "@/lib/photos";
 import {
   Dialog,
   DialogContent,
@@ -9,18 +10,28 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 export default function GalleryMasonry() {
-  const [images, setImages] = useState([]),
+  const [images, setImages] = useState(galleryPhotos),
     [active, setActive] = useState(null);
   useEffect(() => {
     api("/public/gallery")
-      .then(setImages)
-      .catch(() => setImages([]));
+      .then((data) => setImages(data.length ? data : galleryPhotos))
+      .catch(() => setImages(galleryPhotos));
   }, []);
   if (!images.length) return null;
   return (
-    <section className="page-width py-14">
-      <h2 className="section-heading mb-8">Around Fourth Place.</h2>
-      <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
+    <section id="gallery" className="page-width py-16 md:py-24">
+      <div className="mb-9 grid gap-5 md:grid-cols-2 md:items-end">
+        <h2 className="section-heading">
+          The people.
+          <br />
+          The paint. The place.
+        </h2>
+        <p className="max-w-md text-lg text-muted-foreground">
+          A few moments from the café. Finished canvases, coffee breaks, and
+          room to make a little mess.
+        </p>
+      </div>
+      <div className="gallery-wall columns-1 gap-5 sm:columns-2 lg:columns-3">
         {images.map((image) => (
           <figure key={image.id} className="mb-6 break-inside-avoid">
             <Button
@@ -31,8 +42,9 @@ export default function GalleryMasonry() {
             >
               <img
                 src={image.image_url}
-                alt={image.title || "Fourth Place café"}
+                alt={image.alt || image.title || "Fourth Place café"}
                 loading="lazy"
+                decoding="async"
                 className="w-full object-cover"
               />
             </Button>
@@ -56,7 +68,7 @@ export default function GalleryMasonry() {
           {active && (
             <img
               src={active.image_url}
-              alt={active.title || "Fourth Place café"}
+              alt={active.alt || active.title || "Fourth Place café"}
               className="max-h-[70svh] w-full object-contain"
             />
           )}

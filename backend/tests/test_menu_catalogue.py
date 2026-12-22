@@ -43,6 +43,14 @@ def test_menu_import_preserves_history_and_admin_edits():
     with Session(engine) as db:
         old = MenuItem(name="Previous menu item", price=100, category="food")
         db.add(old)
+        db.add(
+            MenuItem(
+                name="Canvas Painting",
+                price=100,
+                category="art",
+                image_url="/uploads/existing-canvas.jpg",
+            )
+        )
         db.commit()
         old_id = old.id
         import_catalogue(db)
@@ -52,6 +60,7 @@ def test_menu_import_preserves_history_and_admin_edits():
         assert special.price_on_request is True
         assert special.price == 0
         canvas = db.query(MenuItem).filter_by(name="Canvas Painting").one()
+        assert canvas.image_url == "/uploads/existing-canvas.jpg"
         assert canvas.variants == [
             {"name": "Small", "price": 249},
             {"name": "Medium", "price": 299},

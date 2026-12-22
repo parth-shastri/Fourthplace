@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { api } from "@/api";
 import { useAuth } from "@/auth";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,8 @@ import { Card, CardContent } from "@/components/ui/card";
 export default function Register() {
   const { loginCustomer, customer } = useAuth(),
     navigate = useNavigate();
+  const [params] = useSearchParams();
+  const next = params.get("next") === "spin" ? "/spin" : "/wallet";
   const [mode, setMode] = useState("register"),
     [pending, setPending] = useState(false),
     [error, setError] = useState(""),
@@ -33,7 +35,7 @@ export default function Register() {
         },
       );
       loginCustomer(data.access_token, data.customer);
-      navigate("/wallet");
+      navigate(next);
     } catch (e) {
       setError(e.message);
     } finally {

@@ -24,6 +24,8 @@ def import_catalogue(db: Session) -> None:
             db.add(MenuItem(**data))
         else:
             for key, value in data.items():
+                if key == "image_url" and not value and row.image_url:
+                    continue
                 setattr(row, key, value)
     db.add(MenuRelease(version=VERSION))
     try:

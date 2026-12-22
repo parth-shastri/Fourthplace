@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import Confetti from "./Confetti.jsx";
 import { Button } from "@/components/ui/button";
+import { Triangle } from "lucide-react";
 
 const FALLBACK = [
   { label: "20% off", code: "off20" },
@@ -12,7 +13,7 @@ const FALLBACK = [
   { label: "Free coffee", code: "free_coffee" },
 ];
 
-export default function SpinWheel({ onResult, disabled }) {
+export default function SpinWheel({ onResult, disabled, preview = false }) {
   const canvasRef = useRef(null);
   const [prizes, setPrizes] = useState(FALLBACK);
   const [angle, setAngle] = useState(0);
@@ -46,7 +47,7 @@ export default function SpinWheel({ onResult, disabled }) {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(angle + i * slice + slice / 2);
-      ctx.fillStyle = i % 2 === 0 ? "#f4eee3" : "#234234";
+      ctx.fillStyle = "#183528";
       ctx.font = "600 13px Jost Variable, sans-serif";
       ctx.fillText(p.label, r * 0.28, 4);
       ctx.restore();
@@ -118,23 +119,35 @@ export default function SpinWheel({ onResult, disabled }) {
   return (
     <div className="flex flex-col items-center gap-6">
       <Confetti fire={confetti} />
-      <div className="relative">
-        <div className="absolute left-1/2 -top-3 -translate-x-1/2 w-0 h-0 border-l-[12px] border-r-[12px] border-t-[22px] border-l-transparent border-r-transparent border-t-terracotta z-10" />
+      <div className="relative w-full max-w-[340px]">
+        <Triangle
+          aria-hidden="true"
+          size={28}
+          className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 rotate-180 fill-brand-forest text-brand-forest"
+        />
         <canvas
           ref={canvasRef}
+          role="img"
+          aria-label="Prize wheel with discounts, a free coffee, and a try-the-specials result"
           width={340}
           height={340}
-          className="w-[min(340px,90vw)] h-auto rounded-full shadow-paper"
+          className="h-auto w-full max-w-[340px] rounded-full shadow-paper"
         />
       </div>
-      <Button
-        type="button"
-        disabled={spinning || disabled}
-        onClick={spin}
-        size="lg"
-      >
-        {spinning ? "Spinning…" : disabled ? "Already spun" : "Spin the wheel"}
-      </Button>
+      {!preview && (
+        <Button
+          type="button"
+          disabled={spinning || disabled}
+          onClick={spin}
+          size="lg"
+        >
+          {spinning
+            ? "Spinning…"
+            : disabled
+              ? "Already spun"
+              : "Spin the wheel"}
+        </Button>
+      )}
       {message && (
         <p className="text-sm italic font-display text-center">{message}</p>
       )}

@@ -12,6 +12,10 @@
   --color-moss: #235443;
   --color-amber: #d4bd84;
   --color-gold: #9b7129;
+  --color-brand-forest: #234234;
+  --color-brand-moss: #47745a;
+  --color-brand-sage: #6f9f7a;
+  --color-brand-lime: #a9bf8e;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -156,17 +160,17 @@ a {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: #f7f8f5d9;
+  background: #234234ed;
   backdrop-filter: blur(22px);
-  border-bottom: 1px solid #d5ddd280;
+  border-bottom: 1px solid #ffffff24;
 }
 .public-header nav a {
   font-size: 15px;
-  color: #435c50;
+  color: #f4eee3;
   padding-block: 10px;
 }
 .public-header nav a[aria-current="page"] {
-  color: #123e32;
+  color: #a9bf8e;
   text-decoration: underline;
   text-underline-offset: 8px;
 }
@@ -466,4 +470,64 @@ a {
 }
 .studio-content [data-slot="table-container"] {
   max-width: 100%;
+}
+
+.header-join {
+  color: #f4eee3;
+  background: #ffffff0d;
+  border-color: #ffffff40;
+}
+.header-join:hover {
+  color: #234234;
+  background: #f4eee3;
+}
+.public-footer {
+  background: #234234;
+  color: #f4eee3;
+  --border: #ffffff2b;
+}
+.public-footer .text-muted-foreground {
+  color: #d0decb;
+}
+.public-footer [data-slot="button"] {
+  color: #d0decb;
+}
+.favorites-room {
+  background: #47745a;
+  color: #fffdf8;
+}
+.spin-room,
+.menu-intro {
+  background: #234234;
+  color: #f4eee3;
+}
+.spin-board {
+  background: #edf0e9;
+  color: #234234;
+}
+.menu-card {
+  background: #fffdf8;
+  border-color: #d8e1d2;
+}
+.menu-card .menu-row {
+  padding: 22px;
+  border-bottom: none;
+}
+.gallery-wall figure:nth-child(even) {
+  padding-top: 24px;
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .public-header {
+    background: #234234;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .public-header {
+    background: #234234 !important;
+  }
+}
+@media (max-width: 639px) {
+  .gallery-wall figure:nth-child(even) {
+    padding-top: 0;
+  }
 }

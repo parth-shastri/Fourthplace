@@ -79,6 +79,8 @@ The sketchbook saves a drawing on the current device. It supports undo, redo, er
 
 The website uses the existing FP mark as its favicon. Instagram and WhatsApp use icons from Simple Icons.
 
+Photos in `frontend/public/assets/photos/` come from the original public website. `docs/photo-sources.json` records each source. The gallery uses these photos when the database has no gallery entries. Uploaded menu photos take priority over bundled food photos.
+
 Uploads use the configured Supabase bucket when available. Otherwise, they use `backend/uploads/`. Preserve that directory on the production server.
 
 ## Production build
