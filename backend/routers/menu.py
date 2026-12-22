@@ -26,8 +26,8 @@ def list_all_menu(db: Session = Depends(get_db), _admin=Depends(get_current_admi
 
 @router.post("", response_model=MenuItemOut)
 def create_item(payload: MenuItemIn, db: Session = Depends(get_db), _admin=Depends(get_current_admin)):
-    if payload.category not in {"beverages", "coffee", "food", "art"}:
-        raise HTTPException(status_code=400, detail="Category must be beverages, coffee, food, or art")
+    if payload.category not in {"beverages", "coffee", "food", "art", "add-ons"}:
+        raise HTTPException(status_code=400, detail="Choose a valid menu category")
     item = MenuItem(**payload.model_dump())
     db.add(item)
     db.commit()

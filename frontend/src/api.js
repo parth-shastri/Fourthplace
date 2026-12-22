@@ -1,4 +1,4 @@
-const BASE = import.meta.env.VITE_API_URL || "";
+const BASE = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
 
 function token(role) {
   return localStorage.getItem(role === "admin" ? "fp_admin_token" : "fp_customer_token");
@@ -11,7 +11,8 @@ export async function api(path, { method = "GET", body, role = "admin", auth = f
     const t = token(role || "customer");
     if (t) headers.Authorization = `Bearer ${t}`;
   }
-  const res = await fetch(`${BASE}${path}`, {
+  const route = path.replace(/^\/api(?=\/|$)/, "");
+  const res = await fetch(`${BASE}${route}`, {
     method,
     headers,
     body: body ? (isForm ? body : JSON.stringify(body)) : undefined,

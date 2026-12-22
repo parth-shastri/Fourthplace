@@ -20,14 +20,25 @@ Base = declarative_base()
 
 
 def ensure_schema():
-    if not settings.database_url.startswith("sqlite"):
-        return
     with engine.begin() as connection:
         tables = inspect(engine).get_table_names()
         if "customers" in tables:
             columns = {column["name"] for column in inspect(engine).get_columns("customers")}
             if "email" not in columns:
                 connection.execute(text("ALTER TABLE customers ADD COLUMN email VARCHAR(255)"))
+        if "menu_items" in tables:
+            columns = {column["name"] for column in inspect(engine).get_columns("menu_items")}
+            additions = {
+                "section": "VARCHAR(40) NOT NULL DEFAULT ''",
+                "dietary": "VARCHAR(24) NOT NULL DEFAULT ''",
+                "is_bestseller": "BOOLEAN NOT NULL DEFAULT false",
+                "is_spicy": "BOOLEAN NOT NULL DEFAULT false",
+                "price_on_request": "BOOLEAN NOT NULL DEFAULT false",
+                "variants": "JSON NOT NULL DEFAULT '[]'",
+            }
+            for name, definition in additions.items():
+                if name not in columns:
+                    connection.execute(text(f"ALTER TABLE menu_items ADD COLUMN {name} {definition}"))
 
 
 def get_db():

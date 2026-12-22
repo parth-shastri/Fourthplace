@@ -1,105 +1,287 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { QRCodeSVG } from "qrcode.react";
-import { api } from "../api";
-import PageFade from "../components/PageFade.jsx";
-
-const TABS = [
-  { id: "all", label: "All" },
-  { id: "beverages", label: "Beverages" },
-  { id: "food", label: "Food" },
-  { id: "art", label: "Art specials" },
-];
-
+import {
+  Search,
+  SlidersHorizontal,
+  BookOpen,
+  X,
+  Star,
+  Flame,
+  RefreshCw,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { Skeleton } from "@/components/ui/skeleton";
+import { api } from "@/api";
+import { menuSections, rupees } from "@/lib/site";
 export default function Menu() {
-  const [items, setItems] = useState([]);
-  const [tab, setTab] = useState("all");
-  const menuUrl = typeof window !== "undefined" ? `${window.location.origin}/menu` : "/menu";
-
+  const [items, setItems] = useState([]),
+    [loading, setLoading] = useState(true),
+    [error, setError] = useState(""),
+    [search, setSearch] = useState(""),
+    [section, setSection] = useState("all"),
+    [diet, setDiet] = useState("all"),
+    [print, setPrint] = useState(null);
+  async function load() {
+    setLoading(true);
+    setError("");
+    try {
+      setItems(await api("/menu"));
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setLoading(false);
+    }
+  }
   useEffect(() => {
-    api("/api/menu").then(setItems).catch(() => setItems([]));
+    load();
   }, []);
-
-  const filtered = items.filter((i) => tab === "all" || i.category === tab);
-
+  const filtered = items.filter(
+    (item) =>
+      (section === "all" || item.section === section) &&
+      (diet === "all" || item.dietary === diet) &&
+      `${item.name} ${item.description}`
+        .toLocaleLowerCase()
+        .includes(search.toLocaleLowerCase()),
+  );
   return (
-    <PageFade>
-      <div className="max-w-6xl mx-auto px-4 py-16">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <p className="text-xs uppercase tracking-[0.35em] text-terracotta">The card</p>
-            <h1 className="font-display italic text-5xl mt-2">What we are pouring</h1>
-          </div>
-          <div className="paper-card p-4 flex items-center gap-4 rounded-xl">
-            <QRCodeSVG value={menuUrl} size={72} bgColor="transparent" fgColor="#234234" />
-            <p className="text-xs max-w-[10rem] leading-relaxed">Print this on the physical menu. It always opens the live list.</p>
-          </div>
+    <div className="page-width py-12 md:py-18">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <h1 className="text-5xl md:text-6xl">
+            Find your usual.
+            <br />
+            Or try something new.
+          </h1>
+          <p className="mt-5 text-lg text-muted-foreground">
+            Coffee, food, and a few things to make with your hands.
+          </p>
         </div>
-
-        <div className="flex flex-wrap gap-2 mt-10">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTab(t.id)}
-              className={`px-4 py-2 rounded-full text-xs uppercase tracking-widest border ${
-                tab === t.id ? "bg-ink text-cream dark:bg-cream dark:text-ink" : "border-current/20"
-              }`}
-            >
-              {t.label}
-            </button>
+        <Button
+          variant="outline"
+          onClick={() => setPrint(section === "all" ? "hot-coffee" : section)}
+        >
+          <BookOpen />
+          Printed menu
+        </Button>
+      </div>
+      <div className="glass sticky top-22 z-20 mt-10 flex flex-wrap gap-3 rounded-xl p-3">
+        <div className="relative min-w-48 flex-1">
+          <Search className="absolute left-3 top-3 size-4 text-muted-foreground" />
+          <Input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Find a dish, drink, or ingredient"
+            aria-label="Search the menu"
+            className="bg-white/80 pl-9"
+          />
+        </div>
+        <Select value={section} onValueChange={setSection}>
+          <SelectTrigger className="w-full bg-white/80 sm:w-52">
+            <SelectValue placeholder="Menu section" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All sections</SelectItem>
+            {menuSections.map(([id, label]) => (
+              <SelectItem key={id} value={id}>
+                {label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select value={diet} onValueChange={setDiet}>
+          <SelectTrigger
+            className="w-full bg-white/80 sm:w-44"
+            aria-label="Dietary filter"
+          >
+            <SlidersHorizontal size={15} />
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All dishes</SelectItem>
+            <SelectItem value="vegetarian">Vegetarian</SelectItem>
+            <SelectItem value="egg">Contains egg</SelectItem>
+            <SelectItem value="non-vegetarian">Non-vegetarian</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+        <span>
+          {loading
+            ? "Loading the menu…"
+            : `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`}
+        </span>
+        <span>
+          Food takes about 20 to 25 minutes. Ask our team about allergens.
+        </span>
+      </div>
+      {error ? (
+        <div role="alert" className="mt-10 rounded-xl border p-8">
+          <h2 className="text-2xl">The menu could not load.</h2>
+          <p className="mt-3 text-muted-foreground">{error}</p>
+          <Button onClick={load} variant="outline" className="mt-5">
+            <RefreshCw />
+            Try again
+          </Button>
+        </div>
+      ) : loading ? (
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {[1, 2, 3, 4].map((n) => (
+            <Skeleton key={n} className="h-28 rounded-xl" />
           ))}
         </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((item) => (
-              <MenuCard key={item.id} item={item} />
-            ))}
-          </AnimatePresence>
+      ) : !filtered.length ? (
+        <div className="py-20 text-center">
+          <h2 className="text-2xl">No items match those choices.</h2>
+          <Button
+            variant="link"
+            onClick={() => {
+              setSearch("");
+              setDiet("all");
+              setSection("all");
+            }}
+          >
+            <X />
+            Clear the filters
+          </Button>
         </div>
-      </div>
-    </PageFade>
-  );
-}
-
-function MenuCard({ item }) {
-  const [flipped, setFlipped] = useState(false);
-  const imageSrc = item.image_url || "/assets/cafe-hero.webp";
-
-  return (
-    <motion.button
-      layout
-      type="button"
-      onMouseEnter={() => setFlipped(true)}
-      onMouseLeave={() => setFlipped(false)}
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      whileHover={{ y: -8, rotateX: 4, rotateY: -4, scale: 1.01 }}
-      transition={{ type: "spring", stiffness: 260, damping: 18 }}
-      className="group text-left paper-card rounded-2xl overflow-hidden [transform-style:preserve-3d] shadow-[0_10px_30px_rgba(0,0,0,0.08)] hover:shadow-[0_18px_35px_rgba(0,0,0,0.14)]"
-    >
-      <div className="h-44 overflow-hidden bg-ink/5">
-        <motion.img
-          src={imageSrc}
-          alt=""
-          onError={(event) => {
-            event.currentTarget.src = "/assets/cafe-hero.webp";
-            event.currentTarget.onerror = null;
-          }}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          whileHover={{ scale: 1.06 }}
-        />
-      </div>
-      <div className="p-5">
-        <p className="text-[10px] uppercase tracking-widest text-terracotta">{item.category}</p>
-        <h3 className="font-display text-2xl mt-1">{item.name}</h3>
-        <p className={`text-sm mt-2 leading-relaxed transition-opacity duration-300 ${flipped ? "opacity-100" : "opacity-70"}`}>
-          {item.description}
-        </p>
-        <p className="mt-4 text-sm">₹{item.price}</p>
-      </div>
-    </motion.button>
+      ) : (
+        <div className="mt-12 space-y-14">
+          {menuSections.map(([id, label]) => {
+            const rows = filtered.filter((item) => item.section === id);
+            if (!rows.length) return null;
+            return (
+              <section key={id} id={id} className="menu-section">
+                <div className="flex items-baseline justify-between gap-3 border-b-2 border-primary pb-4">
+                  <h2 className="text-3xl">{label}</h2>
+                  <span className="text-sm text-muted-foreground">
+                    {rows.length} {rows.length === 1 ? "item" : "items"}
+                  </span>
+                </div>
+                <div className="grid gap-x-14 md:grid-cols-2">
+                  {rows.map((item) => (
+                    <article key={item.id} className="menu-row">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3>{item.name}</h3>
+                            {item.is_bestseller && (
+                              <Badge variant="secondary" className="gap-1">
+                                <Star
+                                  size={11}
+                                  className="fill-[#b48c48] text-[#8f6826]"
+                                />
+                                Bestseller
+                              </Badge>
+                            )}
+                            {item.is_spicy && (
+                              <Flame
+                                size={15}
+                                className="text-destructive"
+                                aria-label="Spicy"
+                              />
+                            )}
+                          </div>
+                          {item.dietary && (
+                            <span
+                              className="diet-mark mt-2"
+                              data-diet={item.dietary}
+                            >
+                              {item.dietary === "egg"
+                                ? "Contains egg"
+                                : item.dietary === "non-vegetarian"
+                                  ? "Non-vegetarian"
+                                  : "Vegetarian"}
+                            </span>
+                          )}
+                        </div>
+                        <span className="numeric shrink-0 text-right text-lg font-medium">
+                          {item.price_on_request ? (
+                            <span className="text-sm font-normal">
+                              Ask at
+                              <br />
+                              the counter
+                            </span>
+                          ) : item.variants?.length > 0 &&
+                            new Set(item.variants.map((v) => v.price)).size >
+                              1 ? (
+                            `${rupees(Math.min(...item.variants.map((v) => v.price)))}+`
+                          ) : (
+                            rupees(item.price)
+                          )}
+                        </span>
+                      </div>
+                      <p className="mt-3">{item.description}</p>
+                      {item.variants?.length > 0 && (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {item.variants.map((v) => (
+                            <span
+                              key={v.name}
+                              className="rounded-md bg-[#e9eee6] px-2 py-1 text-xs text-muted-foreground"
+                            >
+                              {v.name}
+                              {new Set(item.variants.map((v) => v.price)).size >
+                              1
+                                ? ` ${rupees(v.price)}`
+                                : ""}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      )}
+      <Dialog
+        open={Boolean(print)}
+        onOpenChange={(value) => !value && setPrint(null)}
+      >
+        <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>The printed menu</DialogTitle>
+            <DialogDescription>
+              Browse the café menu, page by page.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex gap-2 overflow-x-auto pb-2">
+            {menuSections.map(([id, label]) => (
+              <Button
+                key={id}
+                size="sm"
+                variant={print === id ? "default" : "outline"}
+                onClick={() => setPrint(id)}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+          {print && (
+            <img
+              src={`/assets/menu/${print}.jpeg`}
+              alt={`${menuSections.find(([id]) => id === print)?.[1]} printed menu`}
+              className="w-full"
+            />
+          )}
+        </DialogContent>
+      </Dialog>
+    </div>
   );
 }

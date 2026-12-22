@@ -36,10 +36,16 @@ export default function Location() {
       <div className="max-w-6xl mx-auto px-4 py-16">
         <h1 className="font-display italic text-5xl">Find the door</h1>
         <p className="mt-4 opacity-80">
-          Shaniwar Peth, Rajmachi, Guruwar Peth, Satara, Maharashtra 415001 · open 11am–11pm 
+          Shaniwar Peth, Rajmachi, Guruwar Peth, Satara, Maharashtra 415001.
+          Open from 11:00 AM to 11:00 PM.
         </p>
         <div className="mt-8 overflow-hidden rounded-2xl min-h-[380px] paper-card">
-          <iframe title="Fourth Place map" src={embed} className="w-full h-[420px] border-0" loading="lazy" />
+          <iframe
+            title="Fourth Place map"
+            src={embed}
+            className="w-full h-[420px] border-0"
+            loading="lazy"
+          />
         </div>
         <a
           href={directions}

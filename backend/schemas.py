@@ -76,14 +76,25 @@ class RatingSummary(BaseModel):
     count: int
 
 
+class MenuVariant(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    price: float = Field(ge=0, le=1000000)
+
+
 class MenuItemIn(BaseModel):
-    name: str
-    description: str = ""
+    name: str = Field(min_length=1, max_length=160)
+    description: str = Field(default="", max_length=2000)
     category: str
-    price: float
+    price: float = Field(ge=0, le=1000000)
     image_url: str = ""
     is_available: bool = True
     sort_order: int = 0
+    section: str = ""
+    dietary: str = Field(default="", pattern=r"^(|vegetarian|egg|non-vegetarian)$")
+    is_bestseller: bool = False
+    is_spicy: bool = False
+    price_on_request: bool = False
+    variants: list[MenuVariant] = Field(default_factory=list, max_length=20)
 
 
 class MenuItemOut(MenuItemIn):

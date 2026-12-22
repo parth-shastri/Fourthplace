@@ -1,56 +1,68 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import PageFade from "../components/PageFade.jsx";
-
-gsap.registerPlugin(ScrollTrigger);
-
-const BEATS = [
-  {
-    year: "The space",
-    text: "Fourth Place is the space between home, work, and everywhere else you're supposed to be — where the coffee is strong, the walls tell stories, and every table has room for one more idea worth chasing.",
-  },
-  {
-    year: "The idea",
-    text: "We believe good art and good food come from the same place: patience, care, and a little soul. So we built a café that feels like a gallery you're invited to linger in — for artists, dreamers, coffee lovers, and everyone in between.",
-  },
-  {
-    year: "The whole idea",
-    text: "Good food. Good art. Better vibes. That's the whole idea. ♥️",
-  },
-];
-
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 export default function About() {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.from(".beat", {
-        x: -40,
-        opacity: 0,
-        stagger: 0.2,
-        scrollTrigger: { trigger: ref.current, start: "top 70%" },
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <PageFade>
-      <div className="max-w-3xl mx-auto px-4 py-16">
-        <p className="text-xs uppercase tracking-[0.35em] text-terracotta">The house story</p>
-        <h1 className="font-display italic text-5xl mt-2">Why fourth, not third</h1>
-        <div ref={ref} className="mt-16 space-y-10 border-l border-terracotta/40 pl-8">
-          {BEATS.map((b) => (
-            <div key={b.year} className="beat relative">
-              <span className="absolute -left-[39px] top-1 w-3 h-3 rounded-full bg-terracotta" />
-              <p className="font-display italic text-2xl">{b.year}</p>
-              <p className="mt-2 opacity-80">{b.text}</p>
-            </div>
-          ))}
+    <div className="page-width py-14 md:py-22">
+      <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div>
+          <h1 className="text-5xl md:text-6xl">
+            Sourabh’s idea
+            <br />
+            for Fourth Place.
+          </h1>
+          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+            A café where art, food, and music belong at the same table.
+          </p>
+          <p className="mt-10 max-w-lg leading-relaxed">
+            Sourabh’s vision for Fourth Place is simple: give people room to
+            make something, meet someone, or spend time on their own.
+          </p>
+          <p className="mt-5 max-w-lg leading-relaxed text-muted-foreground">
+            You do not need to be an artist to start a sketch. You do not need a
+            special occasion to share a meal. Come with a friend, bring an idea,
+            or see where the afternoon goes.
+          </p>
+          <Button asChild className="mt-8">
+            <Link to="/menu">
+              Find something you like
+              <ArrowUpRight />
+            </Link>
+          </Button>
         </div>
+        <figure>
+          <img
+            src="/assets/cafe-hero.webp"
+            alt="Tables and plants in the Fourth Place courtyard"
+            className="aspect-[4/5] w-full rounded-2xl object-cover"
+          />
+          <figcaption className="mt-3 text-sm text-muted-foreground">
+            Fourth Place Art Cafe, Satara.
+          </figcaption>
+        </figure>
       </div>
-    </PageFade>
+      <section className="mt-20 grid gap-8 border-t border-border pt-10 md:grid-cols-3">
+        <div>
+          <h2 className="text-2xl">Make something</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            Try a canvas, clay, or a page in the sketchbook. Ask at the counter
+            about the art kits.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-2xl">Share a table</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            Coffee, burgers, paninis, and a conversation that does not need a
+            schedule.
+          </p>
+        </div>
+        <div>
+          <h2 className="text-2xl">Take your time</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            Find a seat, listen to the music, and stay for a while.
+          </p>
+        </div>
+      </section>
+    </div>
   );
 }

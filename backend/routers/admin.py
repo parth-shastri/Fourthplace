@@ -1,7 +1,7 @@
 import httpx
-import os
 from collections import defaultdict
 from datetime import datetime, timedelta
+from pathlib import Path
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
@@ -9,6 +9,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from auth import get_current_admin, get_current_customer
+from config import get_settings
 from database import get_db
 from models import ArtistOfMonth, Coupon, Customer, Feedback, GalleryImage, LoyaltyCard, SpinResult
 from schemas import AnalyticsOut, ArtistOut, CouponOut, CustomerOut, FeedbackOut, GalleryIn, GalleryOut, LoyaltyStampOut
@@ -18,9 +19,10 @@ router = APIRouter(prefix="/admin", tags=["admin"])
 ALLOWED_IMAGE_TYPES = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif"}
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "")
-SUPABASE_SERVICE_ROLE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
-SUPABASE_BUCKET = "fourthplace-uploads"
+settings = get_settings()
+SUPABASE_URL = settings.supabase_url.rstrip("/")
+SUPABASE_SERVICE_ROLE_KEY = settings.supabase_service_role_key
+SUPABASE_BUCKET = settings.supabase_bucket
 
 
 @router.post("/upload")
@@ -32,7 +34,11 @@ async def upload_image(file: UploadFile = File(...), _admin=Depends(get_current_
     if len(content) > MAX_IMAGE_BYTES:
         raise HTTPException(status_code=413, detail="Image must be 5 MB or smaller")
     if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
-        raise HTTPException(status_code=500, detail="Image storage is not configured")
+        filename = f"{uuid4().hex}{extension}"
+        upload_dir = Path(__file__).resolve().parent.parent / "uploads"
+        upload_dir.mkdir(parents=True, exist_ok=True)
+        (upload_dir / filename).write_bytes(content)
+        return {"url": f"/uploads/{filename}", "filename": filename}
 
     filename = f"{uuid4().hex}{extension}"
     upload_url = f"{SUPABASE_URL}/storage/v1/object/{SUPABASE_BUCKET}/{filename}"
@@ -48,7 +54,7 @@ async def upload_image(file: UploadFile = File(...), _admin=Depends(get_current_
             },
         )
     if response.status_code not in (200, 201):
-        raise HTTPException(status_code=502, detail=f"Image upload failed: {response.text}")
+        raise HTTPException(status_code=502, detail="The image upload failed. Please try again.")
 
     public_url = f"{SUPABASE_URL}/storage/v1/object/public/{SUPABASE_BUCKET}/{filename}"
     return {"url": public_url, "filename": filename}

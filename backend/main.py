@@ -1,5 +1,4 @@
 import logging
-import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -20,6 +19,8 @@ from models import Admin
 from routers import admin, auth as auth_router, customers, feedback, menu, offers, public, spinwheel
 from routers.offers import process_due_offers
 from services.birthday import send_birthday_perks
+from loyalty.main import create_app as create_loyalty_app
+from menu_catalogue import import_catalogue
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("fourthplace")
@@ -29,6 +30,7 @@ UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 FRONTEND_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+loyalty_app = create_loyalty_app()
 
 
 def scheduled_jobs():
@@ -42,12 +44,12 @@ def scheduled_jobs():
         db.close()
 
 
-# --- NEW: creates the admin account from env vars if none exists yet ---
+# Create the website administrator from the configured credentials.
 def ensure_admin_exists():
-    admin_email = os.environ.get("ADMIN_EMAIL")
-    admin_password = os.environ.get("ADMIN_PASSWORD")
+    admin_email = settings.admin_email
+    admin_password = settings.admin_password
     if not admin_email or not admin_password:
-        logger.warning("ADMIN_EMAIL or ADMIN_PASSWORD not set — skipping admin seed.")
+        logger.warning("Set ADMIN_EMAIL and ADMIN_PASSWORD to create the website administrator.")
         return
 
     db = SessionLocal()
@@ -71,12 +73,16 @@ def ensure_admin_exists():
 async def lifespan(_app: FastAPI):
     Base.metadata.create_all(bind=engine)
     ensure_schema()
-    ensure_admin_exists()  # --- NEW ---
-    scheduler.add_job(scheduled_jobs, "interval", minutes=15, id="fourthplace-jobs")
-    scheduler.start()
-    scheduled_jobs()
-    yield
-    scheduler.shutdown(wait=False)
+    with SessionLocal() as db:
+        import_catalogue(db)
+    ensure_admin_exists()
+    if settings.enable_scheduled_jobs:
+        scheduler.add_job(scheduled_jobs, "interval", minutes=15, id="fourthplace-jobs", replace_existing=True)
+        scheduler.start()
+    async with loyalty_app.router.lifespan_context(loyalty_app):
+        yield
+    if scheduler.running:
+        scheduler.shutdown(wait=False)
 
 
 app = FastAPI(title="Fourth Place API", version="1.0.0", lifespan=lifespan)
@@ -88,7 +94,7 @@ app.add_middleware(SlowAPIMiddleware)
 
 @app.exception_handler(RateLimitExceeded)
 async def rate_limit_handler(request: Request, exc: RateLimitExceeded):
-    return JSONResponse(status_code=429, content={"detail": "Slow down — the kettle needs a moment."})
+    return JSONResponse(status_code=429, content={"detail": "Too many requests. Please wait and try again."})
 
 
 app.add_middleware(
@@ -108,6 +114,10 @@ app.include_router(spinwheel.router)
 app.include_router(admin.router)
 app.include_router(public.router)
 app.include_router(public.wallet)
+for api_router in (auth_router.router, customers.router, feedback.router, offers.router,
+                   spinwheel.router, admin.router, public.router, public.wallet):
+    app.include_router(api_router, prefix="/api")
+app.mount("/loyalty-api", loyalty_app)
 
 
 @app.get("/health")

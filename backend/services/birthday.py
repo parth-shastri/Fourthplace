@@ -14,12 +14,12 @@ def _birthday_email_html(customer_name: str, coupon_code: str) -> str:
     return f"""<html><body style="font-family:Arial,sans-serif;line-height:1.6;color:#1f1f1f;background:#fffaf4;padding:24px;">
     <div style="max-width:600px;margin:0 auto;">
       <h1 style="text-align:center;font-size:28px;letter-spacing:1px;margin-bottom:8px;">☕ FOURTH PLACE <em>ART CAFÉ</em></h1>
-      <p style="text-align:center;font-size:14px;color:#4a4a4a;margin:0 0 20px;">Good Food · Good Art · Better Vibes 🖤</p>
+      <p style="text-align:center;font-size:14px;color:#4a4a4a;margin:0 0 20px;">Good Food ,  Good Art ,  Better Vibes 🖤</p>
 
       <h2 style="margin-bottom:12px;">Dear Valued Customer, 💌</h2>
       <h3 style="font-size:28px;margin:0 0 16px;">🎉 Happy 👑 Birthday! 🎂</h3>
 
-      <p>Today is all about you —<br>
+      <p>Today is all about you  - <br>
       your dreams, your journey,<br>
       and all the beautiful moments<br>
       you've created (and are yet to!) ✨</p>
@@ -49,7 +49,7 @@ def send_birthday_email_to_customer(db: Session, customer_id: int) -> dict:
     text = (
         f"Dear Valued Customer,\n\n"
         f"🎉 Happy Birthday! 🎂\n\n"
-        f"Today is all about you — your dreams, your journey, and all the beautiful moments you've created (and are yet to!).\n\n"
+        f"Today is all about you  -  your dreams, your journey, and all the beautiful moments you've created (and are yet to!).\n\n"
         f"As a little birthday treat from our café to you...\n\n"
         f"🎁 Enjoy a FREE Coffee + ArtKit on us!\n"
         f"Here's your coupon code: {coupon.code}\n\n"

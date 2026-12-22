@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import Confetti from "./Confetti.jsx";
+import { Button } from "@/components/ui/button";
 
 const FALLBACK = [
   { label: "20% off", code: "off20" },
@@ -46,7 +47,7 @@ export default function SpinWheel({ onResult, disabled }) {
       ctx.translate(cx, cy);
       ctx.rotate(angle + i * slice + slice / 2);
       ctx.fillStyle = i % 2 === 0 ? "#f4eee3" : "#234234";
-      ctx.font = "600 13px Sora, sans-serif";
+      ctx.font = "600 13px Jost Variable, sans-serif";
       ctx.fillText(p.label, r * 0.28, 4);
       ctx.restore();
     });
@@ -61,21 +62,26 @@ export default function SpinWheel({ onResult, disabled }) {
     setSpinning(true);
     setMessage("");
     try {
-      const result = await api("/spinwheel/spin", { method: "POST", auth: true, role: "customer" });
+      const result = await api("/spinwheel/spin", {
+        method: "POST",
+        auth: true,
+        role: "customer",
+      });
       const idx = Math.max(
         0,
         prizes.findIndex((p) => p.code === result.prize_code),
       );
       const slice = (Math.PI * 2) / prizes.length;
       const start = angle;
-      const currentAngle = (start % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const currentAngle =
+        ((start % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
       const pointerAngle = Math.PI * 1.5;
       const targetSliceCenter = (idx + 0.5) * slice;
-      const targetAngle = (pointerAngle - targetSliceCenter + Math.PI * 2) % (Math.PI * 2);
+      const targetAngle =
+        (pointerAngle - targetSliceCenter + Math.PI * 2) % (Math.PI * 2);
       const delta = (targetAngle - currentAngle + Math.PI * 2) % (Math.PI * 2);
 
-      // Whole number of extra spins only — a fractional value here throws off
-      // the final landing angle and causes the wheel to stop on the wrong slice.
+      // Whole turns preserve the final landing angle.
       const extraSpins = 5 + Math.floor(Math.random() * 3); // 5, 6, or 7 full turns
       const extraTurns = Math.PI * 2 * extraSpins;
 
@@ -96,7 +102,11 @@ export default function SpinWheel({ onResult, disabled }) {
       setAngle(end % (Math.PI * 2));
       await new Promise((resolve) => requestAnimationFrame(resolve));
       if (result.prize_code === "free_coffee") setConfetti(true);
-      setMessage(result.already_spun ? "Your one spin is already spent." : `You landed on ${result.prize_label}.`);
+      setMessage(
+        result.already_spun
+          ? "Your one spin is already spent."
+          : `You landed on ${result.prize_label}.`,
+      );
       onResult?.(result);
     } catch (err) {
       setMessage(err.message);
@@ -110,17 +120,24 @@ export default function SpinWheel({ onResult, disabled }) {
       <Confetti fire={confetti} />
       <div className="relative">
         <div className="absolute left-1/2 -top-3 -translate-x-1/2 w-0 h-0 border-l-[12px] border-r-[12px] border-t-[22px] border-l-transparent border-r-transparent border-t-terracotta z-10" />
-        <canvas ref={canvasRef} width={340} height={340} className="w-[min(340px,90vw)] h-auto rounded-full shadow-paper" />
+        <canvas
+          ref={canvasRef}
+          width={340}
+          height={340}
+          className="w-[min(340px,90vw)] h-auto rounded-full shadow-paper"
+        />
       </div>
-      <button
+      <Button
         type="button"
         disabled={spinning || disabled}
         onClick={spin}
-        className="relative overflow-hidden px-8 py-3 rounded-full bg-terracotta text-cream uppercase tracking-widest text-sm disabled:opacity-50"
+        size="lg"
       >
-        {spinning ? "The wheel is thinking…" : disabled ? "Already spun" : "Spin the wheel"}
-      </button>
-      {message && <p className="text-sm italic font-display text-center">{message}</p>}
+        {spinning ? "Spinning…" : disabled ? "Already spun" : "Spin the wheel"}
+      </Button>
+      {message && (
+        <p className="text-sm italic font-display text-center">{message}</p>
+      )}
     </div>
   );
 }

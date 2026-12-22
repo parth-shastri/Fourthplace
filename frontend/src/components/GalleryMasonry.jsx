@@ -1,56 +1,67 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { api } from "../api";
-
+import { api } from "@/api";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 export default function GalleryMasonry() {
-  const [images, setImages] = useState([]);
-  const [active, setActive] = useState(null);
-
+  const [images, setImages] = useState([]),
+    [active, setActive] = useState(null);
   useEffect(() => {
     api("/public/gallery")
       .then(setImages)
       .catch(() => setImages([]));
   }, []);
-
+  if (!images.length) return null;
   return (
-    <>
-      <div className="columns-1 sm:columns-2 lg:columns-3 gap-4">
-        {images.map((img) => (
-          <button
-            type="button"
-            key={img.id}
-            className="mb-4 block w-full overflow-hidden break-inside-avoid"
-            onClick={() => setActive(img)}
-          >
-            <img
-              src={img.image_url}
-              alt={img.title}
-              className="w-full object-cover transition-transform duration-700 hover:scale-110"
-            />
-            <p className="mt-2 text-xs uppercase tracking-widest opacity-70">{img.title}</p>
-          </button>
+    <section className="page-width py-14">
+      <h2 className="section-heading mb-8">Around Fourth Place.</h2>
+      <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
+        {images.map((image) => (
+          <figure key={image.id} className="mb-6 break-inside-avoid">
+            <Button
+              variant="ghost"
+              className="block h-auto w-full overflow-hidden rounded-xl p-0"
+              aria-label={`View ${image.title || "café photograph"}`}
+              onClick={() => setActive(image)}
+            >
+              <img
+                src={image.image_url}
+                alt={image.title || "Fourth Place café"}
+                loading="lazy"
+                className="w-full object-cover"
+              />
+            </Button>
+            <figcaption className="mt-2 text-sm text-muted-foreground">
+              {image.title}
+            </figcaption>
+          </figure>
         ))}
       </div>
-      <AnimatePresence>
-        {active && (
-          <motion.button
-            type="button"
-            className="fixed inset-0 z-50 bg-ink/80 flex items-center justify-center p-6"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActive(null)}
-          >
-            <motion.img
+      <Dialog
+        open={Boolean(active)}
+        onOpenChange={(value) => !value && setActive(null)}
+      >
+        <DialogContent className="sm:max-w-4xl">
+          <DialogHeader>
+            <DialogTitle>{active?.title || "Fourth Place"}</DialogTitle>
+            <DialogDescription>
+              {active?.caption || "A photograph from the café gallery."}
+            </DialogDescription>
+          </DialogHeader>
+          {active && (
+            <img
               src={active.image_url}
-              alt={active.title}
-              className="max-h-[85vh] max-w-full object-contain"
-              initial={{ scale: 0.92 }}
-              animate={{ scale: 1 }}
+              alt={active.title || "Fourth Place café"}
+              className="max-h-[70svh] w-full object-contain"
             />
-          </motion.button>
-        )}
-      </AnimatePresence>
-    </>
+          )}
+        </DialogContent>
+      </Dialog>
+    </section>
   );
 }

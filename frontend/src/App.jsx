@@ -1,68 +1,78 @@
-import { useCallback, useState, lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
 import Layout from "./components/Layout.jsx";
-import LoadingScreen from "./components/LoadingScreen.jsx";
-import CursorFollow from "./components/CursorFollow.jsx";
 import Home from "./pages/Home.jsx";
-import Menu from "./pages/Menu.jsx";
-import About from "./pages/About.jsx";
-import Location from "./pages/Location.jsx";
-import Feedback from "./pages/Feedback.jsx";
-import Register from "./pages/Register.jsx";
-import Spin from "./pages/Spin.jsx";
-import Wallet from "./pages/Wallet.jsx";
+const Menu = lazy(() => import("./pages/Menu.jsx"));
+const About = lazy(() => import("./pages/About.jsx"));
+const Location = lazy(() => import("./pages/Location.jsx"));
+const Feedback = lazy(() => import("./pages/Feedback.jsx"));
+const Register = lazy(() => import("./pages/Register.jsx"));
+const Spin = lazy(() => import("./pages/Spin.jsx"));
+const Wallet = lazy(() => import("./pages/Wallet.jsx"));
 import { useAuth } from "./auth.jsx";
-
-// Lazy-loaded: only downloaded when someone actually visits /admin,
-// keeps the admin dashboard code out of every customer's initial bundle
 const AdminLogin = lazy(() => import("./pages/admin/Login.jsx"));
 const AdminStudio = lazy(() => import("./pages/admin/Studio.jsx"));
-
+const LoyaltyApp = lazy(() => import("./pages/loyalty/LoyaltyApp.jsx"));
 function RequireAdmin({ children }) {
   const { admin } = useAuth();
-  if (!admin) return <Navigate to="/admin/login" replace />;
-  return children;
+  return admin ? children : <Navigate to="/admin/login" replace />;
 }
-
 export default function App() {
   const location = useLocation();
-  const [night] = useState(true);
-  const [booting, setBooting] = useState(() => !sessionStorage.getItem("fp_booted"));
-
-  const finishBoot = useCallback(() => {
-    sessionStorage.setItem("fp_booted", "1");
-    setBooting(false);
-  }, []);
-
+  useEffect(() => {
+    if (location.hash) {
+      requestAnimationFrame(() =>
+        document.getElementById(location.hash.slice(1))?.scrollIntoView(),
+      );
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.hash]);
   return (
-    <>
-      <AnimatePresence>{booting && <LoadingScreen onDone={finishBoot} night={night} />}</AnimatePresence>
-      <CursorFollow />
-      <Suspense fallback={<LoadingScreen onDone={() => {}} night={night} />}>
-        <Routes location={location}>
-          <Route path="/admin/login" element={<AdminLogin />} />
+    <Suspense
+      fallback={
+        <div className="page-width py-20" role="status">
+          Loading the page…
+        </div>
+      }
+    >
+      <Routes>
+        <Route path="/staff/*" element={<LoyaltyApp />} />
+        <Route
+          path="/admin/loyalty/*"
+          element={<Navigate to="/staff" replace />}
+        />
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route
+          path="/admin/*"
+          element={
+            <RequireAdmin>
+              <AdminStudio />
+            </RequireAdmin>
+          }
+        />
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/menu" element={<Menu />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/location" element={<Location />} />
+          <Route path="/feedback" element={<Feedback />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/spin" element={<Spin />} />
+          <Route path="/wallet" element={<Wallet />} />
           <Route
-            path="/admin/*"
+            path="*"
             element={
-              <RequireAdmin>
-                <AdminStudio />
-              </RequireAdmin>
+              <div className="page-width py-20">
+                <h1 className="text-4xl">This page is not here.</h1>
+                <a className="mt-5 inline-block underline" href="/">
+                  Return to Fourth Place
+                </a>
+              </div>
             }
           />
-          <Route element={<Layout night={night} />}>
-            <Route path="/" element={<Home />} />
-            <Route path="/menu" element={<Menu />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/location" element={<Location />} />
-            <Route path="/feedback" element={<Feedback />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/spin" element={<Spin />} />
-            <Route path="/wallet" element={<Wallet />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
-      </Suspense>
-    </>
+        </Route>
+      </Routes>
+    </Suspense>
   );
 }

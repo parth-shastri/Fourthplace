@@ -1,6 +1,6 @@
 export default function LoyaltyCard({ card }) {
   const progress = Math.min(100, (card.stamps / card.goal) * 100);
-  const rewardText = "free coffee or an art kit";
+  const rewardText = card.reward || "a reward at the counter";
 
   return (
     <article className="relative overflow-hidden rounded-2xl p-6 bg-moss text-cream shadow-paper">
@@ -9,7 +9,7 @@ export default function LoyaltyCard({ card }) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-[10px] uppercase tracking-[0.35em] text-amber">Fourth Place regulars</p>
-            <h2 className="font-display italic text-3xl mt-2">The little loyalty card</h2>
+            <h2 className="font-display italic text-3xl mt-2">Your stamp card</h2>
           </div>
           <p className="font-display text-2xl">{card.stamps}/{card.goal}</p>
         </div>

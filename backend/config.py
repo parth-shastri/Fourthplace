@@ -24,14 +24,18 @@ class Settings(BaseSettings):
     smtp_password: str | None = None
     email_from: str = ""
     resend_api_key: str = ""
+    supabase_url: str = ""
+    supabase_service_role_key: str = ""
+    supabase_bucket: str = "fourthplace-uploads"
 
     google_maps_api_key: str = ""
     cafe_map_query: str = "Cafe Fourth Place, Shaniwar Peth, Rajmachi, Guruwar Peth, Satara, Maharashtra 415001"
     cafe_lat: float = 17.6785133
     cafe_lng: float = 73.9937337
 
-    admin_email: str = "admin@fourthplace.cafe"
-    admin_password: str = "fourthplace-admin"
+    admin_email: str = ""
+    admin_password: str = ""
+    enable_scheduled_jobs: bool = True
 
 
 @lru_cache

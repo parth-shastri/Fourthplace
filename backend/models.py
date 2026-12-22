@@ -7,6 +7,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Integer,
+    JSON,
     String,
     Text,
     UniqueConstraint,
@@ -97,6 +98,18 @@ class MenuItem(Base):
     image_url: Mapped[str] = mapped_column(String(500), default="")
     is_available: Mapped[bool] = mapped_column(Boolean, default=True)
     sort_order: Mapped[int] = mapped_column(Integer, default=0)
+    section: Mapped[str] = mapped_column(String(40), default="")
+    dietary: Mapped[str] = mapped_column(String(24), default="")
+    is_bestseller: Mapped[bool] = mapped_column(Boolean, default=False)
+    is_spicy: Mapped[bool] = mapped_column(Boolean, default=False)
+    price_on_request: Mapped[bool] = mapped_column(Boolean, default=False)
+    variants: Mapped[list] = mapped_column(JSON, default=list)
+
+
+class MenuRelease(Base):
+    __tablename__ = "menu_releases"
+    version: Mapped[str] = mapped_column(String(80), primary_key=True)
+    imported_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
 
 class GalleryImage(Base):
