@@ -65,7 +65,7 @@ export default function Home() {
               </Link>
             </Button>
           </div>
-          <div className="hero-details mt-14 flex flex-wrap justify-between gap-4 text-sm text-white/85">
+          <div className="hero-details mt-14 flex flex-wrap justify-between gap-4 text-sm font-medium text-white/85">
             <span>Shaniwar Peth, Satara</span>
             <span>{site.hours}</span>
           </div>

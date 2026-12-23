@@ -67,6 +67,7 @@
   object-fit: cover;
 }
 .gallery-wall figcaption {
+  font-weight: 500;
   position: static;
   flex: 0 0 auto;
   margin: 0;
