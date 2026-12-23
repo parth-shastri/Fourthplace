@@ -36,13 +36,15 @@ The menu uses photographs beside each section and square dietary marks. Existing
 
 The footer includes a 2172-pixel image variant. Its responsive sizes account for the full image width behind the mobile crop.
 
-The food and drink photographs come from the café posts. The Events page uses the original December 19 open mic poster.
+The food and drink images use café posts as references. The Events page uses the original December 19 open mic poster.
 
 `docs/post-sources.json` records the source links and dimensions. Edited food and drink images remove text overlays. CSS controls the visible crop and photo overflow.
 
 The Coconut Cloud photograph comes from the user-selected third carousel slide. The food images show the Fried Chicken Burger and Alfredo Bianco.
 
 The home favorites contain one beverage, one food item, and one art item. Velvet Guava remains in the menu.
+
+Velvet Guava uses a generated single-glass view based on the café drink reference. The burger flag retains the Fourth Place logo.
 
 The gallery uses a stable collage with different photo sizes and rotations. Each photo still opens in the existing viewer.
 

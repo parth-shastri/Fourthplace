@@ -14,8 +14,8 @@
       "source": "https://www.instagram.com/fourthplace__/p/Deozrc8uyCu/",
       "subject": "Velvet Guava",
       "sourceDimensions": [1088, 1344],
-      "outputDimensions": [1128, 1394],
-      "processing": "Text removal with image editing, followed by WebP conversion"
+      "outputDimensions": [1122, 1402],
+      "processing": "Single-glass image generated from the café drink reference, followed by WebP conversion"
     },
     {
       "file": "frontend/public/assets/posts/fried-chicken-burger.webp",
@@ -23,7 +23,7 @@
       "subject": "Fried Chicken Burger",
       "sourceDimensions": [1080, 1350],
       "outputDimensions": [1122, 1402],
-      "processing": "Text and logo removal with image editing, followed by WebP conversion"
+      "processing": "Title overlays removed and flag logo restored from the original mark, followed by WebP conversion"
     },
     {
       "file": "frontend/public/assets/posts/alfredo-bianco.webp",
