@@ -85,7 +85,19 @@ export default function Sketchbook() {
     <section className="page-width py-12 md:py-20">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
         <div>
-          <h2 className="section-heading">A page for your next idea.</h2>
+          <h2 className="section-heading">
+            A page for{" "}
+            <span className="accent-art sketch-lettering">
+              <span className="sr-only">your next idea.</span>
+              <img
+                src="/assets/lettering/next-idea.svg"
+                width="780"
+                height="120"
+                alt=""
+                loading="lazy"
+              />
+            </span>
+          </h2>
           <p className="mt-4 max-w-xl text-muted-foreground">
             Pick a color and draw. Your sketch stays in this browser. Download
             it when you are done.

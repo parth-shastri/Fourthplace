@@ -65,6 +65,15 @@ export default function Menu() {
     <div className="page-width py-12 md:py-18">
       <div className="menu-intro grid items-center gap-8 rounded-2xl p-6 md:grid-cols-[1fr_0.75fr] md:p-10">
         <div>
+          <p className="accent-art menu-lettering mb-5">
+            <span className="sr-only">Art, food, music</span>
+            <img
+              src="/assets/lettering/art-food-music.svg"
+              width="837"
+              height="120"
+              alt=""
+            />
+          </p>
           <h1 className="text-5xl md:text-6xl">
             Find your usual.
             <br />

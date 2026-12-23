@@ -520,18 +520,33 @@ a {
   }
 }
 
-.brand-display {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  font-style: normal;
-  letter-spacing: -0.04em;
-  line-height: 1.04;
+.accent-art,
+.accent-art picture,
+.accent-art img {
+  display: block;
+}
+.accent-art img {
+  width: 100%;
+  height: auto;
 }
 .hero-lettering {
-  display: block;
   margin-top: 12px;
-  color: #e6ce78;
-  font-size: 1em;
+  width: min(100%, 800px);
+}
+.story-lettering {
+  margin-top: 14px;
+  max-width: 480px;
+}
+.chance-lettering {
+  margin-top: 12px;
+  max-width: 300px;
+}
+.menu-lettering {
+  max-width: 230px;
+}
+.sketch-lettering {
+  margin-top: 8px;
+  max-width: 430px;
 }
 [data-slot="button"] {
   box-shadow: none;
@@ -623,7 +638,13 @@ a {
     font-size: 46px;
   }
   .hero-lettering {
-    font-size: 1em;
+    max-width: 335px;
+  }
+  .story-lettering {
+    max-width: 350px;
+  }
+  .sketch-lettering {
+    max-width: 330px;
   }
 }
 

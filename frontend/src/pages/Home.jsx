@@ -19,9 +19,23 @@ export default function Home() {
         />
         <div className="page-width w-full py-12 md:py-16">
           <h1>
-            A space to pause.
-            <span className="brand-display hero-lettering">
-              And make something.
+            A space to pause.{" "}
+            <span className="accent-art hero-lettering">
+              <span className="sr-only">And make something.</span>
+              <picture>
+                <source
+                  media="(max-width: 639px)"
+                  srcSet="/assets/lettering/make-something-mobile.svg"
+                  width="594"
+                  height="240"
+                />
+                <img
+                  src="/assets/lettering/make-something.svg"
+                  width="1143"
+                  height="120"
+                  alt=""
+                />
+              </picture>
             </span>
           </h1>
           <p className="mt-6 max-w-md text-lg text-white/90">
@@ -127,9 +141,17 @@ export default function Home() {
         <div className="spin-room grid items-center gap-10 rounded-2xl p-6 md:grid-cols-[1.2fr_1fr] md:p-12">
           <div>
             <h2 className="section-heading">
-              Leave a little
-              <br />
-              to chance.
+              Leave a little{" "}
+              <span className="accent-art chance-lettering">
+                <span className="sr-only">to chance.</span>
+                <img
+                  src="/assets/lettering/to-chance.svg"
+                  width="573"
+                  height="120"
+                  alt=""
+                  loading="lazy"
+                />
+              </span>
             </h2>
             <p className="mt-5 max-w-md text-lg text-white/85">
               A coffee, a discount, or something from the specials. Register and

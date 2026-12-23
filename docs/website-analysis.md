@@ -12,7 +12,7 @@ The website studio used small labels and inconsistent chart colors. Its menu edi
 
 ## Component and design decisions
 
-Helvetica Neue replaces Jost and the handwritten font. The theme preserves forest green and gold. Translucent navigation uses a strong surface behind the links.
+Helvetica Neue supplies the main text. Spooky Whisper supplies fixed accent graphics. The theme preserves forest green and gold. Translucent navigation uses a strong surface behind the links.
 
 shadcn/ui supplies controls, dialogs, sheets, tabs, tables, tooltips, and notifications. Radix handles their interaction behavior. Recharts supplies analytics plots. React Sketch Canvas supplies drawing behavior. Simple Icons supplies social logos.
 

@@ -6,6 +6,18 @@ The comparison uses the full-resolution Arrabbiata post at `https://www.instagra
 
 The site uses installed fonts. It does not distribute licensed Apple font files. Devices without Helvetica Neue use the fallback fonts.
 
+Spooky Whisper supplies fixed handwritten accents on the home, story, menu, and sketchbook sections. The font comes from the [Creative Fabrica freebie](https://www.creativefabrica.com/product/spooky-whisper-3/), downloaded on December 23, 2026.
+
+The [Single Sales License](https://www.creativefabrica.com/single-sales-license/) permits font designs but excludes webfont embedding. The site serves complete phrases as SVG artwork. Accessible text accompanies each phrase. The original font stays outside the repository and public assets.
+
+The downloaded file identifies itself as Spooky Whisper Demo, Regular. The package comes from the commercial freebie download, rather than a personal-use download site.
+
+To rebuild the accents, use the licensed font on your computer:
+
+```sh
+uv run --with fonttools python scripts/build-accent-lettering.py /path/to/font.ttf
+```
+
 The SVG logos trace the original logo outlines. They preserve the FP mark and original lettering. The favicon uses the SVG FP mark.
 
 The footer uses generated paint and wash artwork. Its source PNG remains in `frontend/public/assets/footer-ink-wash.png`. The links appear above the artwork at the upper left. The logo appears at the lower right.

@@ -9,8 +9,14 @@ export default function About() {
           <h1 className="text-5xl md:text-6xl">
             Sourabh’s idea
             <br />
-            <span className="brand-display text-brand-moss">
-              for Fourth Place.
+            <span className="accent-art story-lettering">
+              <span className="sr-only">for Fourth Place.</span>
+              <img
+                src="/assets/lettering/fourth-place.svg"
+                width="952"
+                height="120"
+                alt=""
+              />
             </span>
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
