@@ -87,7 +87,10 @@ export default function Home() {
       <section className="favorites-room botanical-scene">
         <div className="page-width py-14">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="section-heading">A few favorites.</h2>
+            <h2 className="section-heading accent-art favorites-lettering">
+              <span className="sr-only">A few favorites.</span>
+              <img src="/assets/lettering/favorites.svg" alt="" width="867" height="120" loading="lazy" />
+            </h2>
             <Button
               asChild
               variant="outline"
@@ -96,19 +99,19 @@ export default function Home() {
               <Link to="/menu">The full menu</Link>
             </Button>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="favorites-display grid gap-8 md:grid-cols-3">
             {[
               [
-                "Cheesy Loaded Fries",
-                "Crisp fries with melted cheese and cheese sauce.",
+                "Coconut Cloud Americano",
+                "Coconut water with espresso and cold foam.",
                 179,
-                "/assets/photos/cheese-fries.jpg",
+                "/assets/posts/coconut-cloud.webp",
               ],
               [
-                "Classic Salted Fries",
-                "Golden fries with sea salt.",
-                119,
-                "/assets/photos/peri-peri-fries.jpg",
+                "Velvet Guava",
+                "Guava, fresh mint, and a little sparkling soda.",
+                179,
+                "/assets/posts/velvet-guava.webp",
               ],
               [
                 "Canvas Painting",
@@ -117,7 +120,7 @@ export default function Home() {
                 "/assets/photos/art-table.jpg",
               ],
             ].map(([name, text, price, image]) => (
-              <div key={name}>
+              <div key={name} className="favorite-object">
                 <Link
                   to="/menu"
                   className="favorite-photo mb-5 block overflow-hidden rounded-xl"
@@ -145,7 +148,7 @@ export default function Home() {
         <div className="spin-room botanical-scene grid items-center gap-10 rounded-2xl p-6 md:grid-cols-[1.2fr_1fr] md:p-12">
           <div>
             <h2 className="section-heading">
-              Leave a little{" "}
+              <span className="chance-heading-start">Leave a little</span>{" "}
               <span className="accent-art chance-lettering">
                 <span className="sr-only">to chance.</span>
                 <img
@@ -184,7 +187,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <div id="sketchbook">
+      <div id="sketchbook" tabIndex={-1} aria-label="Sketchbook">
         <Suspense
           fallback={
             <div className="page-width py-20" role="status">

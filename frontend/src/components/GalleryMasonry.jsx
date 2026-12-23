@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/api";
 import { Button } from "@/components/ui/button";
 import { galleryPhotos } from "@/lib/photos";
+import "./gallery-collage.css";
 import {
   Dialog,
   DialogContent,
@@ -20,40 +21,47 @@ export default function GalleryMasonry() {
   }, []);
   if (!images.length) return null;
   return (
-    <section id="gallery" className="page-width py-16 md:py-24">
+    <section id="gallery" className="page-width gallery-section py-16 md:py-24" tabIndex={-1} aria-labelledby="gallery-heading">
       <div className="mb-9 grid gap-5 md:grid-cols-2 md:items-end">
-        <h2 className="section-heading">
+        <h2 id="gallery-heading" className="section-heading">
           The people.
           <br />
-          The paint. The place.
+          <span className="accent-art gallery-lettering">
+            <span className="sr-only">The paint. The place.</span>
+            <img src="/assets/lettering/paint-place.svg" width="1139" height="120" alt="" loading="lazy" />
+          </span>
         </h2>
         <p className="max-w-md text-lg text-muted-foreground">
           A few moments from the café. Finished canvases, coffee breaks, and
           room to make a little mess.
         </p>
       </div>
-      <div className="gallery-wall columns-1 gap-5 sm:columns-2 lg:columns-3">
-        {images.map((image) => (
-          <figure key={image.id} className="mb-6 break-inside-avoid">
-            <Button
-              variant="ghost"
-              className="block h-auto w-full overflow-hidden rounded-xl p-0"
-              aria-label={`View ${image.title || "café photograph"}`}
-              onClick={() => setActive(image)}
-            >
-              <img
-                {...imageProps(image.image_url)}
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                alt={image.alt || image.title || "Fourth Place café"}
-                loading="lazy"
-                decoding="async"
-                className="w-full object-cover"
-              />
-            </Button>
-            <figcaption className="mt-2 text-sm text-muted-foreground">
-              {image.title}
-            </figcaption>
-          </figure>
+      <div className="gallery-collage">
+        {Array.from({ length: Math.ceil(images.length / 5) }, (_, group) => (
+          <div className="gallery-wall" key={group} data-count={Math.min(5, images.length - group * 5)}>
+            {images.slice(group * 5, group * 5 + 5).map((image) => (
+              <figure key={image.id}>
+                <Button
+                  variant="ghost"
+                  className="gallery-photo block h-auto w-full overflow-hidden p-0"
+                  aria-label={`View ${image.title || "café photograph"}`}
+                  onClick={() => setActive(image)}
+                >
+                  <img
+                    {...imageProps(image.image_url)}
+                    sizes="(max-width: 639px) 75vw, 40vw"
+                    alt={image.alt || image.title || "Fourth Place café"}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full object-cover"
+                  />
+                </Button>
+                <figcaption>
+                  {image.title}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         ))}
       </div>
       <Dialog

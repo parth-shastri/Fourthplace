@@ -36,6 +36,16 @@ The menu uses photographs beside each section and square dietary marks. Existing
 
 The footer includes a 2172-pixel image variant. Its responsive sizes account for the full image width behind the mobile crop.
 
+The featured drinks use original Coconut Cloud Americano and Velvet Guava posts. The Events page uses the original December 19 open mic poster.
+
+`docs/post-sources.json` records the source links and dimensions. The WebP conversion preserves the post content. CSS controls the visible crop and photo overflow.
+
+The gallery uses a stable collage with different photo sizes and rotations. Each photo still opens in the existing viewer.
+
+The navigation uses the existing Radix sheet. Its membership button uses a translucent fill without a gradient or border.
+
+New fixed Spooky Whisper phrases appear in the favorites and gallery headings. The wheel adds a raised rim, recessed face, and raised center mark.
+
 Run the build from the repository root:
 
 ```sh

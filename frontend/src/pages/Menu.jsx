@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import "./menu.css";
-import { menuPhotos } from "@/lib/photos";
+import { menuPhotos, menuItemPhotos } from "@/lib/photos";
 import { api } from "@/api";
 import { menuSections, rupees } from "@/lib/site";
 const categories = [["all", "All sections"], ...menuSections];
@@ -36,11 +36,12 @@ const categories = [["all", "All sections"], ...menuSections];
 function MenuEntry({ item }) {
   const prices = item.variants?.map((variant) => variant.price) ?? [];
   const range = new Set(prices).size > 1;
+  const photo = item.image_url || menuItemPhotos[item.name];
   return (
     <li className="cafe-entry">
-      {item.image_url && (
+      {photo && (
         <img
-          {...imageProps(item.image_url)}
+          {...imageProps(photo)}
           sizes="80px"
           alt={item.name}
           loading="lazy"
@@ -219,6 +220,7 @@ export default function Menu() {
               alt={menuPhotos[id].alt}
               fetchPriority="high"
             />
+            {id !== "snacks" && <figcaption>{menuPhotos[id].caption}</figcaption>}
           </figure>
         ))}
       </div>

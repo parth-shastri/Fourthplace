@@ -13,7 +13,7 @@
   height: clamp(230px, 23vw, 300px);
   gap: 5px;
   border-radius: 14px;
-  overflow: hidden;
+  overflow: visible;
 }
 .menu-page .cafe-cover > div {
   position: relative;
@@ -24,6 +24,32 @@
   padding-bottom: 32px;
   color: #fdfcf7;
   background: var(--menu-green);
+  border-radius: 14px;
+}
+.menu-page .cafe-cover figure {
+  position: relative;
+  border-radius: 10px;
+  transform: rotate(-2deg) translateY(-10px);
+  box-shadow: 0 12px 20px -12px #132c2680;
+}
+.menu-page .cafe-cover figure:nth-child(3) {
+  transform: rotate(2deg) translateY(4px);
+}
+.menu-page .cafe-cover figure:last-child {
+  transform: rotate(3deg) translateY(-18px);
+}
+.menu-page .cafe-cover figure img {
+  object-position: center 68%;
+}
+.menu-page .cafe-cover figcaption {
+  position: absolute;
+  inset: auto 8px 40px;
+  padding: 7px 9px;
+  color: #fff8e8;
+  background: #15362ee6;
+  border-radius: 6px;
+  font-size: 12px;
+  backdrop-filter: blur(12px);
 }
 .menu-page .cafe-cover > div::before {
   content: "";
@@ -286,6 +312,10 @@
     gap: 3px;
   }
   .menu-page .cafe-cover figure:last-child {
+    display: block;
+  }
+  .menu-page .cafe-cover figure:nth-child(3),
+  .menu-page .cafe-cover figcaption {
     display: none;
   }
   .menu-page .cafe-cover > div {

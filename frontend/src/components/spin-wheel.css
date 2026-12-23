@@ -1,0 +1,121 @@
+.prize-wheel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+}
+.wheel-assembly {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.wheel-case {
+  filter: drop-shadow(0 12px 9px #03161088);
+}
+.wheel-case,
+.wheel-disc,
+.wheel-lens {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wheel-disc {
+  transform-origin: 50% 50%;
+}
+.prize-wheel[data-spinning="true"] .wheel-disc {
+  will-change: transform;
+}
+.wheel-disc svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wheel-disc g {
+  transition: opacity 220ms ease;
+}
+.wheel-value {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.wheel-word {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 600;
+}
+.wheel-caption {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+.wheel-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(138deg, #b88643, #fff2c5 18%, #f9d290 31%, #ab6b2b 50%, #ffe6a9 70%, #8e541d 95%);
+  box-shadow: 0 4px 1px #794917, 0 9px 14px #05191299, inset 0 2px 1px #fff9db;
+}
+.wheel-hub::before {
+  content:"";
+  position:absolute;
+  inset:7%;
+  border-radius:inherit;
+  background:radial-gradient(ellipse at 34% 8%, #3f6c5b, #15362e 55%, #081b17);
+  box-shadow:inset 0 2px 3px #021711b3, 0 1px 1px #fff0c1;
+}
+.wheel-hub img {
+  position: relative;
+  width: 54%;
+  height: auto;
+  filter: brightness(1.32) drop-shadow(0 2px 1px #071914);
+}
+.wheel-pointer {
+  position:absolute;
+  width:11%;
+  height:auto;
+  left:44.5%;
+  top:-2.4%;
+  filter:drop-shadow(0 5px 3px #07191499);
+}
+.wheel-action {
+  background: #f9d290;
+  color: #15362e;
+  min-width: 190px;
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 #fff3db8c;
+}
+.wheel-action:hover {
+  background: #ffdfa5;
+}
+.wheel-status {
+  min-height: 0;
+  margin: 0;
+  max-width: 32ch;
+  text-align: center;
+  color: #f7ead0;
+  font-size: 14px;
+}
+.wheel-status:empty {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .wheel-assembly {
+    max-width: 360px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel-disc g {
+    transition: none;
+  }
+}

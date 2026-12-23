@@ -42,14 +42,14 @@ export const menuPhotos = {
     caption: "A cup and a little time.",
   },
   "cold-coffee": {
-    src: "/assets/photos/cold-mocha.webp",
-    alt: "An iced chocolate coffee topped with cream",
-    caption: "Coffee, over ice.",
+    src: "/assets/posts/coconut-cloud.webp",
+    alt: "Coconut Cloud Americano in Fourth Place’s original post",
+    caption: "Coconut Cloud Americano",
   },
   coolers: {
-    src: "/assets/photos/citrus-cooler.jpg",
-    alt: "A colorful iced drink from the café menu",
-    caption: "Something cold for the table.",
+    src: "/assets/posts/velvet-guava.webp",
+    alt: "Velvet Guava in Fourth Place’s original post",
+    caption: "Velvet Guava",
   },
   snacks: {
     src: "/assets/photos/cheese-fries.jpg",
@@ -68,6 +68,8 @@ export const menuPhotos = {
   },
 };
 export const menuItemPhotos = {
+  "Coconut Cloud Americano": "/assets/posts/coconut-cloud.webp",
+  "Velvet Guava": "/assets/posts/velvet-guava.webp",
   "Classic Salted Fries": "/assets/photos/peri-peri-fries.jpg",
   "Cheesy Loaded Fries": "/assets/photos/cheese-fries.jpg",
 };

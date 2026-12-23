@@ -77,3 +77,9 @@ The SVG wheel replaces the canvas wheel. Three geometry tests pass for prize pos
 The local preview spin stops on the server result. Its button prevents duplicate spins. Account changes clear the displayed result and wheel state.
 
 The production frontend build passes after the palette, menu, and wheel changes. The preview uses the existing isolated databases.
+
+The Events page separates a past open mic from current announcements on Instagram. Its local data module records the source and Satara time offset.
+
+The November 25 post has conflicting dates. Its poster says November 28, but its caption says December 28. The page excludes that date.
+
+The mobile navigation closes after selection. Its Sketchbook link moves focus and scroll position to the sketchbook. The membership button has no gradient or border.

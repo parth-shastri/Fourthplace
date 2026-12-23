@@ -86,7 +86,7 @@ export default function Sketchbook() {
       <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
         <div>
           <h2 className="section-heading">
-            A page for{" "}
+            <span className="sketch-heading-start">A page for</span>{" "}
             <span className="accent-art sketch-lettering">
               <span className="sr-only">your next idea.</span>
               <img

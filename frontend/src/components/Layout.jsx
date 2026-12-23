@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { Menu, LogOut } from "lucide-react";
+import { Menu, LogOut, X } from "lucide-react";
 import { SiInstagram, SiWhatsapp } from "@icons-pack/react-simple-icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,13 +10,16 @@ import {
   SheetTitle,
   SheetDescription,
   SheetTrigger,
+  SheetClose,
 } from "@/components/ui/sheet";
+import "./public-navigation.css";
 import { site } from "@/lib/site";
 import { imageProps } from "@/lib/media";
 import { useAuth } from "../auth.jsx";
 const links = [
   ["/menu", "Menu"],
   ["/about", "Our story"],
+  ["/events", "Events"],
   ["/spin", "Spin"],
   ["/#sketchbook", "Sketchbook"],
   ["/feedback", "Guestbook"],
@@ -24,7 +27,13 @@ const links = [
 ];
 export default function Layout() {
   const [open, setOpen] = useState(false);
+  const menuTrigger = useRef(null);
+  const destination = useRef(null);
   const { customer, logoutCustomer } = useAuth();
+  function closeNavigation(to) {
+    destination.current = to.includes("#") ? to.split("#")[1] : null;
+    setOpen(false);
+  }
   return (
     <>
       <a href="#main-content" className="skip-link">
@@ -42,7 +51,7 @@ export default function Layout() {
             />
           </Link>
           <nav
-            className="hidden items-center gap-5 lg:flex"
+            className="hidden items-center gap-5 xl:flex"
             aria-label="Main navigation"
           >
             {links.map(([to, label]) =>
@@ -60,7 +69,7 @@ export default function Layout() {
           <div className="flex items-center gap-2">
             <Button
               asChild
-              variant="outline"
+              variant="ghost"
               className="header-join hidden sm:inline-flex"
             >
               <Link to={customer ? "/wallet" : "/register"}>
@@ -83,44 +92,68 @@ export default function Layout() {
                 <Button
                   size="icon"
                   variant="ghost"
-                  className="text-white lg:hidden"
+                  className="navigation-toggle xl:hidden"
+                  ref={menuTrigger}
                   aria-label="Open navigation"
+                  aria-expanded={open}
                 >
                   <Menu />
                 </Button>
               </SheetTrigger>
-              <SheetContent>
-                <SheetHeader>
-                  <SheetTitle>Fourth Place</SheetTitle>
-                  <SheetDescription>
+              <SheetContent
+                className="mobile-navigation"
+                showCloseButton={false}
+                onCloseAutoFocus={(event) => {
+                  event.preventDefault();
+                  menuTrigger.current?.focus({ preventScroll: true });
+                  const hash = destination.current;
+                  destination.current = null;
+                  if (hash) requestAnimationFrame(() => {
+                    const target = document.getElementById(hash);
+                    target?.scrollIntoView({ behavior: "instant" });
+                    target?.focus({ preventScroll: true });
+                  });
+                }}
+              >
+                <SheetHeader className="mobile-navigation-header">
+                  <SheetTitle className="sr-only">Fourth Place navigation</SheetTitle>
+                  <Link to="/" onClick={() => setOpen(false)} aria-label="Fourth Place home">
+                    <img src="/assets/fourthplace-logo-night.svg" width="512" height="201" alt="Fourth Place" />
+                  </Link>
+                  <SheetDescription className="sr-only">
                     Art, food, and music in Satara.
                   </SheetDescription>
+                  <SheetClose asChild>
+                    <Button variant="ghost" size="icon" className="navigation-close" aria-label="Close navigation">
+                      <X aria-hidden="true" />
+                    </Button>
+                  </SheetClose>
                 </SheetHeader>
                 <nav
-                  className="flex flex-col gap-2 p-6"
+                  className="mobile-navigation-links"
                   aria-label="Mobile navigation"
                 >
-                  {[
-                    ...links,
-                    [
-                      customer ? "/wallet" : "/register",
-                      customer ? "Your wallet" : "Become a regular",
-                    ],
-                  ].map(([to, label]) => (
-                    <Button
-                      key={to}
-                      asChild
-                      variant="ghost"
-                      className="justify-start"
-                      onClick={() => setOpen(false)}
-                    >
-                      <Link to={to}>{label}</Link>
-                    </Button>
-                  ))}
+                  {links.map(([to, label]) =>
+                    to.includes("#") ? (
+                      <Link key={to} to={to} onClick={() => closeNavigation(to)}>{label}</Link>
+                    ) : (
+                      <NavLink key={to} to={to} onClick={() => closeNavigation(to)}>{label}</NavLink>
+                    ),
+                  )}
+                </nav>
+                <div className="mobile-navigation-bottom">
+                  <p className="mobile-navigation-lettering">
+                    <img src="/assets/lettering/art-food-music.svg" alt="Art, food, music" width="837" height="120" />
+                  </p>
+                  <Button asChild variant="ghost" className="header-join mobile-navigation-join">
+                    <Link to={customer ? "/wallet" : "/register"} onClick={() => setOpen(false)}>
+                      {customer ? "Your wallet" : "Become a regular"}
+                    </Link>
+                  </Button>
                   {customer && (
                     <Button
                       variant="ghost"
-                      className="justify-start"
+                      className="mobile-navigation-signout"
                       onClick={() => {
                         logoutCustomer();
                         setOpen(false);
@@ -129,7 +162,12 @@ export default function Layout() {
                       Sign out <LogOut />
                     </Button>
                   )}
-                </nav>
+                  <div className="mobile-navigation-socials">
+                    <a href={site.instagram} target="_blank" rel="noreferrer"><SiInstagram size={19} /> Instagram</a>
+                    <a href={site.whatsapp} target="_blank" rel="noreferrer"><SiWhatsapp size={19} /> WhatsApp</a>
+                  </div>
+                  <p className="mobile-navigation-hours">Shaniwar Peth, Satara<br />{site.hours}</p>
+                </div>
               </SheetContent>
             </Sheet>
           </div>
@@ -156,6 +194,7 @@ export default function Layout() {
             >
               <Link to="/menu">Menu</Link>
               <Link to="/about">Our story</Link>
+              <Link to="/events">Events</Link>
               <Link to="/#gallery">The gallery</Link>
               <Link to="/#sketchbook">Sketchbook</Link>
               <Link to="/feedback">Guestbook</Link>

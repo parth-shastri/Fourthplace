@@ -1,0 +1,26 @@
+{
+  "retrieved": "2026-12-23",
+  "assets": [
+    {
+      "file": "frontend/public/assets/posts/coconut-cloud.webp",
+      "source": "https://www.instagram.com/fourthplace__/p/DfM2s3hoJzW/",
+      "subject": "Coconut Cloud Americano",
+      "sourceDimensions": [1088, 1344],
+      "processing": "WebP conversion without content changes"
+    },
+    {
+      "file": "frontend/public/assets/posts/velvet-guava.webp",
+      "source": "https://www.instagram.com/fourthplace__/p/Deozrc8uyCu/",
+      "subject": "Velvet Guava",
+      "sourceDimensions": [1088, 1344],
+      "processing": "WebP conversion without content changes"
+    },
+    {
+      "file": "frontend/public/assets/posts/open-mic-december.webp",
+      "source": "https://www.instagram.com/fourthplace__/p/DhDKeBIoVzY/",
+      "subject": "Open Mic poster for December 19, 2026",
+      "sourceDimensions": [1080, 1350],
+      "processing": "WebP conversion without content changes"
+    }
+  ]
+}

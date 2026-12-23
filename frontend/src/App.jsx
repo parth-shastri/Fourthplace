@@ -4,6 +4,7 @@ import Layout from "./components/Layout.jsx";
 import Home from "./pages/Home.jsx";
 const Menu = lazy(() => import("./pages/Menu.jsx"));
 const About = lazy(() => import("./pages/About.jsx"));
+const Events = lazy(() => import("./pages/Events.jsx"));
 const Location = lazy(() => import("./pages/Location.jsx"));
 const Feedback = lazy(() => import("./pages/Feedback.jsx"));
 const Register = lazy(() => import("./pages/Register.jsx"));
@@ -21,13 +22,16 @@ export default function App() {
   const location = useLocation();
   useEffect(() => {
     if (location.hash) {
-      requestAnimationFrame(() =>
-        document.getElementById(location.hash.slice(1))?.scrollIntoView(),
-      );
+      const frame = requestAnimationFrame(() => {
+        const target = document.getElementById(location.hash.slice(1));
+        target?.scrollIntoView({ behavior: "instant" });
+        target?.focus({ preventScroll: true });
+      });
+      return () => cancelAnimationFrame(frame);
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.hash, location.key]);
   return (
     <Suspense
       fallback={
@@ -55,6 +59,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/menu" element={<Menu />} />
           <Route path="/about" element={<About />} />
+          <Route path="/events" element={<Events />} />
           <Route path="/location" element={<Location />} />
           <Route path="/feedback" element={<Feedback />} />
           <Route path="/register" element={<Register />} />

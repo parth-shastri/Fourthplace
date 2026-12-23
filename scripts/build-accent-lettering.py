@@ -17,6 +17,8 @@ RECIPES = {
     "to-chance": (["TO CHANCE."], "#f9d290"),
     "art-food-music": (["ART, FOOD, MUSIC"], "#f9d290"),
     "next-idea": (["YOUR NEXT IDEA."], "#15362e"),
+    "favorites": (["A FEW FAVORITES."], "#f9d290"),
+    "paint-place": (["THE PAINT. THE PLACE."], "#15362e"),
 }
 
 
