@@ -36,7 +36,9 @@ The menu uses photographs beside each section and square dietary marks. Existing
 
 The footer includes a 2172-pixel image variant. Its responsive sizes account for the full image width behind the mobile crop.
 
-The food and drink images use café posts as references. The Events page uses the original December 19 open mic poster.
+The food and drink images use café posts as references. The Open Mic poster now states **Every Saturday night**, as the owner confirmed.
+
+The edited poster removes the old calendar date, clock time, and entry prices. The Events page and story timeline use the same weekly schedule.
 
 `docs/post-sources.json` records the source links and dimensions. Edited food and drink images remove text overlays. CSS controls the visible crop and photo overflow.
 

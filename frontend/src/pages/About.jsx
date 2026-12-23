@@ -1,17 +1,13 @@
 import { imageProps } from "@/lib/media";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { pastEvents } from "@/lib/events";
+import { openMic } from "@/lib/events";
 import { galleryPhotos } from "@/lib/photos";
 import "./about.css";
 
 const art = galleryPhotos.find((photo) => photo.id === "house-art-table");
 const lunch = galleryPhotos.find((photo) => photo.id === "house-coffee");
 const music = galleryPhotos.find((photo) => photo.id === "house-music");
-const openMic = pastEvents.find(
-  (event) =>
-    event.source === "https://www.instagram.com/fourthplace__/p/DhDKeBIoVzY/",
-);
 
 export default function About() {
   return (
@@ -105,14 +101,11 @@ export default function About() {
             <li>
               <div>
                 <h3>Open Mic at Fourth Place</h3>
-                <time dateTime={openMic.startsAt}>
-                  December 19, 2026 at 7 PM
-                </time>
+                <p className="story-schedule">{openMic.schedule}</p>
                 <p>
-                  We invited performers to take the mic at the café.{" "}
-                  {openMic.entry}
+                  Saturday nights bring music, poetry, and comedy to the café.
                 </p>
-                <a href={openMic.source}>See the original announcement</a>
+                <a href={openMic.source}>Open Mic updates on Instagram</a>
               </div>
               <figure className="story-music">
                 <img

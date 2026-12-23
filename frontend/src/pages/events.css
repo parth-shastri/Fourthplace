@@ -61,22 +61,22 @@
   font-size: 14px;
   padding: 12px 0 3px;
 }
-.events-archive {
+.events-program {
   margin-top: clamp(80px, 9vw, 128px);
 }
-.events-archive h2 {
+.events-program h2 {
   font-size: clamp(38px, 4.5vw, 60px);
   padding-bottom: 20px;
   border-bottom: 1px solid #15362e4d;
 }
-.events-archive article,
+.events-program article,
 .events-activities {
   display: grid;
   grid-template-columns: 44% 1fr;
   gap: 8%;
   align-items: center;
 }
-.events-archive article {
+.events-program article {
   padding-block: clamp(44px, 5vw, 72px);
   border-bottom: 1px solid #15362e4d;
 }
@@ -93,21 +93,22 @@
   transform: rotate(-3deg);
   box-shadow: 0 14px 22px -10px #132c266e;
 }
-.events-archive h3 {
+.events-program h3 {
   font-size: clamp(30px, 3.5vw, 46px);
 }
-.events-details time {
+.events-details .events-schedule {
   display: block;
   margin-block: 16px;
   font-size: clamp(18px, 1.8vw, 24px);
   font-weight: 500;
   letter-spacing: -0.02em;
+  color: var(--event-green);
 }
 .events-details p {
   max-width: 35ch;
   line-height: 1.6;
 }
-.events-archive a {
+.events-program a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -116,7 +117,7 @@
   font-weight: 500;
   text-decoration: underline;
 }
-.events-archive a:hover {
+.events-program a:hover {
   text-decoration-thickness: 2px;
 }
 .events-activities {
@@ -135,7 +136,7 @@
     padding-block: 24px 56px;
   }
   .events-cover,
-  .events-archive article,
+  .events-program article,
   .events-activities {
     display: block;
   }
@@ -164,7 +165,7 @@
   .events-poster {
     margin-block: 18px 56px;
   }
-  .events-archive article {
+  .events-program article {
     padding-block: 36px 26px;
   }
   .events-activities {

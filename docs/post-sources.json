@@ -34,11 +34,13 @@
       "processing": "Text and logo removal with image editing, followed by WebP conversion"
     },
     {
-      "file": "frontend/public/assets/posts/open-mic-december.webp",
+      "file": "frontend/public/assets/posts/open-mic-weekly.webp",
       "source": "https://www.instagram.com/fourthplace__/p/DhDKeBIoVzY/",
-      "subject": "Open Mic poster for December 19, 2026",
+      "subject": "Weekly Open Mic poster",
       "sourceDimensions": [1080, 1350],
-      "processing": "WebP conversion without content changes"
+      "outputDimensions": [1122, 1402],
+      "scheduleSource": "The owner confirmed every Saturday night on December 23, 2026",
+      "processing": "Past dates, times, and prices removed. Weekly schedule added with image editing, followed by WebP conversion"
     }
   ]
 }

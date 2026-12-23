@@ -78,12 +78,12 @@ The local preview spin stops on the server result. Its button prevents duplicate
 
 The production frontend build passes after the palette, menu, and wheel changes. The preview uses the existing isolated databases.
 
-The Events page separates a past open mic from current announcements on Instagram. Its local data module records the source and Satara time offset.
+The Events page lists Open Mic every Saturday night, as the owner confirmed. Its local data module supplies the same schedule to the story timeline.
 
-The November 25 post has conflicting dates. Its poster says November 28, but its caption says December 28. The page excludes that date.
+The poster and page omit old calendar dates, clock times, and entry prices. Instagram links supply current event details.
 
 The mobile navigation closes after selection. Its Sketchbook link moves focus and scroll position to the sketchbook. The membership button has no gradient or border.
 
-The story page uses a vertical timeline. Art kits and the Chicken High Protein Panini appear without unconfirmed dates. The open mic uses its December 19 date.
+The story page uses a vertical timeline. Art kits and the Chicken High Protein Panini appear without unconfirmed dates. Open Mic uses its weekly schedule.
 
 The hero has no horizontal divider. Public buttons use rounded corners, larger action buttons, and visible focus states.

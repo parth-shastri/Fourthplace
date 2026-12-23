@@ -1,23 +1,13 @@
 import { ArrowRight } from "lucide-react";
 import { SiInstagram } from "@icons-pack/react-simple-icons";
 import { Button } from "@/components/ui/button";
-import { eventProfile, pastEvents } from "@/lib/events";
+import { eventProfile, openMic } from "@/lib/events";
 import { imageProps } from "@/lib/media";
 import { galleryPhotos } from "@/lib/photos";
 import { site } from "@/lib/site";
 import "./events.css";
 
 const music = galleryPhotos.find((photo) => photo.id === "house-music");
-const eventDate = new Intl.DateTimeFormat("en-US", {
-  timeZone: "Asia/Kolkata",
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  hour: "numeric",
-  minute: "2-digit",
-});
-
 export default function Events() {
   return (
     <div className="page-width events-page">
@@ -31,8 +21,8 @@ export default function Events() {
             alt="Art, food, music"
           />
           <p>
-            Open mics, art workshops, and time together. Find the next dates
-            and event details on Instagram.
+            Open Mic every Saturday night. Art, music, and time together.
+            Follow Instagram for event updates.
           </p>
           <Button asChild className="events-instagram">
             <a href={site.instagram}>
@@ -51,44 +41,40 @@ export default function Events() {
           <figcaption>Paintings and a guitar at the café</figcaption>
         </figure>
       </div>
-      <section aria-labelledby="archive-heading" className="events-archive">
-        <h2 id="archive-heading">Past events</h2>
-        {pastEvents.map((event) => (
-          <article key={event.source}>
-            <div className="events-poster">
-              <img
-                {...imageProps(event.poster)}
-                width="1080"
-                height="1350"
-                sizes="(max-width: 750px) 80vw, 340px"
-                alt={`Poster for the past ${event.title} event`}
-                loading="lazy"
-              />
-            </div>
-            <div className="events-details">
-              <h3>{event.title}</h3>
-              <time dateTime={event.startsAt}>
-                {eventDate.format(new Date(event.startsAt))}
-              </time>
-              <p>{event.entry}</p>
-              <a href={event.source}>
-                See the original post{" "}
-                <ArrowRight aria-hidden="true" size={18} />
-              </a>
-            </div>
-          </article>
-        ))}
+      <section aria-labelledby="open-mic-heading" className="events-program">
+        <h2 id="open-mic-heading">{openMic.title}</h2>
+        <article>
+          <div className="events-poster">
+            <img
+              {...imageProps(openMic.poster)}
+              width="1122"
+              height="1402"
+              sizes="(max-width: 750px) 80vw, 340px"
+              alt="Open Mic at Fourth Place, every Saturday night"
+              loading="lazy"
+            />
+          </div>
+          <div className="events-details">
+            <p className="events-schedule">{openMic.schedule}</p>
+            <p>{openMic.description}</p>
+            <a href={openMic.source}>
+              Open Mic updates on Instagram{" "}
+              <ArrowRight aria-hidden="true" size={18} />
+            </a>
+          </div>
+        </article>
         <div className="events-activities">
-          <h3>Other past events</h3>
+          <h3>More at Fourth Place</h3>
           <div>
             <ul>
-              {eventProfile.pastActivities.map((activity) => (
+              {eventProfile.activities.map((activity) => (
                 <li key={activity}>{activity}</li>
               ))}
             </ul>
+            <p className="mt-4">And much more.</p>
             <a href={eventProfile.source}>
-              Browse the café posts{" "}
-              <ArrowRight aria-hidden="true" size={18} />
+              <SiInstagram aria-hidden="true" size={18} />
+              Follow us on Instagram for updates
             </a>
           </div>
         </div>

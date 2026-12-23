@@ -87,10 +87,12 @@
   font-size: clamp(30px, 3.3vw, 44px);
   max-width: 18ch;
 }
-.story-timeline time {
+.story-timeline .story-schedule {
   display: block;
   margin-top: 18px;
   font-weight: 600;
+  color: var(--pine);
+  font-size: 20px;
 }
 .story-timeline p {
   color: var(--color-muted-foreground);
