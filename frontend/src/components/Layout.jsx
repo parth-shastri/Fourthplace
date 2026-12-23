@@ -142,7 +142,7 @@ export default function Layout() {
         <img
           className="footer-art"
           {...imageProps("/assets/footer-ink-wash.png")}
-          sizes="100vw"
+          sizes="(max-width: 639px) 1980px, (max-width: 1710px) 1710px, 100vw"
           alt=""
           loading="lazy"
           decoding="async"

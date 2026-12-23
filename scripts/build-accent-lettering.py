@@ -10,12 +10,13 @@ from fontTools.ttLib import TTFont
 
 
 RECIPES = {
-    "make-something": (["AND MAKE SOMETHING."], "#e6ce78"),
-    "make-something-mobile": (["AND MAKE", "SOMETHING."], "#e6ce78"),
-    "fourth-place": (["FOR FOURTH PLACE."], "#47745a"),
-    "to-chance": (["TO CHANCE."], "#e6ce78"),
-    "art-food-music": (["ART, FOOD, MUSIC"], "#e6ce78"),
-    "next-idea": (["YOUR NEXT IDEA."], "#47745a"),
+    "make-something": (["AND MAKE SOMETHING."], "#f9d290"),
+    "make-something-mobile": (["AND MAKE", "SOMETHING."], "#f9d290"),
+    "fourth-place": (["FOR FOURTH PLACE."], "#15362e"),
+    "on-house": (["ON THE HOUSE."], "#f9d290"),
+    "to-chance": (["TO CHANCE."], "#f9d290"),
+    "art-food-music": (["ART, FOOD, MUSIC"], "#f9d290"),
+    "next-idea": (["YOUR NEXT IDEA."], "#15362e"),
 }
 
 

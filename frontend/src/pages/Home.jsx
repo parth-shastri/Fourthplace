@@ -17,6 +17,10 @@ export default function Home() {
           alt="The courtyard at Fourth Place Art Cafe"
           fetchPriority="high"
         />
+        <div className="botanical-layer" aria-hidden="true">
+          <img className="botanical-hero-left" src="/assets/botanical-sprig.svg" alt="" />
+          <img className="botanical-hero-right" src="/assets/botanical-branch.svg" alt="" />
+        </div>
         <div className="page-width w-full py-12 md:py-16">
           <h1>
             A space to pause.{" "}
@@ -80,7 +84,7 @@ export default function Home() {
           </Button>
         </div>
       </section>
-      <section className="favorites-room">
+      <section className="favorites-room botanical-scene">
         <div className="page-width py-14">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <h2 className="section-heading">A few favorites.</h2>
@@ -116,7 +120,7 @@ export default function Home() {
               <div key={name}>
                 <Link
                   to="/menu"
-                  className="mb-5 block overflow-hidden rounded-xl"
+                  className="favorite-photo mb-5 block overflow-hidden rounded-xl"
                 >
                   <img
                     {...imageProps(image)}
@@ -138,7 +142,7 @@ export default function Home() {
       </section>
       <GalleryMasonry />
       <section className="page-width pb-16">
-        <div className="spin-room grid items-center gap-10 rounded-2xl p-6 md:grid-cols-[1.2fr_1fr] md:p-12">
+        <div className="spin-room botanical-scene grid items-center gap-10 rounded-2xl p-6 md:grid-cols-[1.2fr_1fr] md:p-12">
           <div>
             <h2 className="section-heading">
               Leave a little{" "}

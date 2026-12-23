@@ -1,0 +1,371 @@
+.menu-page {
+  --glass-paper: #fdfcf7;
+  --menu-green: #15362e;
+  --menu-dark: #132c26;
+  --menu-gold: #f9d290;
+  color: var(--menu-green);
+  --tools-top: 96px;
+  padding-block: clamp(20px, 3vw, 44px) 80px;
+}
+.menu-page .cafe-cover {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1.2fr 1fr;
+  height: clamp(230px, 23vw, 300px);
+  gap: 5px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.menu-page .cafe-cover > div {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding-bottom: 32px;
+  color: #fdfcf7;
+  background: var(--menu-green);
+}
+.menu-page .cafe-cover > div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/assets/botanical-branch.svg") right -15px top -15px / 42%
+    auto no-repeat;
+}
+.menu-page h1 {
+  font-size: clamp(64px, 7vw, 96px);
+  line-height: 1;
+}
+.menu-page .cafe-script {
+  margin-top: 12px;
+  width: 73%;
+  aspect-ratio: 837 / 120;
+  background: var(--menu-gold);
+  mask: url("/assets/lettering/art-food-music.svg") center / contain no-repeat;
+}
+.menu-page figure {
+  overflow: hidden;
+  min-height: 0;
+}
+.menu-page figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.menu-page .cafe-book {
+  margin-top: -32px;
+  position: relative;
+}
+.menu-page .cafe-tools {
+  position: sticky;
+  top: var(--tools-top);
+  margin-inline: 2%;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px auto;
+  gap: 10px;
+  background: var(--glass-paper);
+  padding: 12px;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 #ffffffed,
+    0 10px 30px -12px #132c2652;
+}
+.menu-page .cafe-tools :is(input, button) {
+  height: 44px;
+  border-radius: 9px;
+  min-width: 0;
+  width: 100%;
+}
+.menu-page .cafe-tools :is(input, [data-slot="select-trigger"]) {
+  background: #fffdf8b8;
+  border-color: #15362e38;
+}
+.menu-page .cafe-tools :is(input, [data-slot="select-trigger"]):hover {
+  background: var(--card);
+  border-color: var(--menu-green);
+}
+.menu-page .cafe-tools .cafe-category {
+  display: none;
+}
+.menu-page [data-slot="select-value"] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.menu-page .cafe-pages {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 60px);
+  align-items: start;
+  margin-top: 40px;
+}
+.menu-page .cafe-index {
+  position: sticky;
+  top: 180px;
+  max-height: calc(100svh - 196px);
+  overflow: auto;
+  border-right: 1px solid #15362e35;
+  padding-right: 16px;
+}
+.menu-page .cafe-index button {
+  width: 100%;
+  justify-content: start;
+  height: 44px;
+  padding-inline: 14px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.menu-page .cafe-index button:focus-visible {
+  outline: 2px solid #9b7129;
+  outline-offset: -3px;
+}
+.menu-page .cafe-index [aria-pressed="true"] {
+  color: var(--menu-gold);
+  background: var(--menu-green);
+}
+.menu-page .cafe-tools .cafe-print {
+  color: #fdfcf7;
+  background: var(--menu-green);
+}
+.menu-page .cafe-tools .cafe-print:hover {
+  color: var(--menu-gold);
+  background: var(--menu-dark);
+}
+.menu-page .cafe-bestseller {
+  color: var(--menu-dark);
+  background: var(--menu-gold);
+}
+.menu-page .cafe-section + .cafe-section {
+  margin-top: 60px;
+}
+.menu-page .cafe-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: clamp(30px, 3.2vw, 44px);
+  padding-bottom: 16px;
+  border-bottom: 1px solid #a79462;
+}
+.menu-page .cafe-section h2 img {
+  width: 62px;
+  height: 44px;
+  object-fit: contain;
+}
+.menu-page .cafe-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34%;
+  gap: 4%;
+  align-items: start;
+}
+.menu-page .cafe-spread figure {
+  grid-area: 1/2;
+  position: sticky;
+  top: 180px;
+  margin-top: 18px;
+  border-radius: 12px;
+  aspect-ratio: 3/4;
+  max-height: 55svh;
+  width: 100%;
+}
+.menu-page .cafe-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 5%;
+}
+.menu-page .cafe-entry {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  gap: 12px;
+  padding-block: 18px;
+  border-bottom: 1px solid #15362e26;
+  overflow-wrap: anywhere;
+}
+.menu-page .cafe-entry::before {
+  content: "";
+  position: absolute;
+  inset: 0 -12px;
+  z-index: -1;
+  border-radius: 10px;
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s;
+}
+.menu-page .cafe-entry img {
+  width: min(20%, 80px);
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.menu-page .cafe-entry h3 {
+  font-size: clamp(18px, 1.55vw, 21px);
+  letter-spacing: -0.02em;
+}
+.menu-page .cafe-entry .numeric {
+  font-size: 18px;
+}
+.menu-page .cafe-leader {
+  flex: 1;
+  border-bottom: 1px dashed #15362e4d;
+  transform: translateY(-4px);
+}
+.menu-page .cafe-entry p {
+  margin-top: 5px;
+  color: var(--color-muted-foreground);
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 56ch;
+}
+.menu-page .cafe-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .menu-page {
+    --glass-paper: #faf9f0bf;
+  }
+  .menu-page .cafe-tools {
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .menu-page {
+    --glass-paper: #fdfcf7;
+  }
+  .menu-page .cafe-tools {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (hover: hover) {
+  .menu-page .cafe-entry:hover::before {
+    background: var(--glass-paper);
+    box-shadow: 0 8px 18px -10px #132c2645;
+  }
+  .menu-page .cafe-entry:hover .cafe-leader {
+    border-color: #9b7129;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .menu-page figure:hover img {
+    transform: scale(1.07);
+  }
+}
+@media (max-width: 999px), (max-height: 450px) {
+  .menu-page .cafe-index {
+    display: none;
+  }
+  .menu-page .cafe-pages {
+    display: block;
+  }
+  .menu-page .cafe-tools {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 190px) minmax(0, 185px) 46px;
+  }
+  .menu-page .cafe-tools .cafe-category {
+    display: flex;
+  }
+  .menu-page .cafe-print span {
+    display: none;
+  }
+  .menu-page .cafe-tools .cafe-print {
+    padding: 0;
+  }
+}
+@media (max-width: 699px) {
+  .menu-page .cafe-cover {
+    grid-template-columns: 1.3fr 1fr 1fr;
+    height: clamp(140px, 36vw, 205px);
+    gap: 3px;
+  }
+  .menu-page .cafe-cover figure:last-child {
+    display: none;
+  }
+  .menu-page .cafe-cover > div {
+    padding-bottom: 16px;
+  }
+  .menu-page h1 {
+    font-size: clamp(36px, 12vw, 68px);
+  }
+  .menu-page .cafe-script {
+    margin-top: 5px;
+    width: 85%;
+  }
+  .menu-page .cafe-cover > div::before {
+    background-position: right -7px top -7px;
+  }
+  .menu-page .cafe-book {
+    margin-top: -18px;
+  }
+  .menu-page .cafe-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px;
+    gap: 6px;
+    margin-inline: -6px;
+  }
+  .menu-page .cafe-search {
+    grid-column: 1/-1;
+    margin-right: 50px;
+  }
+  .menu-page .cafe-tools .cafe-print {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 44px;
+  }
+  .menu-page .cafe-tools [data-slot="select-trigger"] {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .menu-page .cafe-diet > svg:first-child {
+    display: none;
+  }
+  .menu-page .cafe-pages {
+    margin-top: 26px;
+  }
+  .menu-page .cafe-spread,
+  .menu-page .cafe-columns {
+    display: block;
+  }
+  .menu-page .cafe-spread figure {
+    position: static;
+    aspect-ratio: 2.25;
+    max-height: 200px;
+  }
+  .menu-page .cafe-section + .cafe-section {
+    margin-top: 38px;
+  }
+}
+@media (max-height: 450px) {
+  .menu-page .cafe-tools,
+  .menu-page .cafe-spread figure {
+    position: static;
+  }
+  .menu-page .cafe-tools {
+    position: relative;
+    top: auto;
+  }
+}
+.menu-page .cafe-diet-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-muted-foreground);
+  font-size: 13px;
+}
+.menu-page .cafe-diet-label svg {
+  color: #16763c;
+}
+.menu-page .cafe-diet-label[data-diet="non-vegetarian"] svg {
+  color: #bd3429;
+}
+.menu-page .cafe-diet-label[data-diet="egg"] svg {
+  color: #a4670c;
+}

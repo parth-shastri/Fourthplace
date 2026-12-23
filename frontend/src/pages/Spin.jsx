@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Gift } from "lucide-react";
 import { api } from "@/api";
 import { useAuth } from "@/auth";
 import SpinWheel from "@/components/SpinWheel";
@@ -12,10 +11,14 @@ export default function Spin() {
   const { customer, loginCustomer } = useAuth();
   const [result, setResult] = useState(null);
   useEffect(() => {
+    setResult(null);
+  }, [customer?.id]);
+  useEffect(() => {
     if (!customer) return;
+    let active = true;
     api("/auth/customer/me", { auth: true, role: "customer" })
       .then((profile) => {
-        if (profile.has_spun !== customer.has_spun) {
+        if (active && profile.has_spun !== customer.has_spun) {
           loginCustomer(localStorage.getItem("fp_customer_token"), {
             ...customer,
             ...profile,
@@ -23,6 +26,9 @@ export default function Spin() {
         }
       })
       .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, [customer?.id, customer?.has_spun]);
   function onResult(data) {
     setResult(data);
@@ -34,13 +40,14 @@ export default function Spin() {
   }
   return (
     <div className="page-width py-12 md:py-20">
-      <section className="spin-room grid items-center gap-10 rounded-2xl p-6 md:grid-cols-2 md:p-12">
+      <section className="spin-room botanical-scene spin-feature grid items-center gap-10 rounded-2xl p-6 md:grid-cols-2 md:p-12">
         <div>
-          <Gift size={32} className="mb-6 text-brand-lime" aria-hidden="true" />
           <h1 className="text-5xl md:text-6xl">
-            One spin,
-            <br />
-            on the house.
+            One spin,{" "}
+            <span className="accent-art house-lettering">
+              <span className="sr-only">on the house.</span>
+              <img src="/assets/lettering/on-house.svg" alt="" />
+            </span>
           </h1>
           <p className="mt-6 max-w-md text-lg text-white/85">
             A discount, a coffee, or a nudge to try the specials. Register and
@@ -69,6 +76,7 @@ export default function Spin() {
         </div>
         <div className="spin-board rounded-2xl p-5 md:p-8">
           <SpinWheel
+            key={customer?.id || "preview"}
             onResult={onResult}
             preview={!customer}
             disabled={customer?.has_spun}

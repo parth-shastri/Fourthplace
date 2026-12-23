@@ -31,7 +31,7 @@ for (const relative of inputs) {
   const targetWidth = relative==='cafe-hero.webp' ? width*4 : width*2;
   execFileSync('magick',[master,'-filter','Lanczos','-resize',String(targetWidth),'-strip','-quality','90',output],{stdio:'ignore'});
   const variants=[];
-  for (const size of [640,1280]) {
+  for (const size of (relative === 'footer-ink-wash.png' ? [640,1280,2172] : [640,1280])) {
     if (size>=targetWidth) continue;
     const filename=name+'-'+size+'.webp';
     execFileSync('magick',[output,'-filter','Lanczos','-resize',String(size),'-strip','-quality','87',path.join(assets,'enhanced',filename)],{stdio:'ignore'});

@@ -67,3 +67,13 @@ The sketchbook retains a drawing after reload. Undo, redo, and PNG export work i
 The preview uses isolated SQLite files and sample members. It does not modify the existing website database or the sibling NFC repository.
 
 The source check finds no em dashes or decorative dot separators. The documentation checker scores range from 0.00 to 0.36 findings per 100 words.
+
+## Checks on December 23, 2026
+
+The updated menu preserves all 67 entries, prices, descriptions, and printed pages. Browser checks cover category selection, dietary filters, and desktop and mobile layouts.
+
+The SVG wheel replaces the canvas wheel. Three geometry tests pass for prize positions, invalid prizes, and closed sectors.
+
+The local preview spin stops on the server result. Its button prevents duplicate spins. Account changes clear the displayed result and wheel state.
+
+The production frontend build passes after the palette, menu, and wheel changes. The preview uses the existing isolated databases.

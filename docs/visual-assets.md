@@ -26,6 +26,16 @@ The image build uses the official Real-ESRGAN x4plus model for small photographs
 
 The build saves WebP images and responsive variants in `frontend/public/assets/enhanced`. The manifest records source dimensions, output dimensions, and processing methods. Original images remain available.
 
+The post background supplies the main green, `#15362e`. Its lettering supplies the warm yellow, `#f9d290`. The shared theme and menu use these colors.
+
+Thin SVG leaf outlines follow the post treatment around photographs and green sections. The leaf artwork uses local assets without external image requests.
+
+The wheel uses SVG sectors, a brass rim, and the FP center mark. Its animation stops on the result from the server. Reduced motion skips the rotation.
+
+The menu uses photographs beside each section and square dietary marks. Existing Radix controls supply search filters and the printed menu dialog.
+
+The footer includes a 2172-pixel image variant. Its responsive sizes account for the full image width behind the mobile crop.
+
 Run the build from the repository root:
 
 ```sh
