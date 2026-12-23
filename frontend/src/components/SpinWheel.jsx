@@ -48,7 +48,7 @@ export default function SpinWheel({ onResult, disabled, preview = false }) {
       ctx.translate(cx, cy);
       ctx.rotate(angle + i * slice + slice / 2);
       ctx.fillStyle = "#183528";
-      ctx.font = "600 13px Jost Variable, sans-serif";
+      ctx.font = "600 13px 'Helvetica Neue', Helvetica, Arial, sans-serif";
       ctx.fillText(p.label, r * 0.28, 4);
       ctx.restore();
     });

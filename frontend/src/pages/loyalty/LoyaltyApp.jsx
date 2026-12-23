@@ -1,9 +1,9 @@
+import { imageProps } from "@/lib/media";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   Activity,
-  ArrowDownLeft,
-  ArrowUpRight,
+  ReceiptText,
   BarChart3,
   Check,
   ChevronLeft,
@@ -349,7 +349,7 @@ export default function LoyaltyApp() {
       <aside className="studio-sidebar p-5">
         <Link to="/" aria-label="Fourth Place website">
           <img
-            src="/assets/fourthplace-logo-day.png"
+            src="/assets/fourthplace-logo-day.svg"
             alt="Fourth Place"
             className="mb-8 mt-3 w-44"
           />
@@ -407,10 +407,7 @@ export default function LoyaltyApp() {
           </div>
           <div className="flex items-center gap-4">
             <Button asChild variant="ghost" size="sm">
-              <Link to="/">
-                Website
-                <ArrowUpRight />
-              </Link>
+              <Link to="/">Website</Link>
             </Button>
             <Button
               asChild
@@ -497,7 +494,8 @@ function StaffLogin({ boot, onLogin }) {
       <section className="relative hidden bg-ink lg:block">
         <img
           className="absolute inset-0 h-full w-full object-cover opacity-75"
-          src="/assets/cafe-hero.webp"
+          {...imageProps("/assets/cafe-hero.webp")}
+          sizes="100vw"
           alt="Fourth Place courtyard"
         />
         <div className="absolute inset-x-10 bottom-10 rounded-xl bg-[#153d30dc] p-8 text-white backdrop-blur-xl">
@@ -512,7 +510,7 @@ function StaffLogin({ boot, onLogin }) {
         <div className="w-full max-w-sm">
           <Link to="/">
             <img
-              src="/assets/fourthplace-logo-day.png"
+              src="/assets/fourthplace-logo-day.svg"
               alt="Fourth Place"
               className="mb-12 w-52"
             />
@@ -547,7 +545,6 @@ function StaffLogin({ boot, onLogin }) {
               )}
               <Button type="submit" disabled={pending} className="w-full">
                 {pending ? "Signing in…" : "Sign in"}
-                <ArrowUpRight />
               </Button>
             </form>
           ) : (
@@ -1085,7 +1082,7 @@ function Counter({ demo, version, changed }) {
                           size="icon"
                           aria-label="Find card"
                         >
-                          <ArrowUpRight />
+                          <Search />
                         </Button>
                       </div>
                       <p className="text-xs text-muted-foreground">
@@ -1103,7 +1100,6 @@ function Counter({ demo, version, changed }) {
                         }}
                       >
                         Try a sample card
-                        <ArrowUpRight />
                       </Button>
                     )}
                   </CardContent>
@@ -1706,7 +1702,6 @@ function Members({ changed }) {
                             aria-label={`Open ${row.name}`}
                           >
                             Open
-                            <ArrowUpRight />
                           </Button>
                         </TableCell>
                       </TableRow>
@@ -1986,9 +1981,9 @@ function ActivityTable({ rows, compact = false }) {
                 <TableCell>
                   <p className="flex items-center gap-2">
                     {row.kind === "purchase" ? (
-                      <ArrowUpRight size={14} className="text-primary" />
+                      <ReceiptText size={14} className="text-primary" />
                     ) : (
-                      <ArrowDownLeft size={14} className="text-[#9b7129]" />
+                      <Gift size={14} className="text-[#9b7129]" />
                     )}
                     {row.kind === "purchase" ? "Purchase" : "Redemption"}
                   </p>

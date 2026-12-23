@@ -1,3 +1,4 @@
+import { imageProps } from "@/lib/media";
 import { useEffect, useState } from "react";
 import {
   Search,
@@ -82,7 +83,7 @@ export default function Menu() {
           </Button>
         </div>
         <img
-          src="/assets/photos/cafe-moments.webp"
+          {...imageProps("/assets/photos/cafe-moments.webp")}
           alt="Coffee and sandwiches at Fourth Place"
           className="aspect-[4/3] w-full rounded-xl object-cover"
           fetchPriority="high"
@@ -192,7 +193,8 @@ export default function Menu() {
                   {photo && (
                     <figure className="menu-photo overflow-hidden rounded-xl lg:sticky lg:top-44">
                       <img
-                        src={photo.src}
+                        {...imageProps(photo.src)}
+                        sizes="(max-width: 1023px) 100vw, 280px"
                         alt={photo.alt}
                         loading="lazy"
                         decoding="async"
@@ -211,7 +213,9 @@ export default function Menu() {
                       >
                         {(item.image_url || menuItemPhotos[item.name]) && (
                           <img
-                            src={item.image_url || menuItemPhotos[item.name]}
+                            {...imageProps(
+                              item.image_url || menuItemPhotos[item.name],
+                            )}
                             alt={item.name}
                             loading="lazy"
                             className="aspect-[16/9] w-full object-cover"
@@ -320,7 +324,8 @@ export default function Menu() {
           </div>
           {print && (
             <img
-              src={`/assets/menu/${print}.jpeg`}
+              {...imageProps(`/assets/menu/${print}.jpeg`)}
+              sizes="(max-width: 767px) 100vw, 750px"
               alt={`${menuSections.find(([id]) => id === print)?.[1]} printed menu`}
               className="w-full"
             />

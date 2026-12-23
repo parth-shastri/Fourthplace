@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Gift } from "lucide-react";
+import { Gift } from "lucide-react";
 import { api } from "@/api";
 import { useAuth } from "@/auth";
 import SpinWheel from "@/components/SpinWheel";
@@ -55,9 +55,7 @@ export default function Spin() {
               asChild
               className="mt-8 bg-brand-lime text-brand-forest hover:bg-white"
             >
-              <Link to="/register?next=spin">
-                Register to spin <ArrowUpRight />
-              </Link>
+              <Link to="/register?next=spin">Register to spin</Link>
             </Button>
           ) : (
             <Button
@@ -65,9 +63,7 @@ export default function Spin() {
               variant="outline"
               className="mt-8 border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
             >
-              <Link to="/wallet">
-                Your wallet <ArrowUpRight />
-              </Link>
+              <Link to="/wallet">Your wallet</Link>
             </Button>
           )}
         </div>

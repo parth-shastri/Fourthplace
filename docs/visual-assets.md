@@ -1,0 +1,25 @@
+# Visual assets
+
+The interface uses Helvetica Neue, with Helvetica, Arial, and sans-serif as fallbacks. The Instagram headline sample most closely matches Helvetica Neue Bold.
+
+The comparison uses the full-resolution Arrabbiata post at `https://www.instagram.com/p/DfR7OttOQa0/`. A local glyph comparison scores Helvetica Neue Bold above the other installed fonts. The post does not expose its original font metadata.
+
+The site uses installed fonts. It does not distribute licensed Apple font files. Devices without Helvetica Neue use the fallback fonts.
+
+The SVG logos trace the original logo outlines. They preserve the FP mark and original lettering. The favicon uses the SVG FP mark.
+
+The footer uses generated paint and wash artwork. Its source PNG remains in `frontend/public/assets/footer-ink-wash.png`. The links appear above the artwork at the upper left. The logo appears at the lower right.
+
+The image build uses the official Real-ESRGAN x4plus model for small photographs. It uses Lanczos for printed pages and large images. Larger dimensions do not restore lost original detail.
+
+The build saves WebP images and responsive variants in `frontend/public/assets/enhanced`. The manifest records source dimensions, output dimensions, and processing methods. Original images remain available.
+
+Run the build from the repository root:
+
+```sh
+FP_UPSCALER_BIN=/path/to/realesrgan-ncnn-vulkan \
+FP_UPSCALER_MODELS=/path/to/models \
+node scripts/build-image-assets.mjs
+```
+
+The command requires ImageMagick and the official Real-ESRGAN portable package. It does not use Runway.

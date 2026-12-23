@@ -1,5 +1,5 @@
+import { imageProps } from "@/lib/media";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 export default function About() {
   return (
@@ -9,7 +9,9 @@ export default function About() {
           <h1 className="text-5xl md:text-6xl">
             Sourabh’s idea
             <br />
-            for Fourth Place.
+            <span className="brand-display text-brand-moss">
+              for Fourth Place.
+            </span>
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             A café where art, food, and music belong at the same table.
@@ -24,15 +26,13 @@ export default function About() {
             or see where the afternoon goes.
           </p>
           <Button asChild className="mt-8">
-            <Link to="/menu">
-              Find something you like
-              <ArrowUpRight />
-            </Link>
+            <Link to="/menu">Find something you like</Link>
           </Button>
         </div>
         <figure>
           <img
-            src="/assets/cafe-hero.webp"
+            {...imageProps("/assets/cafe-hero.webp")}
+            sizes="100vw"
             alt="Tables and plants in the Fourth Place courtyard"
             className="aspect-[4/5] w-full rounded-2xl object-cover"
           />

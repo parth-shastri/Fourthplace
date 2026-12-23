@@ -1,6 +1,6 @@
+import { imageProps } from "@/lib/media";
 import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 import { SiInstagram } from "@icons-pack/react-simple-icons";
 import { Button } from "@/components/ui/button";
 import GalleryMasonry from "@/components/GalleryMasonry";
@@ -12,15 +12,17 @@ export default function Home() {
     <>
       <section className="hero-photo">
         <img
-          src="/assets/cafe-hero.webp"
+          {...imageProps("/assets/cafe-hero.webp")}
+          sizes="100vw"
           alt="The courtyard at Fourth Place Art Cafe"
           fetchPriority="high"
         />
         <div className="page-width w-full py-12 md:py-16">
           <h1>
-            A café for art,
-            <br />
-            food, and music.
+            A space to pause.
+            <span className="brand-display hero-lettering">
+              And make something.
+            </span>
           </h1>
           <p className="mt-6 max-w-md text-lg text-white/90">
             Find a table in Satara. Bring a friend, try an art kit, or stay for
@@ -28,20 +30,14 @@ export default function Home() {
           </p>
           <div className="hero-actions mt-8 flex gap-3">
             <Button asChild className="bg-white text-ink hover:bg-white/90">
-              <Link to="/menu">
-                See the menu
-                <ArrowUpRight />
-              </Link>
+              <Link to="/menu">See the menu</Link>
             </Button>
             <Button
               asChild
               variant="outline"
               className="border-white/50 bg-white/10 text-white backdrop-blur-xl hover:bg-white/20 hover:text-white"
             >
-              <Link to="/spin">
-                Spin for a treat
-                <ArrowUpRight />
-              </Link>
+              <Link to="/spin">Spin for a treat</Link>
             </Button>
           </div>
           <div className="mt-14 flex flex-wrap justify-between gap-4 border-t border-white/30 pt-5 text-sm text-white/85">
@@ -66,10 +62,7 @@ export default function Home() {
             start with a blank canvas or just find a seat.
           </p>
           <Button asChild variant="link" className="mt-5 px-0">
-            <Link to="/about">
-              Meet the idea behind the café
-              <ArrowUpRight />
-            </Link>
+            <Link to="/about">Meet the idea behind the café</Link>
           </Button>
         </div>
       </section>
@@ -82,10 +75,7 @@ export default function Home() {
               variant="outline"
               className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
             >
-              <Link to="/menu">
-                The full menu
-                <ArrowUpRight />
-              </Link>
+              <Link to="/menu">The full menu</Link>
             </Button>
           </div>
           <div className="grid gap-6 md:grid-cols-3">
@@ -115,7 +105,8 @@ export default function Home() {
                   className="mb-5 block overflow-hidden rounded-xl"
                 >
                   <img
-                    src={image}
+                    {...imageProps(image)}
+                    sizes="(max-width: 767px) 100vw, 33vw"
                     alt={name}
                     loading="lazy"
                     className="aspect-[4/3] w-full object-cover"
@@ -151,9 +142,7 @@ export default function Home() {
               asChild
               className="mt-7 bg-brand-lime text-brand-forest hover:bg-white"
             >
-              <Link to="/spin">
-                Spin for a treat <ArrowUpRight />
-              </Link>
+              <Link to="/spin">Spin for a treat</Link>
             </Button>
           </div>
           <div className="spin-board rounded-2xl p-6">
@@ -181,7 +170,7 @@ export default function Home() {
         </Suspense>
       </div>
       <section className="page-width">
-        <div className="glass flex flex-wrap items-center justify-between gap-6 rounded-2xl px-6 py-9 md:px-10">
+        <div className="social-note flex flex-wrap items-center justify-between gap-6 py-9">
           <div>
             <h2 className="text-3xl">See what is happening.</h2>
             <p className="mt-3 text-muted-foreground">
@@ -192,7 +181,6 @@ export default function Home() {
             <a href={site.instagram} target="_blank" rel="noreferrer">
               <SiInstagram size={18} />
               Fourth Place on Instagram
-              <ArrowUpRight />
             </a>
           </Button>
         </div>

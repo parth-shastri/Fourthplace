@@ -1,3 +1,4 @@
+import { imageProps } from "@/lib/media";
 import { useEffect, useState } from "react";
 import { api } from "@/api";
 import { Button } from "@/components/ui/button";
@@ -41,7 +42,8 @@ export default function GalleryMasonry() {
               onClick={() => setActive(image)}
             >
               <img
-                src={image.image_url}
+                {...imageProps(image.image_url)}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                 alt={image.alt || image.title || "Fourth Place café"}
                 loading="lazy"
                 decoding="async"
@@ -67,7 +69,8 @@ export default function GalleryMasonry() {
           </DialogHeader>
           {active && (
             <img
-              src={active.image_url}
+              {...imageProps(active.image_url)}
+              sizes="90vw"
               alt={active.alt || active.title || "Fourth Place café"}
               className="max-h-[70svh] w-full object-contain"
             />

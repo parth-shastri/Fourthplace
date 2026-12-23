@@ -12,13 +12,13 @@ The website studio used small labels and inconsistent chart colors. Its menu edi
 
 ## Component and design decisions
 
-Jost connects the interface to the existing logo. The theme preserves forest green and gold. Translucent navigation and panels use stronger surfaces behind forms and tables.
+Helvetica Neue replaces Jost and the handwritten font. The theme preserves forest green and gold. Translucent navigation uses a strong surface behind the links.
 
 shadcn/ui supplies controls, dialogs, sheets, tabs, tables, tooltips, and notifications. Radix handles their interaction behavior. Recharts supplies analytics plots. React Sketch Canvas supplies drawing behavior. Simple Icons supplies social logos.
 
 Application code composes these components and connects them to the APIs. The interface does not replace library keyboard or focus behavior with custom controls.
 
-The build loads public pages, the sketchbook, and administration screens in separate bundles. Fonts use local files.
+The build loads public pages, the sketchbook, and administration screens in separate bundles. The font stack uses Helvetica Neue, Helvetica, Arial, and sans-serif.
 
 The public website uses the original forest, moss, and sage greens. The navigation includes Spin and Guestbook. The spin page shows its wheel before sign-in. The registration page returns guests to the wheel when they arrive from that page.
 

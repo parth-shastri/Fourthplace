@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { Menu, ArrowUpRight, MapPin, Phone, LogOut } from "lucide-react";
+import { Menu, LogOut } from "lucide-react";
 import { SiInstagram, SiWhatsapp } from "@icons-pack/react-simple-icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,6 +12,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { site } from "@/lib/site";
+import { imageProps } from "@/lib/media";
 import { useAuth } from "../auth.jsx";
 const links = [
   ["/menu", "Menu"],
@@ -33,7 +34,7 @@ export default function Layout() {
         <div className="page-width flex min-h-22 items-center justify-between gap-5">
           <Link to="/" aria-label="Fourth Place home">
             <img
-              src="/assets/fourthplace-logo-night.png"
+              src="/assets/fourthplace-logo-night.svg"
               alt="Fourth Place"
               className="w-40 sm:w-48"
               width="512"
@@ -64,7 +65,6 @@ export default function Layout() {
             >
               <Link to={customer ? "/wallet" : "/register"}>
                 {customer ? "Your wallet" : "Become a regular"}
-                <ArrowUpRight />
               </Link>
             </Button>
             {customer && (
@@ -138,73 +138,58 @@ export default function Layout() {
       <main id="main-content">
         <Outlet />
       </main>
-      <footer className="public-footer mt-20">
-        <div className="page-width grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
-          <div>
+      <footer id="footer" className="public-footer footer-panel mt-20">
+        <img
+          className="footer-art"
+          {...imageProps("/assets/footer-ink-wash.png")}
+          sizes="100vw"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="footer-overlay" aria-hidden="true" />
+        <div className="footer-content page-width">
+          <div className="footer-links">
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-col items-start gap-3"
+            >
+              <Link to="/menu">Menu</Link>
+              <Link to="/about">Our story</Link>
+              <Link to="/#gallery">The gallery</Link>
+              <Link to="/#sketchbook">Sketchbook</Link>
+              <Link to="/feedback">Guestbook</Link>
+            </nav>
+            <div className="flex flex-col items-start gap-3">
+              <a href={site.instagram} target="_blank" rel="noreferrer">
+                <SiInstagram size={17} aria-hidden="true" />
+                Instagram
+              </a>
+              <a href={site.whatsapp} target="_blank" rel="noreferrer">
+                <SiWhatsapp size={17} aria-hidden="true" />
+                WhatsApp
+              </a>
+              <a href={site.maps} target="_blank" rel="noreferrer">
+                Get directions
+              </a>
+              <a href="tel:+918006006989">{site.phone}</a>
+            </div>
+            <div className="footer-address">
+              <p>{site.address}</p>
+              <p className="mt-3">{site.hours}</p>
+            </div>
+          </div>
+          <span className="footer-copyright">
+            © {new Date().getFullYear()} Fourth Place Art Cafe
+          </span>
+          <Link to="/" className="footer-brand" aria-label="Fourth Place home">
             <img
-              src="/assets/fourthplace-logo-night.png"
+              src="/assets/fourthplace-logo-night.svg"
               alt="Fourth Place"
-              className="w-52"
               width="512"
               height="201"
             />
-            <p className="mt-5 max-w-xs text-muted-foreground">
-              Art, food, and music.
-              <br />A table in Satara, whenever you need one.
-            </p>
-          </div>
-          <div>
-            <h2 className="text-lg">Come over</h2>
-            <p className="mt-4 text-muted-foreground">{site.address}</p>
-            <p className="mt-2 text-muted-foreground">{site.hours}</p>
-            <Button asChild variant="link" className="mt-3 px-0">
-              <a href={site.maps} target="_blank" rel="noreferrer">
-                <MapPin />
-                Get directions
-                <ArrowUpRight />
-              </a>
-            </Button>
-          </div>
-          <div>
-            <h2 className="text-lg">Keep in touch</h2>
-            <div className="mt-4 flex flex-col items-start gap-3">
-              <a
-                className="flex min-h-9 items-center gap-3"
-                href={site.instagram}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <SiInstagram size={19} aria-hidden="true" />
-                Instagram
-                <ArrowUpRight size={14} />
-              </a>
-              <a
-                className="flex min-h-9 items-center gap-3"
-                href={site.whatsapp}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <SiWhatsapp size={19} aria-hidden="true" />
-                WhatsApp
-                <ArrowUpRight size={14} />
-              </a>
-              <a
-                className="flex min-h-9 items-center gap-3"
-                href="tel:+918006006989"
-              >
-                <Phone size={18} />
-                {site.phone}
-              </a>
-            </div>
-          </div>
-        </div>
-        <div className="page-width flex flex-wrap items-center justify-between gap-4 border-t border-border py-6 text-sm text-muted-foreground">
-          <span>© {new Date().getFullYear()} Fourth Place Art Cafe</span>
-          <div className="flex gap-6">
-            <Link to="/feedback">Leave feedback</Link>
-            <Link to="/staff">Staff counter</Link>
-            <Link to="/admin">Website admin</Link>
-          </div>
+          </Link>
         </div>
       </footer>
     </>

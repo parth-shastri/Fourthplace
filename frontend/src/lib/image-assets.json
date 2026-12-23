@@ -1,0 +1,439 @@
+{
+  "/assets/cafe-hero.webp": {
+    "sourceWidth": 768,
+    "sourceHeight": 1024,
+    "width": 3072,
+    "height": 4096,
+    "engine": "Real-ESRGAN x4plus",
+    "variants": [
+      {
+        "src": "/assets/enhanced/cafe-hero-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/cafe-hero-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/cafe-hero.webp",
+        "width": 3072
+      }
+    ]
+  },
+  "/assets/footer-ink-wash.png": {
+    "sourceWidth": 2172,
+    "sourceHeight": 724,
+    "width": 4344,
+    "height": 1448,
+    "engine": "Lanczos",
+    "variants": [
+      {
+        "src": "/assets/enhanced/footer-ink-wash-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/footer-ink-wash-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/footer-ink-wash.webp",
+        "width": 4344
+      }
+    ]
+  },
+  "/assets/photos/art-collection.jpg": {
+    "sourceWidth": 900,
+    "sourceHeight": 1600,
+    "width": 1800,
+    "height": 3200,
+    "engine": "Real-ESRGAN x4plus",
+    "variants": [
+      {
+        "src": "/assets/enhanced/art-collection-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/art-collection-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/art-collection.webp",
+        "width": 1800
+      }
+    ]
+  },
+  "/assets/photos/art-table.jpg": {
+    "sourceWidth": 720,
+    "sourceHeight": 1280,
+    "width": 1440,
+    "height": 2560,
+    "engine": "Real-ESRGAN x4plus",
+    "variants": [
+      {
+        "src": "/assets/enhanced/art-table-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/art-table-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/art-table.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/assets/photos/cafe-moments.webp": {
+    "sourceWidth": 1239,
+    "sourceHeight": 1652,
+    "width": 2478,
+    "height": 3304,
+    "engine": "Real-ESRGAN x4plus",
+    "variants": [
+      {
+        "src": "/assets/enhanced/cafe-moments-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/cafe-moments-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/cafe-moments.webp",
+        "width": 2478
+      }
+    ]
+  },
+  "/assets/photos/cheese-fries.jpg": {
+    "sourceWidth": 1024,
+    "sourceHeight": 1024,
+    "width": 2048,
+    "height": 2048,
+    "engine": "Real-ESRGAN x4plus",
+    "variants": [
+      {
+        "src": "/assets/enhanced/cheese-fries-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/cheese-fries-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/cheese-fries.webp",
+        "width": 2048
+      }
+    ]
+  },
+  "/assets/photos/citrus-cooler.jpg": {
+    "sourceWidth": 736,
+    "sourceHeight": 920,
+    "width": 1472,
+    "height": 1840,
+    "engine": "Real-ESRGAN x4plus",
+    "variants": [
+      {
+        "src": "/assets/enhanced/citrus-cooler-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/citrus-cooler-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/citrus-cooler.webp",
+        "width": 1472
+      }
+    ]
+  },
+  "/assets/photos/cold-mocha.webp": {
+    "sourceWidth": 1200,
+    "sourceHeight": 1800,
+    "width": 2400,
+    "height": 3600,
+    "engine": "Real-ESRGAN x4plus",
+    "variants": [
+      {
+        "src": "/assets/enhanced/cold-mocha-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/cold-mocha-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/cold-mocha.webp",
+        "width": 2400
+      }
+    ]
+  },
+  "/assets/photos/creative-workshop.jpg": {
+    "sourceWidth": 3060,
+    "sourceHeight": 4080,
+    "width": 6120,
+    "height": 8160,
+    "engine": "Lanczos",
+    "variants": [
+      {
+        "src": "/assets/enhanced/creative-workshop-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/creative-workshop-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/creative-workshop.webp",
+        "width": 6120
+      }
+    ]
+  },
+  "/assets/photos/painting-together.jpg": {
+    "sourceWidth": 720,
+    "sourceHeight": 1280,
+    "width": 1440,
+    "height": 2560,
+    "engine": "Real-ESRGAN x4plus",
+    "variants": [
+      {
+        "src": "/assets/enhanced/painting-together-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/painting-together-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/painting-together.webp",
+        "width": 1440
+      }
+    ]
+  },
+  "/assets/photos/peri-peri-fries.jpg": {
+    "sourceWidth": 450,
+    "sourceHeight": 450,
+    "width": 900,
+    "height": 900,
+    "engine": "Real-ESRGAN x4plus",
+    "variants": [
+      {
+        "src": "/assets/enhanced/peri-peri-fries-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/peri-peri-fries.webp",
+        "width": 900
+      }
+    ]
+  },
+  "/assets/menu/add-ons.jpeg": {
+    "sourceWidth": 904,
+    "sourceHeight": 1280,
+    "width": 1808,
+    "height": 2560,
+    "engine": "Lanczos",
+    "variants": [
+      {
+        "src": "/assets/enhanced/add-ons-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/add-ons-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/add-ons.webp",
+        "width": 1808
+      }
+    ]
+  },
+  "/assets/menu/art.jpeg": {
+    "sourceWidth": 904,
+    "sourceHeight": 1280,
+    "width": 1808,
+    "height": 2560,
+    "engine": "Lanczos",
+    "variants": [
+      {
+        "src": "/assets/enhanced/art-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/art-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/art.webp",
+        "width": 1808
+      }
+    ]
+  },
+  "/assets/menu/burgers.jpeg": {
+    "sourceWidth": 904,
+    "sourceHeight": 1280,
+    "width": 1808,
+    "height": 2560,
+    "engine": "Lanczos",
+    "variants": [
+      {
+        "src": "/assets/enhanced/burgers-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/burgers-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/burgers.webp",
+        "width": 1808
+      }
+    ]
+  },
+  "/assets/menu/cold-coffee.jpeg": {
+    "sourceWidth": 904,
+    "sourceHeight": 1280,
+    "width": 1808,
+    "height": 2560,
+    "engine": "Lanczos",
+    "variants": [
+      {
+        "src": "/assets/enhanced/cold-coffee-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/cold-coffee-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/cold-coffee.webp",
+        "width": 1808
+      }
+    ]
+  },
+  "/assets/menu/coolers.jpeg": {
+    "sourceWidth": 904,
+    "sourceHeight": 1280,
+    "width": 1808,
+    "height": 2560,
+    "engine": "Lanczos",
+    "variants": [
+      {
+        "src": "/assets/enhanced/coolers-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/coolers-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/coolers.webp",
+        "width": 1808
+      }
+    ]
+  },
+  "/assets/menu/desserts.jpeg": {
+    "sourceWidth": 904,
+    "sourceHeight": 1280,
+    "width": 1808,
+    "height": 2560,
+    "engine": "Lanczos",
+    "variants": [
+      {
+        "src": "/assets/enhanced/desserts-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/desserts-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/desserts.webp",
+        "width": 1808
+      }
+    ]
+  },
+  "/assets/menu/hot-coffee.jpeg": {
+    "sourceWidth": 904,
+    "sourceHeight": 1280,
+    "width": 1808,
+    "height": 2560,
+    "engine": "Lanczos",
+    "variants": [
+      {
+        "src": "/assets/enhanced/hot-coffee-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/hot-coffee-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/hot-coffee.webp",
+        "width": 1808
+      }
+    ]
+  },
+  "/assets/menu/pasta.jpeg": {
+    "sourceWidth": 904,
+    "sourceHeight": 1280,
+    "width": 1808,
+    "height": 2560,
+    "engine": "Lanczos",
+    "variants": [
+      {
+        "src": "/assets/enhanced/pasta-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/pasta-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/pasta.webp",
+        "width": 1808
+      }
+    ]
+  },
+  "/assets/menu/sandwiches.jpeg": {
+    "sourceWidth": 904,
+    "sourceHeight": 1280,
+    "width": 1808,
+    "height": 2560,
+    "engine": "Lanczos",
+    "variants": [
+      {
+        "src": "/assets/enhanced/sandwiches-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/sandwiches-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/sandwiches.webp",
+        "width": 1808
+      }
+    ]
+  },
+  "/assets/menu/snacks.jpeg": {
+    "sourceWidth": 904,
+    "sourceHeight": 1280,
+    "width": 1808,
+    "height": 2560,
+    "engine": "Lanczos",
+    "variants": [
+      {
+        "src": "/assets/enhanced/snacks-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/snacks-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/snacks.webp",
+        "width": 1808
+      }
+    ]
+  }
+}

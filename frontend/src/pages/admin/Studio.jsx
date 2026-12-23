@@ -13,7 +13,6 @@ import {
   YAxis,
 } from "recharts";
 import { api } from "../../api";
-import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -80,17 +79,14 @@ export default function AdminStudio() {
         <div className="page-width flex min-h-20 flex-wrap items-center justify-between gap-4 py-4">
           <Link to="/">
             <img
-              src="/assets/fourthplace-logo-day.png"
+              src="/assets/fourthplace-logo-day.svg"
               alt="Fourth Place"
               className="w-40"
             />
           </Link>
           <div className="flex items-center gap-3">
             <Button asChild variant="outline">
-              <Link to="/staff">
-                NFC loyalty
-                <ArrowUpRight />
-              </Link>
+              <Link to="/staff">NFC loyalty</Link>
             </Button>
             <Button variant="ghost" onClick={logoutAdmin}>
               Sign out

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -35,7 +34,7 @@ export default function AdminLogin() {
         <CardContent className="p-7 sm:p-9">
           <Link to="/">
             <img
-              src="/assets/fourthplace-logo-day.png"
+              src="/assets/fourthplace-logo-day.svg"
               alt="Fourth Place"
               className="mb-10 w-48"
             />
@@ -46,10 +45,7 @@ export default function AdminLogin() {
           </p>
           {admin && (
             <Button asChild variant="link" className="mt-4 px-0">
-              <Link to="/admin">
-                Continue as {admin.email}
-                <ArrowUpRight />
-              </Link>
+              <Link to="/admin">Continue as {admin.email}</Link>
             </Button>
           )}
           <form onSubmit={submit} className="mt-7 space-y-5">
@@ -80,7 +76,6 @@ export default function AdminLogin() {
             )}
             <Button type="submit" disabled={pending} className="w-full">
               {pending ? "Signing in…" : "Sign in"}
-              <ArrowUpRight />
             </Button>
           </form>
           <div className="mt-7 flex justify-between gap-4 border-t border-border pt-5 text-sm">
