@@ -21,9 +21,17 @@
   -webkit-backdrop-filter: blur(20px) saturate(125%);
   box-shadow: 0 5px 16px #081e252e;
 }
-#main-content .hero-actions [data-variant="outline"]:hover {
+#main-content .hero-actions [data-variant="outline"]:is(:hover, :focus-visible) {
   background: #ffffff36;
   color: #f9d290;
+}
+#main-content .hero-menu-action:is(:hover, :focus-visible) {
+  background: #f9d290;
+  color: #15362e;
+}
+.action-icon {
+  flex-shrink: 0;
+  stroke-width: 1.7;
 }
 #main-content [data-slot="button"]:focus-visible {
   outline: 2px solid #9b7129;
@@ -33,6 +41,15 @@
   outline-color: #f9d290;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .action-icon {
+    transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hero-menu-action:is(:hover, :focus-visible) .action-icon {
+    transform: translateY(-1px) rotate(-9deg);
+  }
+  .spin-treat-action:is(:hover, :focus-visible) .action-icon {
+    transform: rotate(100deg);
+  }
   #main-content [data-slot="button"][data-variant="default"] {
     transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
   }
@@ -43,6 +60,11 @@
   #main-content [data-slot="button"][data-variant="default"]:active:not(:disabled) {
     transform: translateY(0);
     box-shadow: none;
+  }
+}
+@media (max-width: 639px) {
+  #main-content .hero-actions [data-slot="button"] {
+    padding-inline: 20px;
   }
 }
 @media (prefers-reduced-transparency: reduce) {

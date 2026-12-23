@@ -2,6 +2,7 @@ import { imageProps } from "@/lib/media";
 import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { SiInstagram } from "@icons-pack/react-simple-icons";
+import { BookOpen, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import GalleryMasonry from "@/components/GalleryMasonry";
 const Sketchbook = lazy(() => import("@/components/Sketchbook"));
@@ -46,16 +47,22 @@ export default function Home() {
             Find a table in Satara. Bring a friend, try an art kit, or stay for
             another coffee.
           </p>
-          <div className="hero-actions mt-8 flex gap-3">
-            <Button asChild className="bg-white text-ink hover:bg-white/90">
-              <Link to="/menu">See the menu</Link>
+          <div className="hero-actions mt-8 flex flex-wrap gap-3">
+            <Button asChild className="hero-menu-action bg-white text-ink hover:bg-white/90">
+              <Link to="/menu">
+                <BookOpen className="action-icon size-[18px]" aria-hidden="true" />
+                See the menu
+              </Link>
             </Button>
             <Button
               asChild
               variant="outline"
-              className="border-white/50 bg-white/10 text-white backdrop-blur-xl hover:bg-white/20 hover:text-white"
+              className="spin-treat-action border-white/50 bg-white/10 text-white backdrop-blur-xl hover:bg-white/20 hover:text-white"
             >
-              <Link to="/spin">Spin for a treat</Link>
+              <Link to="/spin">
+                <RotateCw className="action-icon size-[18px]" aria-hidden="true" />
+                Spin for a treat
+              </Link>
             </Button>
           </div>
           <div className="hero-details mt-14 flex flex-wrap justify-between gap-4 text-sm text-white/85">
@@ -169,9 +176,12 @@ export default function Home() {
             </p>
             <Button
               asChild
-              className="mt-7 bg-brand-lime text-brand-forest hover:bg-white"
+              className="spin-treat-action mt-7 bg-brand-lime text-brand-forest hover:bg-white"
             >
-              <Link to="/spin">Spin for a treat</Link>
+              <Link to="/spin">
+                <RotateCw className="action-icon size-[18px]" aria-hidden="true" />
+                Spin for a treat
+              </Link>
             </Button>
           </div>
           <div className="spin-board rounded-2xl p-6">
