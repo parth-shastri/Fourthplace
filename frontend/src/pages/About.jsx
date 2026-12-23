@@ -1,10 +1,22 @@
 import { imageProps } from "@/lib/media";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { pastEvents } from "@/lib/events";
+import { galleryPhotos } from "@/lib/photos";
+import "./about.css";
+
+const art = galleryPhotos.find((photo) => photo.id === "house-art-table");
+const lunch = galleryPhotos.find((photo) => photo.id === "house-coffee");
+const music = galleryPhotos.find((photo) => photo.id === "house-music");
+const openMic = pastEvents.find(
+  (event) =>
+    event.source === "https://www.instagram.com/fourthplace__/p/DhDKeBIoVzY/",
+);
+
 export default function About() {
   return (
-    <div className="page-width py-14 md:py-22">
-      <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+    <div className="page-width story-page">
+      <div className="story-origin">
         <div>
           <h1 className="text-5xl md:text-6xl">
             Sourabh’s idea
@@ -38,36 +50,82 @@ export default function About() {
         <figure>
           <img
             {...imageProps("/assets/cafe-hero.webp")}
-            sizes="100vw"
+            sizes="(max-width: 799px) 100vw, 50vw"
             alt="Tables and plants in the Fourth Place courtyard"
-            className="aspect-[4/5] w-full rounded-2xl object-cover"
+            fetchPriority="high"
           />
           <figcaption className="mt-3 text-sm text-muted-foreground">
             Fourth Place Art Cafe, Satara.
           </figcaption>
         </figure>
       </div>
-      <section className="mt-20 grid gap-8 border-t border-border pt-10 md:grid-cols-3">
-        <div>
-          <h2 className="text-2xl">Make something</h2>
-          <p className="mt-3 leading-relaxed text-muted-foreground">
-            Try a canvas, clay, or a page in the sketchbook. Ask at the counter
-            about the art kits.
-          </p>
-        </div>
-        <div>
-          <h2 className="text-2xl">Share a table</h2>
-          <p className="mt-3 leading-relaxed text-muted-foreground">
-            Coffee, burgers, paninis, and a conversation that does not need a
-            schedule.
-          </p>
-        </div>
-        <div>
-          <h2 className="text-2xl">Take your time</h2>
-          <p className="mt-3 leading-relaxed text-muted-foreground">
-            Find a seat, listen to the music, and stay for a while.
-          </p>
-        </div>
+      <section aria-labelledby="milestones" className="story-history">
+        <h2 id="milestones">Café milestones</h2>
+        <ol className="story-timeline">
+          <li>
+            <div>
+              <h3>Art kits at the table</h3>
+              <p>
+                We brought canvas painting and clay to the café tables. Ask at
+                the counter for an art kit, or start with a page in the
+                sketchbook.
+              </p>
+            </div>
+            <figure className="story-art">
+              <img
+                {...imageProps(art.image_url)}
+                alt={art.alt}
+                sizes="(max-width: 799px) 85vw, 420px"
+                loading="lazy"
+              />
+              <figcaption>{art.caption}</figcaption>
+            </figure>
+          </li>
+          <li>
+            <div>
+              <h3>The Chicken High Protein Panini</h3>
+              <p>
+                We added a high-protein sandwich to the menu. It combines
+                grilled chicken breast, sausage, salami, coleslaw, mustard, and
+                garlic mayo.
+              </p>
+              <Link to="/menu">Explore the menu</Link>
+            </div>
+            <figure className="story-lunch">
+              <img
+                {...imageProps(lunch.image_url)}
+                alt={lunch.alt}
+                sizes="(max-width: 799px) 85vw, 420px"
+                loading="lazy"
+              />
+              <figcaption>{lunch.caption}</figcaption>
+            </figure>
+          </li>
+          {openMic && (
+            <li>
+              <div>
+                <h3>Open Mic at Fourth Place</h3>
+                <time dateTime={openMic.startsAt}>
+                  December 19, 2026 at 7 PM
+                </time>
+                <p>
+                  We invited performers to take the mic at the café.{" "}
+                  {openMic.entry}
+                </p>
+                <a href={openMic.source}>See the original announcement</a>
+              </div>
+              <figure className="story-music">
+                <img
+                  {...imageProps(music.image_url)}
+                  sizes="(max-width: 799px) 85vw, 420px"
+                  alt={music.alt}
+                  loading="lazy"
+                />
+                <figcaption>{music.caption}</figcaption>
+              </figure>
+            </li>
+          )}
+        </ol>
       </section>
     </div>
   );

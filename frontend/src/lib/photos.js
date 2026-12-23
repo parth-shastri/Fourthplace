@@ -43,18 +43,28 @@ export const menuPhotos = {
   },
   "cold-coffee": {
     src: "/assets/posts/coconut-cloud.webp",
-    alt: "Coconut Cloud Americano in Fourth Place’s original post",
+    alt: "Coconut Cloud Americano with whipped espresso, held by a black-gloved hand",
     caption: "Coconut Cloud Americano",
   },
   coolers: {
     src: "/assets/posts/velvet-guava.webp",
-    alt: "Velvet Guava in Fourth Place’s original post",
+    alt: "Velvet Guava with a spiced rim and bubbles on the glass",
     caption: "Velvet Guava",
   },
   snacks: {
     src: "/assets/photos/cheese-fries.jpg",
     alt: "Golden fries covered with cheese",
     caption: "Made for the middle of the table.",
+  },
+  burgers: {
+    src: "/assets/posts/fried-chicken-burger.webp",
+    alt: "Fried Chicken Burger with lettuce, cheese, and garlic mayo",
+    caption: "Fried Chicken Burger",
+  },
+  pasta: {
+    src: "/assets/posts/alfredo-bianco.webp",
+    alt: "Alfredo Bianco topped with Parmesan, black olives, and basil",
+    caption: "Alfredo Bianco",
   },
   sandwiches: {
     src: "/assets/photos/cafe-moments.webp",
@@ -68,6 +78,8 @@ export const menuPhotos = {
   },
 };
 export const menuItemPhotos = {
+  "Fried Chicken Burger": "/assets/posts/fried-chicken-burger.webp",
+  "Alfredo Bianco": "/assets/posts/alfredo-bianco.webp",
   "Coconut Cloud Americano": "/assets/posts/coconut-cloud.webp",
   "Velvet Guava": "/assets/posts/velvet-guava.webp",
   "Classic Salted Fries": "/assets/photos/peri-peri-fries.jpg",

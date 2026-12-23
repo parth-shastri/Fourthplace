@@ -212,7 +212,7 @@ export default function Menu() {
             aria-label="Art, food, music"
           />
         </div>
-        {["cold-coffee", "snacks", "coolers"].map((id) => (
+        {["cold-coffee", "burgers", "pasta"].map((id) => (
           <figure key={id}>
             <img
               {...imageProps(menuPhotos[id].src)}
@@ -220,7 +220,7 @@ export default function Menu() {
               alt={menuPhotos[id].alt}
               fetchPriority="high"
             />
-            {id !== "snacks" && <figcaption>{menuPhotos[id].caption}</figcaption>}
+            <figcaption>{menuPhotos[id].caption}</figcaption>
           </figure>
         ))}
       </div>

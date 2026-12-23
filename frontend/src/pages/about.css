@@ -1,0 +1,181 @@
+.story-page {
+  --pine: #15362e;
+  --honey: #f9d290;
+  color: var(--pine);
+  padding-block: clamp(38px, 6vw, 94px);
+}
+.story-origin,
+.story-timeline > li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12%;
+  align-items: center;
+}
+.story-origin figure,
+.story-timeline figure {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+}
+.story-page figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--color-muted-foreground);
+}
+.story-origin figure::before,
+.story-timeline figure::before {
+  position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
+  content: "";
+  z-index: -1;
+  inset: 7% 0 8% 8%;
+  border-radius: 14px;
+  background: var(--pine) url("/assets/botanical-branch.svg") right top / 35%
+    auto no-repeat;
+}
+.story-origin figure img,
+.story-timeline figure img {
+  grid-area: 1 / 1;
+  width: 84%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 12px 24px -14px #132c2670;
+}
+.story-history {
+  margin-top: clamp(70px, 9vw, 134px);
+}
+.story-history h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  text-align: center;
+}
+.story-timeline {
+  position: relative;
+  margin-top: 40px;
+}
+.story-timeline::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 2px;
+  background: #739686;
+  transform: translateX(-50%);
+}
+.story-timeline > li {
+  position: relative;
+  padding-block: clamp(32px, 4vw, 64px);
+}
+.story-timeline > li::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--honey);
+  border: 5px solid var(--pine);
+  transform: translate(-50%, -50%);
+}
+.story-timeline > li:nth-child(odd) figure {
+  grid-area: 1 / 1;
+}
+.story-timeline > li:nth-child(even) > div {
+  justify-self: end;
+}
+.story-timeline h3 {
+  font-size: clamp(30px, 3.3vw, 44px);
+  max-width: 18ch;
+}
+.story-timeline time {
+  display: block;
+  margin-top: 18px;
+  font-weight: 600;
+}
+.story-timeline p {
+  color: var(--color-muted-foreground);
+  max-width: 42ch;
+  line-height: 1.6;
+  margin-top: 16px;
+  font-size: 18px;
+}
+.story-timeline a {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 12px;
+  min-height: 44px;
+  text-decoration: underline;
+  font-weight: 500;
+}
+.story-timeline a:hover {
+  text-decoration-thickness: 2px;
+}
+.story-timeline figure {
+  width: min(100%, 470px);
+}
+.story-timeline .story-art img {
+  aspect-ratio: 1.2;
+  object-position: center 60%;
+  margin-left: auto;
+}
+.story-timeline .story-art::before {
+  background: var(--honey) url("/assets/botanical-sprig.svg") left bottom / 38%
+    auto no-repeat;
+  inset: 10% 9% 8% 0;
+}
+.story-timeline .story-art figcaption {
+  margin-left: 16%;
+}
+.story-timeline .story-lunch img {
+  aspect-ratio: 1.1;
+  object-position: center bottom;
+}
+.story-timeline .story-music img {
+  margin-left: auto;
+  aspect-ratio: 1.1;
+}
+.story-timeline .story-music::before {
+  inset: 12% 0;
+  background-color: #dfe8d9;
+}
+.story-timeline .story-music figcaption {
+  margin-left: 16%;
+}
+@media (max-width: 799px) {
+  .story-origin,
+  .story-timeline > li {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 30px;
+  }
+  .story-origin figure {
+    width: min(100%, 480px);
+  }
+  .story-origin figure img {
+    aspect-ratio: 1.2;
+  }
+  .story-history h2 {
+    text-align: left;
+  }
+  .story-timeline {
+    margin-top: 30px;
+  }
+  .story-timeline::before,
+  .story-timeline > li::before {
+    left: 10px;
+  }
+  .story-timeline > li {
+    padding: 20px 0 40px 38px;
+  }
+  .story-timeline > li::before {
+    top: 37px;
+  }
+  .story-timeline p {
+    font-size: 16px;
+  }
+  .story-timeline .story-art img,
+  .story-timeline .story-lunch img {
+    aspect-ratio: 1;
+  }
+}

@@ -58,7 +58,7 @@ export default function Home() {
               <Link to="/spin">Spin for a treat</Link>
             </Button>
           </div>
-          <div className="mt-14 flex flex-wrap justify-between gap-4 border-t border-white/30 pt-5 text-sm text-white/85">
+          <div className="hero-details mt-14 flex flex-wrap justify-between gap-4 text-sm text-white/85">
             <span>Shaniwar Peth, Satara</span>
             <span>{site.hours}</span>
           </div>
@@ -108,10 +108,10 @@ export default function Home() {
                 "/assets/posts/coconut-cloud.webp",
               ],
               [
-                "Velvet Guava",
-                "Guava, fresh mint, and a little sparkling soda.",
-                179,
-                "/assets/posts/velvet-guava.webp",
+                "Fried Chicken Burger",
+                "Buttermilk-fried chicken, cheese, lettuce, and garlic mayo.",
+                199,
+                "/assets/posts/fried-chicken-burger.webp",
               ],
               [
                 "Canvas Painting",
@@ -130,7 +130,7 @@ export default function Home() {
                     sizes="(max-width: 767px) 100vw, 33vw"
                     alt={name}
                     loading="lazy"
-                    className="aspect-[4/3] w-full object-cover"
+                    className="aspect-square w-full object-cover"
                   />
                 </Link>
                 <div className="flex items-start justify-between gap-5">

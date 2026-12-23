@@ -3,17 +3,35 @@
   "assets": [
     {
       "file": "frontend/public/assets/posts/coconut-cloud.webp",
-      "source": "https://www.instagram.com/fourthplace__/p/DfM2s3hoJzW/",
+      "source": "https://www.instagram.com/fourthplace__/p/DhIY2w2CHKJ/?img_index=3",
       "subject": "Coconut Cloud Americano",
-      "sourceDimensions": [1088, 1344],
-      "processing": "WebP conversion without content changes"
+      "sourceDimensions": [720, 900],
+      "outputDimensions": [1122, 1402],
+      "processing": "Text and logo removal with image editing, followed by WebP conversion"
     },
     {
       "file": "frontend/public/assets/posts/velvet-guava.webp",
       "source": "https://www.instagram.com/fourthplace__/p/Deozrc8uyCu/",
       "subject": "Velvet Guava",
       "sourceDimensions": [1088, 1344],
-      "processing": "WebP conversion without content changes"
+      "outputDimensions": [1128, 1394],
+      "processing": "Text removal with image editing, followed by WebP conversion"
+    },
+    {
+      "file": "frontend/public/assets/posts/fried-chicken-burger.webp",
+      "source": "https://www.instagram.com/fourthplace__/p/DhIY2w2CHKJ/?img_index=4",
+      "subject": "Fried Chicken Burger",
+      "sourceDimensions": [1080, 1350],
+      "outputDimensions": [1122, 1402],
+      "processing": "Text and logo removal with image editing, followed by WebP conversion"
+    },
+    {
+      "file": "frontend/public/assets/posts/alfredo-bianco.webp",
+      "source": "https://www.instagram.com/fourthplace__/p/DhIY2w2CHKJ/?img_index=2",
+      "subject": "Alfredo Bianco",
+      "sourceDimensions": [1080, 1350],
+      "outputDimensions": [1122, 1402],
+      "processing": "Text and logo removal with image editing, followed by WebP conversion"
     },
     {
       "file": "frontend/public/assets/posts/open-mic-december.webp",

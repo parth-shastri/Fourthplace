@@ -83,3 +83,7 @@ The Events page separates a past open mic from current announcements on Instagra
 The November 25 post has conflicting dates. Its poster says November 28, but its caption says December 28. The page excludes that date.
 
 The mobile navigation closes after selection. Its Sketchbook link moves focus and scroll position to the sketchbook. The membership button has no gradient or border.
+
+The story page uses a vertical timeline. Art kits and the Chicken High Protein Panini appear without unconfirmed dates. The open mic uses its December 19 date.
+
+The hero has no horizontal divider. Public buttons use rounded corners, larger action buttons, and visible focus states.
