@@ -225,7 +225,7 @@ export default function Menu() {
         ))}
       </div>
       <div className="cafe-book">
-        <div className="cafe-tools" ref={toolbar}>
+        <div className="cafe-tools paint-glass" ref={toolbar}>
           <div className="cafe-search relative min-w-0">
             <Search className="absolute left-3 top-3.5 size-4 text-muted-foreground" />
             <Input

@@ -5,6 +5,10 @@
   font-weight: 500;
   letter-spacing: -0.01em;
 }
+#main-content [data-slot="button"][data-variant="link"] {
+  padding-inline: 0;
+  justify-content: flex-start;
+}
 #main-content .hero-actions [data-slot="button"],
 #main-content .wheel-action {
   min-height: 48px;

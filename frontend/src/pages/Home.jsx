@@ -57,7 +57,7 @@ export default function Home() {
             <Button
               asChild
               variant="outline"
-              className="spin-treat-action border-white/50 bg-white/10 text-white backdrop-blur-xl hover:bg-white/20 hover:text-white"
+              className="spin-treat-action paint-glass border-white/50 bg-white/10 text-white backdrop-blur-xl hover:bg-white/20 hover:text-white"
             >
               <Link to="/spin">
                 <RotateCw className="action-icon size-[18px]" aria-hidden="true" />
@@ -101,7 +101,7 @@ export default function Home() {
             <Button
               asChild
               variant="outline"
-              className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+              className="paint-glass border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
             >
               <Link to="/menu">The full menu</Link>
             </Button>

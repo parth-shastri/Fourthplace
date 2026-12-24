@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { Menu, LogOut, X } from "lucide-react";
+import { Menu, LogOut, X, ArrowRight } from "lucide-react";
 import { SiInstagram, SiWhatsapp } from "@icons-pack/react-simple-icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/sheet";
 import "./public-navigation.css";
 import "./public-buttons.css";
+import "./glass-wash.css";
 import { site } from "@/lib/site";
 import { imageProps } from "@/lib/media";
 import { useAuth } from "../auth.jsx";
@@ -40,7 +41,7 @@ export default function Layout() {
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      <header className="public-header">
+      <header className="public-header paint-glass">
         <div className="page-width flex min-h-22 items-center justify-between gap-5">
           <Link to="/" aria-label="Fourth Place home">
             <img
@@ -71,10 +72,11 @@ export default function Layout() {
             <Button
               asChild
               variant="ghost"
-              className="header-join hidden sm:inline-flex"
+              className="header-join paint-glass hidden sm:inline-flex"
             >
               <Link to={customer ? "/wallet" : "/register"}>
                 {customer ? "Your wallet" : "Become a regular"}
+                <ArrowRight className="join-arrow size-4" aria-hidden="true" />
               </Link>
             </Button>
             {customer && (
@@ -93,7 +95,7 @@ export default function Layout() {
                 <Button
                   size="icon"
                   variant="ghost"
-                  className="navigation-toggle xl:hidden"
+                  className="navigation-toggle paint-glass xl:hidden"
                   ref={menuTrigger}
                   aria-label="Open navigation"
                   aria-expanded={open}
@@ -102,7 +104,7 @@ export default function Layout() {
                 </Button>
               </SheetTrigger>
               <SheetContent
-                className="mobile-navigation"
+                className="mobile-navigation paint-glass"
                 showCloseButton={false}
                 onCloseAutoFocus={(event) => {
                   event.preventDefault();
@@ -146,9 +148,10 @@ export default function Layout() {
                   <p className="mobile-navigation-lettering">
                     <img src="/assets/lettering/art-food-music.svg" alt="Art, food, music" width="837" height="120" />
                   </p>
-                  <Button asChild variant="ghost" className="header-join mobile-navigation-join">
+                  <Button asChild variant="ghost" className="header-join paint-glass mobile-navigation-join">
                     <Link to={customer ? "/wallet" : "/register"} onClick={() => setOpen(false)}>
                       {customer ? "Your wallet" : "Become a regular"}
+                      <ArrowRight className="join-arrow size-4" aria-hidden="true" />
                     </Link>
                   </Button>
                   {customer && (
