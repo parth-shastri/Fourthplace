@@ -16,6 +16,7 @@ import "./public-navigation.css";
 import "./public-buttons.css";
 import "./glass-wash.css";
 import "./canvas-surfaces.css";
+import "./gallery-refinement.css";
 import { site } from "@/lib/site";
 import { imageProps } from "@/lib/media";
 import { useAuth } from "../auth.jsx";
@@ -77,7 +78,7 @@ export default function Layout() {
             >
               <Link to={customer ? "/wallet" : "/register"}>
                 {customer ? "Your wallet" : "Become a regular"}
-                <ArrowRight className="join-arrow size-4" aria-hidden="true" />
+                <span className="button-icon" aria-hidden="true"><ArrowRight className="join-arrow size-4" /></span>
               </Link>
             </Button>
             {customer && (
@@ -152,7 +153,7 @@ export default function Layout() {
                   <Button asChild variant="ghost" className="header-join paint-glass mobile-navigation-join">
                     <Link to={customer ? "/wallet" : "/register"} onClick={() => setOpen(false)}>
                       {customer ? "Your wallet" : "Become a regular"}
-                      <ArrowRight className="join-arrow size-4" aria-hidden="true" />
+                      <span className="button-icon" aria-hidden="true"><ArrowRight className="join-arrow size-4" /></span>
                     </Link>
                   </Button>
                   {customer && (
@@ -184,7 +185,7 @@ export default function Layout() {
       <footer id="footer" className="public-footer footer-panel mt-20">
         <img
           className="footer-art"
-          {...imageProps("/assets/footer-ink-wash.png")}
+          {...imageProps("/assets/footer-courtyard-wash.png")}
           sizes="(max-width: 639px) 1980px, (max-width: 1710px) 1710px, 100vw"
           alt=""
           loading="lazy"

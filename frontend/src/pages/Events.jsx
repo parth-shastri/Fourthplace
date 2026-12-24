@@ -24,10 +24,10 @@ export default function Events() {
             Open Mic every Saturday night. Art, music, and time together.
             Follow Instagram for event updates.
           </p>
-          <Button asChild className="events-instagram">
+          <Button asChild className="public-action events-instagram">
             <a href={site.instagram}>
-              <SiInstagram size={17} aria-hidden="true" />
               Visit Fourth Place on Instagram
+              <span className="button-icon" aria-hidden="true"><SiInstagram size={17} /></span>
             </a>
           </Button>
         </div>

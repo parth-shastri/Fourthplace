@@ -12,10 +12,12 @@ fs.mkdirSync(path.join(assets, 'enhanced'), { recursive: true });
 const inputs = [
   'cafe-hero.webp',
   'footer-ink-wash.png',
+  ...(fs.existsSync(path.join(assets, 'footer-courtyard-wash.png')) ? ['footer-courtyard-wash.png'] : []),
   ...fs.readdirSync(path.join(assets, 'photos')).map(name => 'photos/' + name),
   ...fs.readdirSync(path.join(assets, 'menu')).map(name => 'menu/' + name),
 ];
-const manifest = {};
+const manifestPath = path.join(root, 'frontend/src/lib/image-assets.json');
+const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
 for (const relative of inputs) {
   const source = path.join(assets, relative);
   const name = path.parse(relative).name;
@@ -31,7 +33,7 @@ for (const relative of inputs) {
   const targetWidth = relative==='cafe-hero.webp' ? width*4 : width*2;
   execFileSync('magick',[master,'-filter','Lanczos','-resize',String(targetWidth),'-strip','-quality','90',output],{stdio:'ignore'});
   const variants=[];
-  for (const size of (relative === 'footer-ink-wash.png' ? [640,1280,2172] : [640,1280])) {
+  for (const size of (relative.startsWith('footer-') ? [640,1280,2172] : [640,1280])) {
     if (size>=targetWidth) continue;
     const filename=name+'-'+size+'.webp';
     execFileSync('magick',[output,'-filter','Lanczos','-resize',String(size),'-strip','-quality','87',path.join(assets,'enhanced',filename)],{stdio:'ignore'});

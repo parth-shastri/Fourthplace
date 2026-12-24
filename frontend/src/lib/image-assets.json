@@ -439,5 +439,333 @@
         "width": 1808
       }
     ]
+  },
+  "/assets/editorial/courtyard-evening.webp": {
+    "sourceWidth": 1080,
+    "sourceHeight": 1350,
+    "width": 1080,
+    "height": 1350,
+    "engine": "Source image, Lanczos variants",
+    "description": "Tables and plants under warm hanging lights",
+    "variants": [
+      {
+        "src": "/assets/editorial/courtyard-evening-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/editorial/courtyard-evening.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "/assets/editorial/toasted-sandwich.webp": {
+    "sourceWidth": 1080,
+    "sourceHeight": 1350,
+    "width": 1080,
+    "height": 1350,
+    "engine": "Source image, Lanczos variants",
+    "description": "A toasted sandwich and fries on the café table",
+    "variants": [
+      {
+        "src": "/assets/editorial/toasted-sandwich-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/editorial/toasted-sandwich.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "/assets/editorial/cranberry-cooler.webp": {
+    "sourceWidth": 1080,
+    "sourceHeight": 1350,
+    "width": 1080,
+    "height": 1350,
+    "engine": "Source image, Lanczos variants",
+    "description": "A red cooler served over ice",
+    "variants": [
+      {
+        "src": "/assets/editorial/cranberry-cooler-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/editorial/cranberry-cooler.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "/assets/editorial/coconut-cloud.webp": {
+    "sourceWidth": 1080,
+    "sourceHeight": 1350,
+    "width": 1080,
+    "height": 1350,
+    "engine": "Source image, Lanczos variants",
+    "description": "Coconut Cloud Americano with espresso foam",
+    "variants": [
+      {
+        "src": "/assets/editorial/coconut-cloud-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/editorial/coconut-cloud.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "/assets/editorial/classic-burger.webp": {
+    "sourceWidth": 1080,
+    "sourceHeight": 1350,
+    "width": 1080,
+    "height": 1350,
+    "engine": "Source image, Lanczos variants",
+    "description": "A burger with the Fourth Place flag",
+    "variants": [
+      {
+        "src": "/assets/editorial/classic-burger-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/editorial/classic-burger.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "/assets/editorial/velvet-guava.webp": {
+    "sourceWidth": 1080,
+    "sourceHeight": 1350,
+    "width": 1080,
+    "height": 1350,
+    "engine": "Source image, Lanczos variants",
+    "description": "Velvet Guava with a spiced rim",
+    "variants": [
+      {
+        "src": "/assets/editorial/velvet-guava-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/editorial/velvet-guava.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "/assets/editorial/pasta-table.webp": {
+    "sourceWidth": 1080,
+    "sourceHeight": 1350,
+    "width": 1080,
+    "height": 1350,
+    "engine": "Source image, Lanczos variants",
+    "description": "Pasta and cold drinks on the café table",
+    "variants": [
+      {
+        "src": "/assets/editorial/pasta-table-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/editorial/pasta-table.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "/assets/editorial/double-chicken-smash.webp": {
+    "sourceWidth": 1080,
+    "sourceHeight": 1350,
+    "width": 1080,
+    "height": 1350,
+    "engine": "Source image, Lanczos variants",
+    "description": "A double chicken burger with the Fourth Place flag",
+    "variants": [
+      {
+        "src": "/assets/editorial/double-chicken-smash-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/editorial/double-chicken-smash.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "/assets/editorial/fried-chicken-burger.webp": {
+    "sourceWidth": 1080,
+    "sourceHeight": 1350,
+    "width": 1080,
+    "height": 1350,
+    "engine": "Source image, Lanczos variants",
+    "description": "Fried Chicken Burger with cheese and lettuce",
+    "variants": [
+      {
+        "src": "/assets/editorial/fried-chicken-burger-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/editorial/fried-chicken-burger.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "/assets/editorial/alfredo-bianco.webp": {
+    "sourceWidth": 1080,
+    "sourceHeight": 1350,
+    "width": 1080,
+    "height": 1350,
+    "engine": "Source image, Lanczos variants",
+    "description": "Creamy pasta with olives and basil",
+    "variants": [
+      {
+        "src": "/assets/editorial/alfredo-bianco-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/editorial/alfredo-bianco.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "/assets/editorial/spaghetti-table.webp": {
+    "sourceWidth": 1080,
+    "sourceHeight": 1350,
+    "width": 1080,
+    "height": 1350,
+    "engine": "Source image, Lanczos variants",
+    "description": "Spaghetti with Parmesan and basil",
+    "variants": [
+      {
+        "src": "/assets/editorial/spaghetti-table-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/editorial/spaghetti-table.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "/assets/mood/cafe-hero-warm.webp": {
+    "sourceWidth": 1086,
+    "sourceHeight": 1448,
+    "width": 1086,
+    "height": 1448,
+    "engine": "Source image, Lanczos variants",
+    "description": "Warm photo treatment of the existing café photograph",
+    "variants": [
+      {
+        "src": "/assets/mood/cafe-hero-warm-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/mood/cafe-hero-warm.webp",
+        "width": 1086
+      }
+    ]
+  },
+  "/assets/mood/art-table-warm.webp": {
+    "sourceWidth": 941,
+    "sourceHeight": 1672,
+    "width": 941,
+    "height": 1672,
+    "engine": "Source image, Lanczos variants",
+    "description": "Warm photo treatment of the existing café photograph",
+    "variants": [
+      {
+        "src": "/assets/mood/art-table-warm-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/mood/art-table-warm.webp",
+        "width": 941
+      }
+    ]
+  },
+  "/assets/mood/painting-together-warm.webp": {
+    "sourceWidth": 941,
+    "sourceHeight": 1672,
+    "width": 941,
+    "height": 1672,
+    "engine": "Source image, Lanczos variants",
+    "description": "Warm photo treatment of the existing café photograph",
+    "variants": [
+      {
+        "src": "/assets/mood/painting-together-warm-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/mood/painting-together-warm.webp",
+        "width": 941
+      }
+    ]
+  },
+  "/assets/mood/cafe-moments-warm.webp": {
+    "sourceWidth": 1086,
+    "sourceHeight": 1449,
+    "width": 1086,
+    "height": 1449,
+    "engine": "Source image, Lanczos variants",
+    "description": "Warm photo treatment of the existing café photograph",
+    "variants": [
+      {
+        "src": "/assets/mood/cafe-moments-warm-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/mood/cafe-moments-warm.webp",
+        "width": 1086
+      }
+    ]
+  },
+  "/assets/mood/art-collection-warm.webp": {
+    "sourceWidth": 941,
+    "sourceHeight": 1672,
+    "width": 941,
+    "height": 1672,
+    "engine": "Source image, Lanczos variants",
+    "description": "Warm photo treatment of the existing café photograph",
+    "variants": [
+      {
+        "src": "/assets/mood/art-collection-warm-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/mood/art-collection-warm.webp",
+        "width": 941
+      }
+    ]
+  },
+  "/assets/mood/creative-workshop-warm.webp": {
+    "sourceWidth": 1086,
+    "sourceHeight": 1448,
+    "width": 1086,
+    "height": 1448,
+    "engine": "Source image, Lanczos variants",
+    "description": "Warm photo treatment of the existing café photograph",
+    "variants": [
+      {
+        "src": "/assets/mood/creative-workshop-warm-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/mood/creative-workshop-warm.webp",
+        "width": 1086
+      }
+    ]
+  },
+  "/assets/footer-courtyard-wash.png": {
+    "sourceWidth": 2172,
+    "sourceHeight": 724,
+    "width": 2172,
+    "height": 724,
+    "engine": "Source image, Lanczos variants",
+    "description": "The café furniture, plants, roof, and rope-hung lights in watercolor",
+    "variants": [
+      {
+        "src": "/assets/enhanced/footer-courtyard-wash-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/enhanced/footer-courtyard-wash-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/assets/enhanced/footer-courtyard-wash.webp",
+        "width": 2172
+      }
+    ]
   }
 }

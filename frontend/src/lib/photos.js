@@ -35,6 +35,43 @@ export const galleryPhotos = [
     alt: "A hand with blue paint holds a miniature seascape",
   },
 ];
+export const editorialGalleryPhotos = [
+  {
+    id: "editorial-courtyard",
+    title: "A quieter corner",
+    image_url: "/assets/editorial/courtyard-evening.webp",
+    caption: "Warm lights over the café tables.",
+    alt: "Rectangular wooden tables and black woven chairs under rope-hung bulbs",
+  },
+  {
+    id: "editorial-sandwich",
+    title: "Lunch at your own pace",
+    image_url: "/assets/editorial/toasted-sandwich.webp",
+    caption: "A toasted sandwich with fries.",
+    alt: "Toasted sandwich and fries with a Fourth Place flag",
+  },
+  {
+    id: "editorial-cooler",
+    title: "Something cold",
+    image_url: "/assets/editorial/cranberry-cooler.webp",
+    caption: "A cooler over ice at Fourth Place.",
+    alt: "A tall glass of red cooler on the wooden café table",
+  },
+  {
+    id: "editorial-pasta",
+    title: "For the middle of the table",
+    image_url: "/assets/editorial/pasta-table.webp",
+    caption: "Pasta and cold drinks, ready to share.",
+    alt: "Pasta with Parmesan and basil, with cold drinks in the background",
+  },
+  {
+    id: "editorial-spaghetti",
+    title: "Stay for lunch",
+    image_url: "/assets/editorial/spaghetti-table.webp",
+    caption: "Spaghetti, burgers, and a table to share.",
+    alt: "A plate of spaghetti with Parmesan and basil on the café table",
+  },
+];
 export const menuPhotos = {
   "hot-coffee": {
     src: "/assets/photos/cafe-moments.webp",
@@ -43,33 +80,33 @@ export const menuPhotos = {
   },
   "cold-coffee": {
     src: "/assets/posts/coconut-cloud.webp",
-    alt: "Coconut Cloud Americano with whipped espresso, held by a black-gloved hand",
+    alt: "Coconut Cloud Americano with espresso foam on the café table",
     caption: "Coconut Cloud Americano",
   },
   coolers: {
-    src: "/assets/posts/velvet-guava.webp",
-    alt: "Velvet Guava with a spiced rim and bubbles on the glass",
-    caption: "Velvet Guava",
+    src: "/assets/editorial/cranberry-cooler.webp",
+    alt: "A red cooler served over ice on the café table",
+    caption: "Something cold for the table.",
   },
   snacks: {
-    src: "/assets/photos/cheese-fries.jpg",
-    alt: "Golden fries covered with cheese",
-    caption: "Made for the middle of the table.",
+    src: "/assets/editorial/toasted-sandwich.webp",
+    alt: "A toasted sandwich and fries on the wooden café table",
+    caption: "Fries on the side.",
   },
   burgers: {
-    src: "/assets/posts/fried-chicken-burger.webp",
-    alt: "Fried Chicken Burger with lettuce, cheese, and garlic mayo",
-    caption: "Fried Chicken Burger",
+    src: "/assets/editorial/classic-burger.webp",
+    alt: "A burger with lettuce, cheese, and the Fourth Place flag",
+    caption: "Made for a proper lunch.",
   },
   pasta: {
-    src: "/assets/posts/alfredo-bianco.webp",
-    alt: "Alfredo Bianco topped with Parmesan, black olives, and basil",
-    caption: "Alfredo Bianco",
+    src: "/assets/editorial/pasta-table.webp",
+    alt: "Pasta topped with Parmesan and basil on the café table",
+    caption: "Pasta, Parmesan, and a little time.",
   },
   sandwiches: {
-    src: "/assets/photos/cafe-moments.webp",
-    alt: "Grilled sandwiches served at Fourth Place",
-    caption: "Lunch in the courtyard.",
+    src: "/assets/editorial/toasted-sandwich.webp",
+    alt: "A toasted sandwich with fries and a Fourth Place flag",
+    caption: "Toasted, with fries on the side.",
   },
   art: {
     src: "/assets/photos/art-table.jpg",
@@ -82,6 +119,5 @@ export const menuItemPhotos = {
   "Alfredo Bianco": "/assets/posts/alfredo-bianco.webp",
   "Coconut Cloud Americano": "/assets/posts/coconut-cloud.webp",
   "Velvet Guava": "/assets/posts/velvet-guava.webp",
-  "Classic Salted Fries": "/assets/photos/peri-peri-fries.jpg",
-  "Cheesy Loaded Fries": "/assets/photos/cheese-fries.jpg",
+  "Double Chicken OG Smash": "/assets/editorial/double-chicken-smash.webp",
 };

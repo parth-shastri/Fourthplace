@@ -2,7 +2,7 @@ import { imageProps } from "@/lib/media";
 import { lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { SiInstagram } from "@icons-pack/react-simple-icons";
-import { BookOpen, RotateCw } from "lucide-react";
+import { ArrowRight, BookOpen, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import GalleryMasonry from "@/components/GalleryMasonry";
 const Sketchbook = lazy(() => import("@/components/Sketchbook"));
@@ -48,20 +48,20 @@ export default function Home() {
             another coffee.
           </p>
           <div className="hero-actions mt-8 flex flex-wrap gap-3">
-            <Button asChild className="hero-menu-action bg-white text-ink hover:bg-white/90">
+            <Button asChild className="public-action hero-menu-action bg-white text-ink hover:bg-white/90">
               <Link to="/menu">
-                <BookOpen className="action-icon size-[18px]" aria-hidden="true" />
                 See the menu
+                <span className="button-icon" aria-hidden="true"><BookOpen className="action-icon size-[18px]" /></span>
               </Link>
             </Button>
             <Button
               asChild
               variant="outline"
-              className="spin-treat-action paint-glass border-white/50 bg-white/10 text-white backdrop-blur-xl hover:bg-white/20 hover:text-white"
+              className="public-action spin-treat-action paint-glass text-white"
             >
               <Link to="/spin">
-                <RotateCw className="action-icon size-[18px]" aria-hidden="true" />
                 Spin for a treat
+                <span className="button-icon" aria-hidden="true"><RotateCw className="action-icon size-[18px]" /></span>
               </Link>
             </Button>
           </div>
@@ -101,9 +101,9 @@ export default function Home() {
             <Button
               asChild
               variant="outline"
-              className="paint-glass border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+              className="public-action paint-glass text-white"
             >
-              <Link to="/menu">The full menu</Link>
+              <Link to="/menu">The full menu<span className="button-icon" aria-hidden="true"><ArrowRight className="action-icon size-[18px]" /></span></Link>
             </Button>
           </div>
           <div className="favorites-display grid gap-8 md:grid-cols-3">
@@ -176,11 +176,11 @@ export default function Home() {
             </p>
             <Button
               asChild
-              className="spin-treat-action mt-7 bg-brand-lime text-brand-forest hover:bg-white"
+              className="public-action spin-treat-action mt-7 bg-brand-lime text-brand-forest hover:bg-white"
             >
               <Link to="/spin">
-                <RotateCw className="action-icon size-[18px]" aria-hidden="true" />
                 Spin for a treat
+                <span className="button-icon" aria-hidden="true"><RotateCw className="action-icon size-[18px]" /></span>
               </Link>
             </Button>
           </div>
@@ -216,10 +216,10 @@ export default function Home() {
               New work, café updates, and moments from Fourth Place.
             </p>
           </div>
-          <Button asChild variant="outline">
+          <Button asChild variant="outline" className="public-action">
             <a href={site.instagram} target="_blank" rel="noreferrer">
-              <SiInstagram size={18} />
               Fourth Place on Instagram
+              <span className="button-icon" aria-hidden="true"><SiInstagram size={18} /></span>
             </a>
           </Button>
         </div>

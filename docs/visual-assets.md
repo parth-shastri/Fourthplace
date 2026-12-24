@@ -20,7 +20,23 @@ uv run --with fonttools python scripts/build-accent-lettering.py /path/to/font.t
 
 The SVG logos trace the original logo outlines. They preserve the FP mark and original lettering. The favicon uses the SVG FP mark.
 
-The footer uses generated paint and wash artwork. Its source PNG remains in `frontend/public/assets/footer-ink-wash.png`. The links appear above the artwork at the upper left. The logo appears at the lower right.
+The footer uses generated paint and wash artwork. Its source PNG stays in `frontend/public/assets/footer-courtyard-wash.png`. The links appear above the artwork at the upper left. The logo appears at the lower right.
+
+The footer keeps its original watercolor style and pale colors. Its tables, black lattice chairs, plants, roof beams, and rope-hung bulbs follow `Artboard 12.png`.
+
+The eleven uploaded artboards supply real café photographs for the menu, home favorites, story, and gallery. `docs/editorial-sources.json` records their source filenames.
+
+Warm photo treatments match the older courtyard, art, and workshop photographs to the uploaded set. The original photographs remain available. The food highlights use the supplied photographs.
+
+`photo-treatments.js` maps earlier photograph paths to the active images. This mapping also covers gallery photographs from the server.
+
+Build the uploaded photographs and optional treatments with this command:
+
+```sh
+node scripts/build-editorial-assets.mjs /path/to/artboards /path/to/grades.json /path/to/footer.png
+```
+
+Each grade entry contains a `name` and a source `path`. The script writes WebP variants and updates the image manifest.
 
 The image build uses the official Real-ESRGAN x4plus model for small photographs. It uses Lanczos for printed pages and large images. Larger dimensions do not restore lost original detail.
 
@@ -42,13 +58,19 @@ The edited poster removes the old calendar date, clock time, and entry prices. T
 
 `docs/post-sources.json` records the source links and dimensions. Edited food and drink images remove text overlays. CSS controls the visible crop and photo overflow.
 
-The Coconut Cloud photograph comes from the user-selected third carousel slide. The food images show the Fried Chicken Burger and Alfredo Bianco.
+The earlier Coconut Cloud photograph comes from the user-selected third carousel slide. The uploaded artboards now supply the active drink and food highlights.
 
 The home favorites contain one beverage, one food item, and one art item. Velvet Guava remains in the menu.
 
-Velvet Guava uses a generated single-glass view based on the café drink reference. The burger flag retains the Fourth Place logo.
+Velvet Guava now uses the uploaded photograph of a single glass. The burger photographs retain the original Fourth Place flags.
 
 The gallery uses a stable collage with different photo sizes and rotations. Each photo still opens in the existing viewer.
+
+The approved Gallery mock supplies compact button corners, separate icon spaces, and soft shadows. The website keeps its page layout and section order.
+
+Gallery headings pair bold Helvetica Neue with smaller Spooky Whisper artwork. White photo frames use gentle rotations and keep captions outside the images.
+
+The story timeline draws its progress line as the visitor scrolls. Text moves into place beside each photo reveal. Reduced motion shows complete photos and a full progress line.
 
 The navigation uses the existing Radix sheet. Its membership button uses a translucent fill without a gradient or border.
 

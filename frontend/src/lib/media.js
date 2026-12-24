@@ -1,8 +1,10 @@
 import assets from "./image-assets.json";
+import { treatedPhoto } from "./photo-treatments";
 
 export function imageProps(source) {
-  const asset = assets[source];
-  if (!asset) return { src: source };
+  const treated = treatedPhoto(source);
+  const asset = assets[treated];
+  if (!asset) return { src: treated };
   const preview =
     asset.variants.find((variant) => variant.width >= 1280) ||
     asset.variants.at(-1);

@@ -1,5 +1,8 @@
 import { imageProps } from "@/lib/media";
 import { Link } from "react-router-dom";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { openMic } from "@/lib/events";
 import { galleryPhotos } from "@/lib/photos";
@@ -9,7 +12,42 @@ const art = galleryPhotos.find((photo) => photo.id === "house-art-table");
 const lunch = galleryPhotos.find((photo) => photo.id === "house-coffee");
 const music = galleryPhotos.find((photo) => photo.id === "house-music");
 
+function StoryMilestone({ title, children, photo, className }) {
+  const ref = useRef(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 90%", "start 38%"],
+  });
+  const textY = useTransform(scrollYProgress, [0, 1], [24, 0]);
+  const textOpacity = useTransform(scrollYProgress, [0, 1], [0.7, 1]);
+  const imageClip = useTransform(scrollYProgress, [0, 1], ["inset(9% 0 0 0)", "inset(0% 0 0 0)"]);
+  return (
+    <li ref={ref}>
+      <motion.div style={reducedMotion ? undefined : { y: textY, opacity: textOpacity }}>
+        <h3>{title}</h3>
+        {children}
+      </motion.div>
+      <motion.figure className={className} style={reducedMotion ? undefined : { clipPath: imageClip }}>
+        <img
+          {...imageProps(photo.image_url)}
+          alt={photo.alt}
+          sizes="(max-width: 799px) 85vw, 420px"
+          loading="lazy"
+        />
+        <figcaption>{photo.caption}</figcaption>
+      </motion.figure>
+    </li>
+  );
+}
+
 export default function About() {
+  const timelineRef = useRef(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 75%", "end 65%"],
+  });
   return (
     <div className="page-width story-page">
       <div className="story-origin">
@@ -39,15 +77,15 @@ export default function About() {
             special occasion to share a meal. Come with a friend, bring an idea,
             or see where the afternoon goes.
           </p>
-          <Button asChild className="mt-8">
-            <Link to="/menu">Find something you like</Link>
+          <Button asChild className="public-action mt-8">
+            <Link to="/menu">Find something you like<span className="button-icon" aria-hidden="true"><ArrowRight className="action-icon size-[18px]" /></span></Link>
           </Button>
         </div>
         <figure>
           <img
-            {...imageProps("/assets/cafe-hero.webp")}
+            {...imageProps("/assets/editorial/courtyard-evening.webp")}
             sizes="(max-width: 799px) 100vw, 50vw"
-            alt="Tables and plants in the Fourth Place courtyard"
+            alt="Café tables, plants, and rope-hung bulbs in the Fourth Place courtyard"
             fetchPriority="high"
           />
           <figcaption className="mt-3 text-sm text-muted-foreground">
@@ -57,68 +95,36 @@ export default function About() {
       </div>
       <section aria-labelledby="milestones" className="story-history">
         <h2 id="milestones">Café milestones</h2>
-        <ol className="story-timeline">
-          <li>
-            <div>
-              <h3>Art kits at the table</h3>
+        <div className="story-timeline-shell">
+          <div className="story-progress" aria-hidden="true">
+            <motion.span style={{ scaleY: reducedMotion ? 1 : scrollYProgress }} />
+          </div>
+        <ol className="story-timeline" ref={timelineRef}>
+          <StoryMilestone title="Art kits at the table" photo={art} className="story-art">
               <p>
-                We brought canvas painting and clay to the café tables. Ask at
-                the counter for an art kit, or start with a page in the
-                sketchbook.
+                We brought canvas painting and clay to the café tables. Try an
+                art kit, or start with a page in the sketchbook.
               </p>
-            </div>
-            <figure className="story-art">
-              <img
-                {...imageProps(art.image_url)}
-                alt={art.alt}
-                sizes="(max-width: 799px) 85vw, 420px"
-                loading="lazy"
-              />
-              <figcaption>{art.caption}</figcaption>
-            </figure>
-          </li>
-          <li>
-            <div>
-              <h3>The Chicken High Protein Panini</h3>
+          </StoryMilestone>
+          <StoryMilestone title="The Chicken High Protein Panini" photo={lunch} className="story-lunch">
               <p>
                 We added a high-protein sandwich to the menu. It combines
                 grilled chicken breast, sausage, salami, coleslaw, mustard, and
                 garlic mayo.
               </p>
               <Link to="/menu">Explore the menu</Link>
-            </div>
-            <figure className="story-lunch">
-              <img
-                {...imageProps(lunch.image_url)}
-                alt={lunch.alt}
-                sizes="(max-width: 799px) 85vw, 420px"
-                loading="lazy"
-              />
-              <figcaption>{lunch.caption}</figcaption>
-            </figure>
-          </li>
+          </StoryMilestone>
           {openMic && (
-            <li>
-              <div>
-                <h3>Open Mic at Fourth Place</h3>
+            <StoryMilestone title="Open Mic at Fourth Place" photo={music} className="story-music">
                 <p className="story-schedule">{openMic.schedule}</p>
                 <p>
                   Saturday nights bring music, poetry, and comedy to the café.
                 </p>
                 <a href={openMic.source}>Open Mic updates on Instagram</a>
-              </div>
-              <figure className="story-music">
-                <img
-                  {...imageProps(music.image_url)}
-                  sizes="(max-width: 799px) 85vw, 420px"
-                  alt={music.alt}
-                  loading="lazy"
-                />
-                <figcaption>{music.caption}</figcaption>
-              </figure>
-            </li>
+            </StoryMilestone>
           )}
         </ol>
+        </div>
       </section>
     </div>
   );
