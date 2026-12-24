@@ -52,9 +52,11 @@ The gallery uses a stable collage with different photo sizes and rotations. Each
 
 The navigation uses the existing Radix sheet. Its membership button uses a translucent fill without a gradient or border.
 
-Glass surfaces use a faint monochrome paint wash over blurred backgrounds. The blend keeps the wash in each surface’s color tone.
+Glass surfaces use irregular dry-brush marks and small paint drops over blurred backgrounds. A faint monochrome blend keeps the paint in each surface’s color tone.
 
-Reduced transparency hides the wash and uses opaque surfaces. Membership buttons include a right arrow. Text links align with adjacent paragraphs.
+Light page backgrounds and photo frames use a fine canvas weave. The texture stays beneath the content and does not cover photographs.
+
+Reduced transparency hides the decorative textures and uses opaque surfaces. Membership buttons include a right arrow. Text links align with adjacent paragraphs.
 
 New fixed Spooky Whisper phrases appear in the favorites and gallery headings. The wheel adds a raised rim, recessed face, and raised center mark.
 
