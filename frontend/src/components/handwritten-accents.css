@@ -1,0 +1,45 @@
+.accent-art,
+.menu-page .cafe-script,
+.events-intro > img,
+.mobile-navigation-lettering {
+  rotate: var(--handwritten-angle, -1.5deg);
+  transform-origin: 14% 50%;
+}
+.hero-lettering {
+  --handwritten-angle: -1.1deg;
+}
+.favorites-lettering {
+  --handwritten-angle: 1.8deg;
+}
+.gallery-lettering {
+  --handwritten-angle: -2.2deg;
+}
+.chance-lettering {
+  --handwritten-angle: 2deg;
+}
+.sketch-lettering {
+  --handwritten-angle: -1.7deg;
+}
+.story-lettering {
+  --handwritten-angle: 1.4deg;
+}
+.house-lettering {
+  --handwritten-angle: -2deg;
+}
+.menu-page .cafe-script {
+  --handwritten-angle: 2.1deg;
+}
+.events-intro > img {
+  --handwritten-angle: -2.3deg;
+}
+.mobile-navigation-lettering {
+  --handwritten-angle: 1.6deg;
+}
+@media (max-width: 639px) {
+  .accent-art,
+  .menu-page .cafe-script,
+  .events-intro > img,
+  .mobile-navigation-lettering {
+    rotate: calc(var(--handwritten-angle, -1.5deg) * 0.8);
+  }
+}

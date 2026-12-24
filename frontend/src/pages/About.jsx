@@ -118,7 +118,7 @@ export default function About() {
             <StoryMilestone title="Open Mic at Fourth Place" photo={music} className="story-music">
                 <p className="story-schedule">{openMic.schedule}</p>
                 <p>
-                  Saturday nights bring music, poetry, and comedy to the café.
+                  Open Mic brings music, poetry, and comedy to the café.
                 </p>
                 <a href={openMic.source}>Open Mic updates on Instagram</a>
             </StoryMilestone>

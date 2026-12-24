@@ -80,14 +80,14 @@
   padding-block: clamp(44px, 5vw, 72px);
   border-bottom: 1px solid #15362e4d;
 }
-.events-poster {
+.events-feature-photo {
   display: grid;
   justify-items: center;
   background: #dee7d9 url("/assets/botanical-sprig.svg") no-repeat bottom left /
     35% auto;
   border-radius: 12px;
 }
-.events-poster img {
+.events-feature-photo img {
   width: min(72%, 340px);
   margin-block: -20px;
   transform: rotate(-3deg);
@@ -162,7 +162,7 @@
   .events-cover figure img {
     aspect-ratio: 1.45;
   }
-  .events-poster {
+  .events-feature-photo {
     margin-block: 18px 56px;
   }
   .events-program article {

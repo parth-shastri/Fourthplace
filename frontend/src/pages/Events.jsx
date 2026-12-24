@@ -1,13 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import { SiInstagram } from "@icons-pack/react-simple-icons";
 import { Button } from "@/components/ui/button";
-import { eventProfile, openMic } from "@/lib/events";
+import { eventProfile } from "@/lib/events";
 import { imageProps } from "@/lib/media";
 import { galleryPhotos } from "@/lib/photos";
 import { site } from "@/lib/site";
 import "./events.css";
 
 const music = galleryPhotos.find((photo) => photo.id === "house-music");
+const art = galleryPhotos.find((photo) => photo.id === "house-art-table");
 export default function Events() {
   return (
     <div className="page-width events-page">
@@ -20,10 +21,7 @@ export default function Events() {
             height="120"
             alt="Art, food, music"
           />
-          <p>
-            Open Mic every Saturday night. Art, music, and time together.
-            Follow Instagram for event updates.
-          </p>
+          <p>{eventProfile.description}</p>
           <Button asChild className="public-action events-instagram">
             <a href={site.instagram}>
               Visit Fourth Place on Instagram
@@ -41,24 +39,25 @@ export default function Events() {
           <figcaption>Paintings and a guitar at the café</figcaption>
         </figure>
       </div>
-      <section aria-labelledby="open-mic-heading" className="events-program">
-        <h2 id="open-mic-heading">{openMic.title}</h2>
+      <section aria-labelledby="weekend-heading" className="events-program">
+        <h2 id="weekend-heading">{eventProfile.title}</h2>
         <article>
-          <div className="events-poster">
+          <div className="events-feature-photo">
             <img
-              {...imageProps(openMic.poster)}
-              width="1122"
-              height="1402"
+              {...imageProps(art.image_url)}
               sizes="(max-width: 750px) 80vw, 340px"
-              alt="Open Mic at Fourth Place, every Saturday night"
+              alt={art.alt}
               loading="lazy"
             />
           </div>
           <div className="events-details">
-            <p className="events-schedule">{openMic.schedule}</p>
-            <p>{openMic.description}</p>
-            <a href={openMic.source}>
-              Open Mic updates on Instagram{" "}
+            <p className="events-schedule">{eventProfile.schedule}</p>
+            <p>
+              An art workshop, live music, or something new to try. See this
+              weekend’s plans on Instagram.
+            </p>
+            <a href={eventProfile.source}>
+              Weekend updates on Instagram{" "}
               <ArrowRight aria-hidden="true" size={18} />
             </a>
           </div>

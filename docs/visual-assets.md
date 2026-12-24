@@ -52,9 +52,9 @@ The menu uses photographs beside each section and square dietary marks. Existing
 
 The footer includes a 2172-pixel image variant. Its responsive sizes account for the full image width behind the mobile crop.
 
-The food and drink images use café posts as references. The Open Mic poster now states **Every Saturday night**, as the owner confirmed.
+The food and drink images use café posts as references. The Events page now promotes interesting events every weekend.
 
-The edited poster removes the old calendar date, clock time, and entry prices. The Events page and story timeline use the same weekly schedule.
+The Events page uses an art photograph instead of the earlier Saturday poster. The story timeline directs visitors to Instagram for the next Open Mic.
 
 `docs/post-sources.json` records the source links and dimensions. Edited food and drink images remove text overlays. CSS controls the visible crop and photo overflow.
 
@@ -81,6 +81,8 @@ Light page backgrounds and photo frames use a fine canvas weave. The texture sta
 Reduced transparency hides the decorative textures and uses opaque surfaces. Membership buttons include a right arrow. Text links align with adjacent paragraphs.
 
 New fixed Spooky Whisper phrases appear in the favorites and gallery headings. The wheel adds a raised rim, recessed face, and raised center mark.
+
+Handwritten accents use varied, gentle angles. The angles stay fixed between visits and become slightly smaller on narrow screens.
 
 Run the build from the repository root:
 

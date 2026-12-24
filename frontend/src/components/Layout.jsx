@@ -17,6 +17,7 @@ import "./public-buttons.css";
 import "./glass-wash.css";
 import "./canvas-surfaces.css";
 import "./gallery-refinement.css";
+import "./handwritten-accents.css";
 import { site } from "@/lib/site";
 import { imageProps } from "@/lib/media";
 import { useAuth } from "../auth.jsx";
