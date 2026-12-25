@@ -28,7 +28,6 @@ header.public-header.paint-glass {
   --paint-wash-size: 100% auto;
 }
 .public-header .header-join.paint-glass,
-.mobile-navigation .header-join.paint-glass,
 .public-header .navigation-toggle.paint-glass,
 #main-content [data-slot="button"].paint-glass {
   position: relative;
@@ -43,7 +42,6 @@ header.public-header.paint-glass {
   --paint-wash-size: cover;
 }
 .public-header .header-join.paint-glass:is(:hover, :focus-visible),
-.mobile-navigation .header-join.paint-glass:is(:hover, :focus-visible),
 #main-content [data-slot="button"].paint-glass:is(:hover, :focus-visible) {
   background: #ffffff28;
   color: #f9d290;
@@ -88,7 +86,6 @@ header.public-header.paint-glass {
     -webkit-backdrop-filter: none;
   }
   .public-header .header-join.paint-glass,
-  .mobile-navigation .header-join.paint-glass,
   #main-content [data-slot="button"].paint-glass {
     background: #36564b;
     backdrop-filter: none;

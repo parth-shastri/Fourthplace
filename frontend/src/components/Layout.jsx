@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { Menu, LogOut, X, ArrowRight } from "lucide-react";
+import { Menu, LogOut, X, ArrowRight, WalletCards } from "lucide-react";
 import { SiInstagram, SiWhatsapp } from "@icons-pack/react-simple-icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -151,24 +151,28 @@ export default function Layout() {
                   <p className="mobile-navigation-lettering">
                     <img src="/assets/lettering/art-food-music.svg" alt="Art, food, music" width="837" height="120" />
                   </p>
-                  <Button asChild variant="ghost" className="header-join paint-glass mobile-navigation-join">
-                    <Link to={customer ? "/wallet" : "/register"} onClick={() => setOpen(false)}>
-                      {customer ? "Your wallet" : "Become a regular"}
-                      <span className="button-icon" aria-hidden="true"><ArrowRight className="join-arrow size-4" /></span>
-                    </Link>
-                  </Button>
-                  {customer && (
-                    <Button
-                      variant="ghost"
-                      className="mobile-navigation-signout"
-                      onClick={() => {
-                        logoutCustomer();
-                        setOpen(false);
-                      }}
-                    >
-                      Sign out <LogOut />
+                  <div className="mobile-navigation-account" role="group" aria-label={customer ? "Your account" : "Membership"}>
+                    <Button asChild variant="ghost" className="navigation-account-action navigation-account-primary paint-glass">
+                      <Link to={customer ? "/wallet" : "/register"} onClick={() => setOpen(false)}>
+                        <WalletCards className="account-icon" aria-hidden="true" />
+                        <span>{customer ? "Your wallet" : "Become a regular"}</span>
+                        <ArrowRight className="account-arrow" aria-hidden="true" />
+                      </Link>
                     </Button>
-                  )}
+                    {customer && (
+                      <Button
+                        variant="ghost"
+                        className="navigation-account-action navigation-account-signout"
+                        onClick={() => {
+                          logoutCustomer();
+                          setOpen(false);
+                        }}
+                      >
+                        <LogOut className="account-icon" aria-hidden="true" />
+                        <span>Sign out</span>
+                      </Button>
+                    )}
+                  </div>
                   <div className="mobile-navigation-socials">
                     <a href={site.instagram} target="_blank" rel="noreferrer"><SiInstagram size={19} /> Instagram</a>
                     <a href={site.whatsapp} target="_blank" rel="noreferrer"><SiWhatsapp size={19} /> WhatsApp</a>
