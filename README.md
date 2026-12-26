@@ -95,6 +95,27 @@ Start the backend after the build. It serves the frontend, menu images, and API 
 
 Use HTTPS and `LOYALTY_COOKIE_SECURE=true` in production. Set `LOYALTY_ALLOWED_HOSTS` to the deployment hosts. Preserve both databases and the uploads directory. Keep demo mode disabled for real customer data.
 
+## Deployment
+
+Vercel serves the website. Render runs the backend, which includes the loyalty service. Vercel forwards `/api`, `/loyalty-api`, and `/uploads` to Render, so the browser uses one address. The staff cookie and the origin check need this.
+
+Set `BACKEND_URL` on Vercel to select the backend. Without it, `frontend/vercel.mjs` uses the live backend.
+
+Set these values on Render for the live loyalty service:
+
+| Variable | Value |
+| --- | --- |
+| `LOYALTY_COOKIE_SECURE` | `true` |
+| `LOYALTY_ALLOWED_HOSTS` | The Render host, for example `["fourthplace.onrender.com"]` |
+| `LOYALTY_ALLOWED_ORIGINS` | The website address, for example `["https://www.fourthplace.cafe"]` |
+| `LOYALTY_DATABASE_URL` | Optional. A separate PostgreSQL database |
+
+The loyalty service uses the PostgreSQL server in `DATABASE_URL` when `LOYALTY_DATABASE_URL` is empty. Its tables stay in a private `loyalty` schema. On Render, the backend does not start with a temporary SQLite file for loyalty, because each restart deletes that file.
+
+Create the first administrator from a local computer. Set `LOYALTY_DATABASE_URL` to the live database for that one command.
+
+`render.yaml` describes a separate preview backend. It uses the loyalty demo with sample members. Each restart resets its data. Do not enter real customers there.
+
 ## Checks
 
 ```sh

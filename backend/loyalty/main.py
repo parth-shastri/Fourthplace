@@ -58,7 +58,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        initialize_database(engine, sessions, settings.business_name, settings.currency)
+        initialize_database(
+            engine,
+            sessions,
+            settings.business_name,
+            settings.currency,
+            settings.database_schema,
+        )
         if settings.demo_mode:
             with sessions() as db:
                 seed_demo(db)
@@ -86,9 +92,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 return JSONResponse(
                     {"detail": "Invalid request origin"}, status_code=403
                 )
-            if parsed_origin and (
-                parsed_origin.netloc != request.headers.get("host")
-                or parsed_origin.scheme != request.url.scheme
+            if (
+                parsed_origin
+                and origin not in settings.allowed_origins
+                and (
+                    parsed_origin.netloc != request.headers.get("host")
+                    or parsed_origin.scheme != request.url.scheme
+                )
             ):
                 return JSONResponse(
                     {"detail": "Cross-origin changes are not allowed"}, status_code=403

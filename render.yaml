@@ -1,0 +1,32 @@
+# A separate preview backend. The live backend does not use this file.
+# It has sample data only, and each restart resets it.
+services:
+  - type: web
+    name: fourthplace-preview
+    runtime: python
+    plan: free
+    region: singapore
+    branch: feature/paint-and-glass
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        value: https://fourthplace-preview.vercel.app
+      - key: ENABLE_SCHEDULED_JOBS
+        value: "false"
+      - key: LOYALTY_DEMO_MODE
+        value: "true"
+      - key: LOYALTY_DATABASE_URL
+        value: sqlite:///data/demo.sqlite3
+      - key: LOYALTY_COOKIE_SECURE
+        value: "true"
+      - key: LOYALTY_ALLOWED_HOSTS
+        value: '["fourthplace-preview.onrender.com"]'
+      - key: LOYALTY_ALLOWED_ORIGINS
+        value: '["https://fourthplace-preview.vercel.app"]'

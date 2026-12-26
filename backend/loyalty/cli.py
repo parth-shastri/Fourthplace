@@ -20,11 +20,19 @@ def create_staff(settings: Settings, *, admin: bool) -> None:
     password = getpass.getpass("Password (at least 12 characters): ")
     confirm = getpass.getpass("Confirm password: ")
     if not username or len(username) > 80 or not name or len(name) > 100:
-        raise SystemExit("Use a username (1–80 characters) and a display name (1–100 characters).")
+        raise SystemExit(
+            "Use a username (1–80 characters) and a display name (1–100 characters)."
+        )
     if len(password) < 12 or len(password) > 256 or password != confirm:
         raise SystemExit("Passwords must match and contain 12–256 characters.")
     engine, sessions = create_database(settings)
-    initialize_database(engine, sessions, settings.business_name, settings.currency)
+    initialize_database(
+        engine,
+        sessions,
+        settings.business_name,
+        settings.currency,
+        settings.database_schema,
+    )
     with sessions.begin() as db:
         if db.scalar(select(Staff).where(Staff.username == username)):
             raise SystemExit("That username is already registered.")
