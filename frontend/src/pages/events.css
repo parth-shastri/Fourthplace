@@ -1,177 +1,270 @@
-.events-page {
-  --event-green: #15362e;
-  --event-gold: #f9d290;
-  color: var(--event-green);
-  padding-block: clamp(48px, 6vw, 84px) 88px;
+.events-opening .stage {
+  min-height: calc(48 * var(--u));
+  padding-bottom: calc(5 * var(--u));
 }
-.events-cover {
+.events-opening-wash {
+  left: 20cqw;
+  top: -6cqw;
+  width: 90cqw;
+}
+.events-opening .display {
+  z-index: 2;
+  margin-left: -0.04em;
+  font-size: calc(15.4 * var(--u));
+}
+.events-opening figure {
+  position: absolute;
+  top: 0;
+  right: calc(-1 * var(--bleed));
+  bottom: 0;
+  z-index: 1;
+  width: calc(54 * var(--u) + var(--bleed));
+}
+.events-opening figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #15362e8c, #15362e00 60%);
+}
+.events-opening figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.events-opening figcaption[class] {
+  position: absolute;
+  right: calc(4 * var(--u) + var(--bleed));
+  bottom: calc(3 * var(--u));
+  z-index: 1;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.events-opening-lettering {
+  --tilt: -1.6deg;
+  z-index: 3;
+  width: calc(52 * var(--u));
+  margin-top: calc(0.6 * var(--u));
+}
+.events-opening-text {
+  position: relative;
+  z-index: 3;
   display: grid;
-  grid-template-columns: 1fr 44%;
-  gap: 6%;
-  align-items: center;
-  background: var(--event-green) url("/assets/botanical-branch.svg") no-repeat
-    right top / 22% auto;
-  border-radius: 16px;
-  padding-inline: 6% 8%;
-  color: #fff9ed;
+  justify-items: start;
+  gap: 26px;
+  max-width: calc(35 * var(--u));
+  margin-top: calc(3.6 * var(--u));
 }
-.events-intro {
-  padding-block: 50px;
+.events-opening-text .lede {
+  max-width: 46ch;
 }
-.events-intro h1 {
-  font-size: clamp(64px, 7.4vw, 96px);
+
+.events-weekend .stage {
+  min-height: calc(65 * var(--u));
+  padding-block: calc(5.4 * var(--u)) calc(6 * var(--u));
+}
+.events-weekend-gold {
+  left: -10cqw;
+  top: 10cqw;
+  width: 80cqw;
+}
+.events-weekend-cream {
+  left: 50cqw;
+  top: 24cqw;
+  width: 64cqw;
+}
+.events-weekend h2 {
+  position: relative;
+  z-index: 3;
+}
+.events-weekend .display {
+  margin-left: -0.03em;
+  font-size: calc(9.6 * var(--u));
+}
+.events-weekend .lettering {
+  width: calc(30 * var(--u));
+  margin-top: calc(1.6 * var(--u));
+}
+.events-weekend-canvases[class] {
+  position: absolute;
+  inset: 0;
+}
+.events-weekend-canvases [data-canvas="tree-easel"] {
+  --x: 45;
+  --y: 20;
+  --size: 17;
+  rotate: -6deg;
+}
+.events-weekend-canvases [data-canvas="easel-pair"] {
+  --x: 62;
+  --y: 17;
+  --size: 22;
+  rotate: 3deg;
+}
+.events-weekend-canvases [data-canvas="abstract-easel"] {
+  --x: 81;
+  --y: 34;
+  --size: 17;
+  rotate: -4deg;
+}
+/* The arm comes in from the edge of the window, so it must not tilt. */
+.events-weekend-mic {
+  --hover-origin: 100% 60%;
+  --hover-tilt: 0deg;
+  right: calc(-1 * var(--bleed));
+  top: calc(2.6 * var(--u));
+  z-index: 2;
+  width: calc(24 * var(--u) + var(--bleed));
+}
+.events-weekend-text[class] {
+  --glass: linear-gradient(135deg, #ffffffd1, #ffffffa3 50%, #ffffffbd);
+  z-index: 3;
+  width: calc(40 * var(--u));
+  margin-top: calc(4.4 * var(--u));
+  padding: calc(2.4 * var(--u));
+}
+.events-weekend-text h3 {
+  font-size: calc(3.2 * var(--u));
   line-height: 1;
 }
-.events-intro > img {
-  width: min(100%, 340px);
-  margin-block: 12px 30px;
+.events-weekend-text .lede {
+  max-width: 40ch;
+  margin-block: 16px 24px;
 }
-.events-intro p {
-  max-width: 33ch;
-  font-size: clamp(17px, 1.6vw, 20px);
-  line-height: 1.55;
+
+.events-more .stage {
+  padding-block: calc(6 * var(--u)) calc(8 * var(--u));
 }
-.events-intro .events-instagram {
-  background: var(--event-gold);
-  color: var(--event-green);
-  margin-top: 24px;
-  white-space: normal;
-  height: auto;
-  padding-block: 12px;
+.events-more-wash {
+  left: 36cqw;
+  top: 4cqw;
+  width: 72cqw;
+  opacity: 0.8;
 }
-.events-intro .events-instagram:hover {
-  background: #fff3dc;
+.events-more h2 {
+  font-size: calc(2.6 * var(--u));
 }
-.events-cover figure {
-  transform: rotate(3deg);
-  background: #fffcf3;
-  color: var(--event-green);
-  padding: 10px;
-  margin-block: -26px;
-  box-shadow: 0 14px 25px -9px #0b241e5c;
+.events-more ul {
+  margin-top: calc(2 * var(--u));
 }
-.events-cover figure img {
-  width: 100%;
-  aspect-ratio: 1 / 1.05;
-  object-fit: cover;
-  object-position: center 48%;
+.events-more li {
+  padding-block: calc(1.5 * var(--u));
+  border-top: 2px solid #15362e;
+  font-size: calc(3.5 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
-.events-cover figcaption {
-  text-align: center;
-  font-size: 14px;
-  padding: 12px 0 3px;
+.events-more-lettering {
+  --tilt: -1.4deg;
+  z-index: 1;
+  width: calc(42 * var(--u));
+  margin-block: calc(1 * var(--u)) calc(4 * var(--u));
 }
-.events-program {
-  margin-top: clamp(80px, 9vw, 128px);
-}
-.events-program h2 {
-  font-size: clamp(38px, 4.5vw, 60px);
-  padding-bottom: 20px;
-  border-bottom: 1px solid #15362e4d;
-}
-.events-program article,
-.events-activities {
-  display: grid;
-  grid-template-columns: 44% 1fr;
-  gap: 8%;
-  align-items: center;
-}
-.events-program article {
-  padding-block: clamp(44px, 5vw, 72px);
-  border-bottom: 1px solid #15362e4d;
-}
-.events-feature-photo {
-  display: grid;
-  justify-items: center;
-  background: #dee7d9 url("/assets/botanical-sprig.svg") no-repeat bottom left /
-    35% auto;
-  border-radius: 12px;
-}
-.events-feature-photo img {
-  width: min(72%, 340px);
-  margin-block: -20px;
-  transform: rotate(-3deg);
-  box-shadow: 0 14px 22px -10px #132c266e;
-}
-.events-program h3 {
-  font-size: clamp(30px, 3.5vw, 46px);
-}
-.events-details .events-schedule {
-  display: block;
-  margin-block: 16px;
-  font-size: clamp(18px, 1.8vw, 24px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--event-green);
-}
-.events-details p {
-  max-width: 35ch;
-  line-height: 1.6;
-}
-.events-program a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 16px;
-  min-height: 44px;
-  font-weight: 500;
-  text-decoration: underline;
-}
-.events-program a:hover {
-  text-decoration-thickness: 2px;
-}
-.events-activities {
-  align-items: start;
-  padding-top: 42px;
-}
-.events-activities h3 {
-  font-size: clamp(25px, 2.6vw, 34px);
-}
-.events-activities li {
-  font-size: 18px;
-  padding-block: 6px;
-}
-@media (max-width: 750px) {
-  .events-page {
-    padding-block: 24px 56px;
+
+@media (max-width: 860px) {
+  .events-opening .stage {
+    min-height: 0;
+    padding-bottom: calc(12 * var(--u));
   }
-  .events-cover,
-  .events-program article,
-  .events-activities {
-    display: block;
+  .events-opening-wash {
+    left: -30cqw;
+    width: 170cqw;
   }
-  .events-cover {
-    padding-inline: 7%;
-    background-size: 36% auto;
+  .events-opening .display {
+    font-size: calc(28 * var(--u));
   }
-  .events-intro {
-    padding-block: 32px 0;
+  .events-opening figure {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: calc(100 * var(--u));
+    margin: calc(-12 * var(--u)) -20px 0 calc(10 * var(--u));
   }
-  .events-intro > img {
-    width: min(95%, 280px);
-    margin-bottom: 20px;
+  .events-opening figcaption[class] {
+    right: 14px;
+    bottom: 14px;
   }
-  .events-intro .events-instagram[data-slot="button"] {
-    padding-inline: 12px;
+  .events-opening-lettering {
+    width: calc(88 * var(--u));
+    margin-top: calc(1 * var(--u));
   }
-  .events-cover figure {
-    width: min(95%, 420px);
-    margin: 0 auto;
-    transform: translateY(24px) rotate(2deg);
+  .events-opening-text {
+    max-width: none;
+    margin-top: 28px;
   }
-  .events-cover figure img {
-    aspect-ratio: 1.45;
+
+  .events-weekend .stage {
+    padding: calc(12 * var(--u)) 14px calc(12 * var(--u));
   }
-  .events-feature-photo {
-    margin-block: 18px 56px;
+  .events-weekend h2 {
+    padding-inline: 6px;
   }
-  .events-program article {
-    padding-block: 36px 26px;
+  .events-weekend-gold {
+    left: -30cqw;
+    width: 160cqw;
   }
-  .events-activities {
-    padding-top: 28px;
+  .events-weekend-cream {
+    display: none;
   }
-  .events-activities h3 {
-    margin-bottom: 12px;
+  .events-weekend .display {
+    font-size: calc(19 * var(--u));
+  }
+  .events-weekend .lettering {
+    width: calc(86 * var(--u));
+    margin-top: calc(3 * var(--u));
+  }
+  .events-weekend-canvases[class] {
+    position: relative;
+    inset: auto;
+    height: calc(153 * var(--u));
+  }
+  .events-weekend-canvases [data-canvas="tree-easel"] {
+    --x: 2;
+    --y: 12;
+    --size: 40;
+  }
+  .events-weekend-canvases [data-canvas="easel-pair"] {
+    --x: 41;
+    --y: 50;
+    --size: 48;
+  }
+  .events-weekend-canvases [data-canvas="abstract-easel"] {
+    --x: 3;
+    --y: 82;
+    --size: 38;
+  }
+  .events-weekend-mic {
+    top: calc(56 * var(--u));
+    width: calc(48 * var(--u));
+  }
+  .events-weekend-text[class] {
+    width: auto;
+    margin-top: calc(-4 * var(--u));
+    padding: 22px;
+  }
+  .events-weekend-text h3 {
+    font-size: calc(9 * var(--u));
+  }
+
+  .events-more .stage {
+    padding-block: calc(13 * var(--u)) calc(14 * var(--u));
+  }
+  .events-more h2 {
+    font-size: 26px;
+  }
+  .events-more ul {
+    margin-top: 20px;
+  }
+  .events-more li {
+    padding-block: 18px;
+    font-size: calc(8 * var(--u));
+    line-height: 1.05;
+  }
+  .events-more-lettering {
+    width: calc(80 * var(--u));
+    margin-block: 12px 30px;
   }
 }

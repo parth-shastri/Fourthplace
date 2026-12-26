@@ -1,0 +1,53 @@
+.register-page {
+  --phrase-width: 38;
+}
+.register-page .stage {
+  min-height: calc(62 * var(--u));
+}
+.register-guava {
+  left: calc(43 * var(--u));
+  bottom: calc(3 * var(--u));
+  z-index: 1;
+  width: calc(8.6 * var(--u));
+  rotate: 4deg;
+}
+.register-burger {
+  left: calc(25 * var(--u));
+  bottom: calc(2 * var(--u));
+  z-index: 2;
+  width: calc(17 * var(--u));
+}
+.register-page [data-variant="link"][data-slot="button"] {
+  margin-top: 14px;
+  color: var(--forest);
+}
+@media (max-width: 860px) {
+  .register-page .stage {
+    padding-bottom: calc(66 * var(--u));
+  }
+  .register-guava {
+    left: auto;
+    right: calc(10 * var(--u));
+    bottom: calc(5 * var(--u));
+    width: calc(19 * var(--u));
+  }
+  .register-burger {
+    left: calc(12 * var(--u));
+    bottom: calc(4 * var(--u));
+    width: calc(40 * var(--u));
+  }
+}
+@media (min-width: 861px) and (max-width: 1180px) {
+  .register-page {
+    --phrase-width: 38;
+  }
+  .register-page .stage {
+    min-height: calc(84 * var(--u));
+  }
+  .register-guava {
+    left: calc(38 * var(--u));
+  }
+  .register-burger {
+    left: calc(20 * var(--u));
+  }
+}

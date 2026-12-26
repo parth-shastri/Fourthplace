@@ -1,202 +1,235 @@
-import { imageProps } from "@/lib/media";
 import { lazy, Suspense } from "react";
-import { Link } from "react-router-dom";
 import { SiInstagram } from "@icons-pack/react-simple-icons";
-import { ArrowRight, BookOpen, RotateCw } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Navigation, RotateCw } from "lucide-react";
 import GalleryMasonry from "@/components/GalleryMasonry";
+import {
+  ActionLink,
+  CutOut,
+  FloatingCanvases,
+  Lettering,
+  Wash,
+} from "@/components/Paint";
+import WheelRoom from "@/components/WheelRoom";
+import { imageProps } from "@/lib/media";
+import { rupees, site } from "@/lib/site";
+import "./home.css";
+
 const Sketchbook = lazy(() => import("@/components/Sketchbook"));
 const SpinWheel = lazy(() => import("@/components/SpinWheel"));
-import { site } from "@/lib/site";
-export default function Home() {
+
+function Favorite({ name, price, children }) {
   return (
-    <>
-      <section className="hero-photo">
-        <img
-          {...imageProps("/assets/cafe-hero.webp")}
-          sizes="100vw"
-          alt="The courtyard at Fourth Place Art Cafe"
+    <div className="favorite-card paint-glass" data-glass="forest">
+      <h3>{name}</h3>
+      <span className="favorite-price numeric">{rupees(price)}</span>
+      <p>{children}</p>
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="room home-hero" data-tone="forest">
+      <img
+        {...imageProps("/assets/cafe-hero.webp")}
+        className="room-photo"
+        sizes="100vw"
+        alt="The courtyard at Fourth Place Art Cafe"
+        fetchPriority="high"
+      />
+      <Wash color="pine" className="home-hero-wash" />
+      <div className="stage">
+        <h1>
+          <span className="display home-hero-first">A space</span>{" "}
+          <span className="display home-hero-second">to pause.</span>{" "}
+          <Lettering
+            name="make-something"
+            stacked="make-something-stacked"
+            text="And make something."
+            className="home-hero-lettering"
+          />
+        </h1>
+        <CutOut
+          name="painted-hand"
+          className="home-hero-hand"
+          sizes="(max-width: 860px) 90vw, 50vw"
+          alt="Paint-stained fingers holding a tiny painting"
+          loading="eager"
           fetchPriority="high"
         />
-        <div className="botanical-layer" aria-hidden="true">
-          <img className="botanical-hero-left" src="/assets/botanical-sprig.svg" alt="" />
-          <img className="botanical-hero-right" src="/assets/botanical-branch.svg" alt="" />
+        <p className="lede">
+          Find a table in Satara. Bring a friend, try an art kit, or stay for
+          another coffee.
+        </p>
+        <div className="home-hero-actions">
+          <ActionLink href={site.drive} tone="glass" icon={Navigation}>
+            Drive to us
+          </ActionLink>
         </div>
-        <div className="page-width w-full py-12 md:py-16">
-          <h1>
-            A space to pause.{" "}
-            <span className="accent-art hero-lettering">
-              <span className="sr-only">And make something.</span>
-              <picture>
-                <source
-                  media="(max-width: 639px)"
-                  srcSet="/assets/lettering/make-something-mobile.svg"
-                  width="594"
-                  height="240"
-                />
-                <img
-                  src="/assets/lettering/make-something.svg"
-                  width="1143"
-                  height="120"
-                  alt=""
-                />
-              </picture>
-            </span>
-          </h1>
-          <p className="mt-6 max-w-md text-lg text-white/90">
-            Find a table in Satara. Bring a friend, try an art kit, or stay for
-            another coffee.
-          </p>
-          <div className="hero-actions mt-8 flex flex-wrap gap-3">
-            <Button asChild className="public-action hero-menu-action bg-white text-ink hover:bg-white/90">
-              <Link to="/menu">
-                See the menu
-                <span className="button-icon" aria-hidden="true"><BookOpen className="action-icon size-[18px]" /></span>
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="public-action spin-treat-action paint-glass text-white"
-            >
-              <Link to="/spin">
-                Spin for a treat
-                <span className="button-icon" aria-hidden="true"><RotateCw className="action-icon size-[18px]" /></span>
-              </Link>
-            </Button>
-          </div>
-          <div className="hero-details mt-14 flex flex-wrap justify-between gap-4 text-sm font-medium text-white/85">
-            <span>Shaniwar Peth, Satara</span>
-            <span>{site.hours}</span>
-          </div>
-        </div>
-      </section>
-      <section className="page-width grid gap-9 py-16 md:grid-cols-[1fr_1fr] md:gap-20 md:py-24">
-        <h2 className="section-heading">
-          Coffee first.
-          <br />
-          The rest can wait.
+      </div>
+    </section>
+  );
+}
+
+function Coffee() {
+  return (
+    <section className="room home-coffee" data-tone="honey">
+      <Wash color="gold" className="home-coffee-gold" />
+      <Wash color="cream" className="home-coffee-cream" />
+      <div className="stage">
+        <h2>
+          <span className="display">Coffee first.</span>{" "}
+          <Lettering
+            name="rest-can-wait"
+            stacked="rest-can-wait-stacked"
+            text="The rest can wait."
+            className="home-coffee-lettering"
+          />
         </h2>
-        <div>
-          <p className="max-w-lg text-lg leading-relaxed text-muted-foreground">
+        <CutOut
+          name="coffee-table"
+          className="home-coffee-table"
+          sizes="(max-width: 860px) 150vw, 100vw"
+          alt="Hot chocolate in a green cup on a pink saucer beside grilled sandwiches"
+        />
+        <div className="home-coffee-text">
+          <p className="lede">
             A cold coffee, something to share, and room to try a little art.
             That is the idea behind Fourth Place.
           </p>
-          <p className="mt-5 leading-relaxed text-muted-foreground">
+          <p className="lede">
             Sourabh’s vision brings art, food, and music into one space. You can
             start with a blank canvas or just find a seat.
           </p>
-          <Button asChild variant="link" className="mt-5 px-0">
-            <Link to="/about">Meet the idea behind the café</Link>
-          </Button>
+          <ActionLink to="/about" tone="glass-light">
+            Meet the idea behind the café
+          </ActionLink>
         </div>
-      </section>
-      <section className="favorites-room botanical-scene">
-        <div className="page-width py-14">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="section-heading accent-art favorites-lettering">
-              <span className="sr-only">A few favorites.</span>
-              <img src="/assets/lettering/favorites.svg" alt="" width="867" height="120" loading="lazy" />
-            </h2>
-            <Button
-              asChild
-              variant="outline"
-              className="public-action paint-glass text-white"
-            >
-              <Link to="/menu">The full menu<span className="button-icon" aria-hidden="true"><ArrowRight className="action-icon size-[18px]" /></span></Link>
-            </Button>
+      </div>
+    </section>
+  );
+}
+
+function Favorites() {
+  return (
+    <section className="room home-favorites" data-tone="moss">
+      <Wash color="pine" className="home-favorites-pine" />
+      <Wash color="leaf" className="home-favorites-leaf" />
+      <div className="stage">
+        <div className="home-favorites-heading">
+          <h2>
+            <Lettering
+              name="favorites"
+              stacked="favorites-stacked"
+              text="A few favorites."
+              className="home-favorites-lettering"
+            />
+          </h2>
+          <ActionLink to="/menu" tone="glass">
+            The full menu
+          </ActionLink>
+        </div>
+        <div className="home-favorites-grid">
+          <div className="home-favorites-food">
+            <div className="favorite">
+              <CutOut
+                name="coconut-cloud"
+                className="favorite-cloud"
+                sizes="(max-width: 860px) 20vw, 9vw"
+                alt="Coconut Cloud Americano in a tall glass"
+              />
+              <Favorite name="Coconut Cloud Americano" price={179}>
+                Coconut water with espresso and cold foam.
+              </Favorite>
+            </div>
+            <div className="favorite">
+              <CutOut
+                name="fried-chicken-burger"
+                className="favorite-burger"
+                sizes="(max-width: 860px) 42vw, 18vw"
+                alt="Fried chicken burger with a Fourth Place flag"
+              />
+              <Favorite name="Fried Chicken Burger" price={199}>
+                Buttermilk-fried chicken, cheese, lettuce, and garlic mayo.
+              </Favorite>
+            </div>
           </div>
-          <div className="favorites-display grid gap-8 md:grid-cols-3">
-            {[
-              [
-                "Coconut Cloud Americano",
-                "Coconut water with espresso and cold foam.",
-                179,
-                "/assets/posts/coconut-cloud.webp",
-              ],
-              [
-                "Fried Chicken Burger",
-                "Buttermilk-fried chicken, cheese, lettuce, and garlic mayo.",
-                199,
-                "/assets/posts/fried-chicken-burger.webp",
-              ],
-              [
-                "Canvas Painting",
-                "Start with a small canvas, or go a little bigger.",
-                249,
-                "/assets/photos/art-table.jpg",
-              ],
-            ].map(([name, text, price, image]) => (
-              <div key={name} className="favorite-object">
-                <Link
-                  to="/menu"
-                  className="favorite-photo mb-5 block overflow-hidden rounded-xl"
-                >
-                  <img
-                    {...imageProps(image)}
-                    sizes="(max-width: 767px) 100vw, 33vw"
-                    alt={name}
-                    loading="lazy"
-                    className="aspect-square w-full object-cover"
-                  />
-                </Link>
-                <div className="flex items-start justify-between gap-5">
-                  <h3 className="text-2xl">{name}</h3>
-                  <span className="numeric shrink-0">₹{price}</span>
-                </div>
-                <p className="mt-3 text-white/80">{text}</p>
-              </div>
-            ))}
+          <div className="favorite favorite-art">
+            <FloatingCanvases
+              names={["tree-easel", "abstract-easel", "plant-easel"]}
+              className="favorite-canvases"
+              sizes="(max-width: 860px) 48vw, 20vw"
+            />
+            <Favorite name="Canvas Painting" price={249}>
+              Start with a small canvas, or go a little bigger.
+            </Favorite>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
+
+function Chance() {
+  return (
+    <WheelRoom
+      start="Leave a little"
+      phrase="to-chance"
+      phraseText="to chance."
+      wheel={
+        <Suspense fallback={<div role="status">Loading the wheel…</div>}>
+          <SpinWheel preview />
+        </Suspense>
+      }
+    >
+      <p className="lede">
+        A coffee, a discount, or something from the specials. Register and see
+        where the wheel stops.
+      </p>
+      <p className="small-print">
+        One spin per website account. Your coupons stay in your wallet.
+      </p>
+      <ActionLink to="/spin" icon={RotateCw}>
+        Spin for a treat
+      </ActionLink>
+    </WheelRoom>
+  );
+}
+
+function Happening() {
+  return (
+    <section className="room home-happening">
+      <Wash color="honey" className="home-happening-wash" />
+      <div className="stage">
+        <h2>
+          <span className="display">See what is</span>{" "}
+          <Lettering
+            name="happening"
+            text="happening."
+            className="home-happening-lettering"
+          />
+        </h2>
+        <div className="home-happening-text paint-glass" data-glass="light">
+          <p className="lede">
+            New work, café updates, and moments from Fourth Place.
+          </p>
+          <ActionLink href={site.instagram} tone="ink" icon={SiInstagram}>
+            Fourth Place on Instagram
+          </ActionLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <Coffee />
+      <Favorites />
       <GalleryMasonry />
-      <section className="page-width pb-16">
-        <div className="spin-room botanical-scene grid items-center gap-10 rounded-2xl p-6 md:grid-cols-[1.2fr_1fr] md:p-12">
-          <div>
-            <h2 className="section-heading">
-              <span className="chance-heading-start">Leave a little</span>{" "}
-              <span className="accent-art chance-lettering">
-                <span className="sr-only">to chance.</span>
-                <img
-                  src="/assets/lettering/to-chance.svg"
-                  width="573"
-                  height="120"
-                  alt=""
-                  loading="lazy"
-                />
-              </span>
-            </h2>
-            <p className="mt-5 max-w-md text-lg text-white/85">
-              A coffee, a discount, or something from the specials. Register and
-              see where the wheel stops.
-            </p>
-            <p className="mt-4 text-sm text-white/70">
-              One spin per website account. Your coupons stay in your wallet.
-            </p>
-            <Button
-              asChild
-              className="public-action spin-treat-action mt-7 bg-brand-lime text-brand-forest hover:bg-white"
-            >
-              <Link to="/spin">
-                Spin for a treat
-                <span className="button-icon" aria-hidden="true"><RotateCw className="action-icon size-[18px]" /></span>
-              </Link>
-            </Button>
-          </div>
-          <div className="spin-board rounded-2xl p-6">
-            <Suspense
-              fallback={
-                <div className="h-72" role="status">
-                  Loading the wheel…
-                </div>
-              }
-            >
-              <SpinWheel preview />
-            </Suspense>
-          </div>
-        </div>
-      </section>
+      <Chance />
       <div id="sketchbook" tabIndex={-1} aria-label="Sketchbook">
         <Suspense
           fallback={
@@ -208,22 +241,7 @@ export default function Home() {
           <Sketchbook />
         </Suspense>
       </div>
-      <section className="page-width">
-        <div className="social-note flex flex-wrap items-center justify-between gap-6 py-9">
-          <div>
-            <h2 className="text-3xl">See what is happening.</h2>
-            <p className="mt-3 text-muted-foreground">
-              New work, café updates, and moments from Fourth Place.
-            </p>
-          </div>
-          <Button asChild variant="outline" className="public-action">
-            <a href={site.instagram} target="_blank" rel="noreferrer">
-              Fourth Place on Instagram
-              <span className="button-icon" aria-hidden="true"><SiInstagram size={18} /></span>
-            </a>
-          </Button>
-        </div>
-      </section>
+      <Happening />
     </>
   );
 }

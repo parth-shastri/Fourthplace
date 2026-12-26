@@ -27,6 +27,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { CutOut, Lettering, Wash } from "@/components/Paint";
 import "./menu.css";
 import { menuPhotos, menuItemPhotos } from "@/lib/photos";
 import { api } from "@/api";
@@ -130,28 +131,56 @@ function MenuEntry({ item }) {
 function MenuSection({ id, label, rows }) {
   const photo = menuPhotos[id];
   return (
-    <section id={id} className="menu-section cafe-section">
-      <h2>
-        {label}
-        <img src="/assets/botanical-sprig.svg" alt="" />
-      </h2>
-      <div className={photo ? "cafe-spread" : ""}>
-        {photo && (
-          <figure>
-            <img
-              {...imageProps(photo.src)}
-              sizes="(max-width: 699px) 100vw, 320px"
-              alt={photo.alt}
-              loading="lazy"
-              decoding="async"
+    <section id={id} className="menu-section" data-photo={Boolean(photo)}>
+      <h2>{label}</h2>
+      {photo && (
+        <figure data-object={photo.cutout}>
+          <Wash color="honey" className="menu-section-wash" />
+          <CutOut
+            name={photo.cutout}
+            sizes="(max-width: 860px) 46vw, 24vw"
+            alt={photo.alt}
+          />
+        </figure>
+      )}
+      <ul>
+        {rows.map((item) => (
+          <MenuEntry key={item.id} item={item} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Opening() {
+  return (
+    <section className="room menu-opening" data-tone="honey">
+      <Wash color="gold" className="menu-opening-gold" />
+      <Wash color="cream" className="menu-opening-cream" />
+      <div className="stage">
+        <h1 className="display">Menu</h1>
+        <Lettering
+          name="art-food-music"
+          text="Art, food, music"
+          className="menu-opening-lettering"
+        />
+        {[
+          ["pasta", "pasta-plate", "46vw"],
+          ["cold-coffee", "coconut-cloud", "12vw"],
+          ["burgers", "classic-burger", "22vw"],
+        ].map(([id, object, size]) => (
+          <figure key={id} className={`menu-opening-${id}`}>
+            <CutOut
+              name={object}
+              sizes={`(max-width: 860px) 70vw, ${size}`}
+              alt={menuPhotos[id].alt}
+              loading="eager"
             />
+            <figcaption className="paint-glass" data-glass="light">
+              {menuPhotos[id].caption}
+            </figcaption>
           </figure>
-        )}
-        <ul className={photo ? "" : "cafe-columns"}>
-          {rows.map((item) => (
-            <MenuEntry key={item.id} item={item} />
-          ))}
-        </ul>
+        ))}
       </div>
     </section>
   );
@@ -190,7 +219,8 @@ export default function Menu() {
   const toolbar = useRef(null);
   const printButton = useRef(null);
   function showResults() {
-    if (toolbar.current.getBoundingClientRect().top <= 100) {
+    const { top } = toolbar.current.getBoundingClientRect();
+    if (top <= 100 || top > window.innerHeight / 2) {
       toolbar.current.parentElement.scrollIntoView({
         block: "start",
         behavior: "instant",
@@ -202,150 +232,143 @@ export default function Menu() {
     showResults();
   }
   return (
-    <div className="page-width menu-page">
-      <div className="cafe-cover">
-        <div>
-          <h1>Menu</h1>
-          <span
-            className="cafe-script"
-            role="img"
-            aria-label="Art, food, music"
-          />
-        </div>
-        {["cold-coffee", "burgers", "pasta"].map((id) => (
-          <figure key={id}>
-            <img
-              {...imageProps(menuPhotos[id].src)}
-              sizes="(max-width: 699px) 35vw, 25vw"
-              alt={menuPhotos[id].alt}
-              fetchPriority="high"
-            />
-            <figcaption>{menuPhotos[id].caption}</figcaption>
-          </figure>
-        ))}
-      </div>
-      <div className="cafe-book">
-        <div className="cafe-tools paint-glass" ref={toolbar}>
-          <div className="cafe-search relative min-w-0">
-            <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
+    <>
+      <Opening />
+      <section className="room menu-book" aria-label="Dishes and drinks">
+        <Wash color="cream" className="menu-book-cream" />
+        <Wash color="leaf" className="menu-book-leaf" />
+        <div className="stage">
+          <div
+            className="cafe-tools paint-glass"
+            data-glass="light"
+            ref={toolbar}
+          >
+            <div className="cafe-search relative min-w-0">
+              <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  showResults();
+                }}
+                type="search"
+                placeholder="Find a dish, drink, or ingredient"
+                aria-label="Search the menu"
+                className="pl-11"
+              />
+            </div>
+            <Select value={section} onValueChange={chooseSection}>
+              <SelectTrigger
+                aria-label="Menu section"
+                className="cafe-category"
+              >
+                <SelectValue placeholder="Menu section" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All sections</SelectItem>
+                {menuSections.map(([id, label]) => (
+                  <SelectItem key={id} value={id}>
+                    {label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select
+              value={diet}
+              onValueChange={(value) => {
+                setDiet(value);
                 showResults();
               }}
-              type="search"
-              placeholder="Find a dish, drink, or ingredient"
-              aria-label="Search the menu"
-              className="pl-11"
-            />
+            >
+              <SelectTrigger className="cafe-diet" aria-label="Dietary filter">
+                <SlidersHorizontal size={15} />
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All dishes</SelectItem>
+                <SelectItem value="vegetarian">Vegetarian</SelectItem>
+                <SelectItem value="egg">Contains egg</SelectItem>
+                <SelectItem value="non-vegetarian">Non-vegetarian</SelectItem>
+              </SelectContent>
+            </Select>
+            <Button
+              ref={printButton}
+              aria-haspopup="dialog"
+              aria-label="Printed menu"
+              className="cafe-print"
+              onClick={() =>
+                setPrint(section === "all" ? "hot-coffee" : section)
+              }
+            >
+              <BookOpen /> <span>Printed menu</span>
+            </Button>
           </div>
-          <Select value={section} onValueChange={chooseSection}>
-            <SelectTrigger aria-label="Menu section" className="cafe-category">
-              <SelectValue placeholder="Menu section" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All sections</SelectItem>
-              {menuSections.map(([id, label]) => (
-                <SelectItem key={id} value={id}>
-                  {label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Select
-            value={diet}
-            onValueChange={(value) => {
-              setDiet(value);
-              showResults();
-            }}
-          >
-            <SelectTrigger className="cafe-diet" aria-label="Dietary filter">
-              <SlidersHorizontal size={15} />
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All dishes</SelectItem>
-              <SelectItem value="vegetarian">Vegetarian</SelectItem>
-              <SelectItem value="egg">Contains egg</SelectItem>
-              <SelectItem value="non-vegetarian">Non-vegetarian</SelectItem>
-            </SelectContent>
-          </Select>
-          <Button
-            ref={printButton}
-            aria-haspopup="dialog"
-            aria-label="Printed menu"
-            className="cafe-print"
-            onClick={() => setPrint(section === "all" ? "hot-coffee" : section)}
-          >
-            <BookOpen /> <span>Printed menu</span>
-          </Button>
-        </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
-          <span role="status">
-            {loading
-              ? "Loading the menu…"
-              : `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`}
-          </span>
-          <span>
-            Food takes about 20 to 25 minutes. Ask our team about allergens.
-          </span>
-        </div>
-        <div className="cafe-pages">
-          <nav aria-label="Menu sections" className="cafe-index">
-            {categories.map(([id, label]) => (
-              <Button
-                key={id}
-                variant="ghost"
-                aria-pressed={section === id}
-                onClick={() => chooseSection(id)}
-              >
-                {label}
-              </Button>
-            ))}
-          </nav>
-          <div className="min-w-0">
-            {error ? (
-              <div role="alert" className="mt-10 rounded-xl border p-8">
-                <h2 className="text-2xl">The menu could not load.</h2>
-                <p className="mt-3 text-muted-foreground">{error}</p>
-                <Button onClick={load} variant="outline" className="mt-5">
-                  <RefreshCw />
-                  Try again
-                </Button>
-              </div>
-            ) : loading ? (
-              <div className="mt-10 grid gap-6 md:grid-cols-2">
-                {[1, 2, 3, 4].map((n) => (
-                  <Skeleton key={n} className="h-28 rounded-xl" />
-                ))}
-              </div>
-            ) : !filtered.length ? (
-              <div className="py-20 text-center">
-                <h2 className="text-2xl">No items match those choices.</h2>
+          <div className="menu-status">
+            <span role="status">
+              {loading
+                ? "Loading the menu…"
+                : `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`}
+            </span>
+            <span>
+              Food takes about 20 to 25 minutes. Ask our team about allergens.
+            </span>
+          </div>
+          <div className="cafe-pages">
+            <nav aria-label="Menu sections" className="cafe-index">
+              {categories.map(([id, label]) => (
                 <Button
-                  variant="link"
-                  onClick={() => {
-                    setSearch("");
-                    setDiet("all");
-                    setSection("all");
-                  }}
+                  key={id}
+                  variant="ghost"
+                  aria-pressed={section === id}
+                  onClick={() => chooseSection(id)}
                 >
-                  <X />
-                  Clear the filters
+                  {label}
                 </Button>
-              </div>
-            ) : (
-              menuSections.map(([id, label]) => {
-                const rows = filtered.filter((item) => item.section === id);
-                return rows.length ? (
-                  <MenuSection key={id} id={id} label={label} rows={rows} />
-                ) : null;
-              })
-            )}
+              ))}
+            </nav>
+            <div className="min-w-0">
+              {error ? (
+                <div role="alert" className="menu-message">
+                  <h2>The menu could not load.</h2>
+                  <p>{error}</p>
+                  <Button onClick={load} variant="outline" className="mt-5">
+                    <RefreshCw />
+                    Try again
+                  </Button>
+                </div>
+              ) : loading ? (
+                <div className="mt-10 grid gap-6 md:grid-cols-2">
+                  {[1, 2, 3, 4].map((n) => (
+                    <Skeleton key={n} className="h-28 rounded-xl" />
+                  ))}
+                </div>
+              ) : !filtered.length ? (
+                <div className="menu-message">
+                  <h2>No items match those choices.</h2>
+                  <Button
+                    variant="link"
+                    onClick={() => {
+                      setSearch("");
+                      setDiet("all");
+                      setSection("all");
+                    }}
+                  >
+                    <X />
+                    Clear the filters
+                  </Button>
+                </div>
+              ) : (
+                menuSections.map(([id, label]) => {
+                  const rows = filtered.filter((item) => item.section === id);
+                  return rows.length ? (
+                    <MenuSection key={id} id={id} label={label} rows={rows} />
+                  ) : null;
+                })
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      </section>
       <Dialog
         open={Boolean(print)}
         onOpenChange={(value) => !value && setPrint(null)}
@@ -390,6 +413,6 @@ export default function Menu() {
           )}
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 }

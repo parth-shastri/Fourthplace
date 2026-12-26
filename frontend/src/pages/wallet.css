@@ -1,0 +1,84 @@
+.wallet-signed-out {
+  --phrase-width: 42;
+  --phrase-width-narrow: 82;
+}
+.wallet-signed-out .display {
+  font-size: calc(11.8 * var(--u));
+}
+.wallet-cooler {
+  right: calc(8 * var(--u));
+  bottom: calc(10 * var(--u));
+  z-index: 1;
+  width: calc(10.6 * var(--u));
+  rotate: 4deg;
+}
+.wallet-burger {
+  right: calc(13 * var(--u));
+  bottom: calc(3 * var(--u));
+  z-index: 2;
+  width: calc(28 * var(--u));
+}
+
+.wallet-page .stage {
+  display: grid;
+  gap: 32px;
+  padding-bottom: calc(8 * var(--u));
+}
+.wallet-honey {
+  left: 30cqw;
+  top: -4cqw;
+  width: 84cqw;
+}
+.wallet-sage {
+  left: -30cqw;
+  top: 34cqw;
+  width: 80cqw;
+  opacity: 0.3;
+}
+/* Names vary in length, so the heading can wrap. */
+.wallet-page .display {
+  width: auto;
+  font-size: calc(7.8 * var(--u));
+  line-height: 0.92;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.wallet-page .lettering {
+  --tilt: -2deg;
+  width: calc(26 * var(--u));
+  margin-block: calc(0.6 * var(--u)) 16px;
+}
+.wallet-coupons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 20px;
+}
+@media (max-width: 860px) {
+  .wallet-signed-out .stage {
+    padding-bottom: calc(76 * var(--u));
+  }
+  .wallet-signed-out .display {
+    font-size: calc(30 * var(--u));
+  }
+  .wallet-cooler {
+    right: calc(8 * var(--u));
+    bottom: calc(14 * var(--u));
+    width: calc(20 * var(--u));
+  }
+  .wallet-burger {
+    right: calc(20 * var(--u));
+    bottom: calc(6 * var(--u));
+    width: calc(66 * var(--u));
+  }
+  .wallet-page .stage {
+    gap: 24px;
+    padding-inline: 14px;
+    padding-bottom: calc(14 * var(--u));
+  }
+  .wallet-page .display {
+    font-size: calc(17 * var(--u));
+  }
+  .wallet-page .lettering {
+    width: calc(62 * var(--u));
+  }
+}

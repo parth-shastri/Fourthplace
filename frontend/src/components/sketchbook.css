@@ -1,0 +1,141 @@
+#sketchbook {
+  outline: none;
+}
+.sketchbook .stage {
+  padding-block: calc(5 * var(--u)) calc(4 * var(--u));
+}
+.sketchbook-cream {
+  left: -14cqw;
+  top: -4cqw;
+  width: 80cqw;
+}
+.sketchbook-leaf {
+  left: 44cqw;
+  top: 20cqw;
+  width: 76cqw;
+  opacity: 0.75;
+}
+.sketchbook .display {
+  z-index: 1;
+  font-size: calc(7.4 * var(--u));
+}
+.sketchbook .lettering {
+  --tilt: -1.7deg;
+  z-index: 3;
+  width: calc(44 * var(--u));
+  margin-top: calc(1.4 * var(--u));
+}
+.sketchbook-text {
+  position: absolute;
+  top: calc(6.4 * var(--u));
+  right: var(--gutter);
+  width: calc(26 * var(--u));
+}
+.sketch-board[class] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: calc(1 * var(--u));
+  padding: 18px;
+}
+.sketch-toolbar,
+.sketch-tools,
+.sketch-colors,
+.sketch-actions,
+.sketch-width,
+.sketch-notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.sketch-toolbar,
+.sketch-notes {
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+.sketch-tools {
+  gap: 8px 18px;
+}
+.sketch-colors,
+.sketch-actions {
+  gap: 4px;
+}
+.sketch-width {
+  gap: 12px;
+  font-size: 15px;
+}
+.sketch-toolbar [data-slot="slider-track"] {
+  background: #15362e38;
+}
+.sketch-toolbar [data-slot="toggle-group"] {
+  gap: 4px;
+}
+.sketch-toolbar :is([data-slot="toggle-group-item"], [data-size="icon"]) {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.sketch-toolbar [data-slot="toggle-group-item"][data-state="on"],
+.sketch-toolbar .sketch-color[aria-pressed="true"] {
+  background: #15362e29;
+}
+.sketch-toolbar :is([data-slot="toggle-group-item"], [data-size="icon"]):hover {
+  background: #15362e1a;
+}
+.sketch-save.sketch-save[data-slot="button"] {
+  min-height: 46px;
+  margin-left: 8px;
+  padding: 8px 18px;
+  font-size: 15px;
+}
+.sketch-surface {
+  height: calc(36 * var(--u));
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fffdfa;
+}
+.sketch-notes {
+  font-size: 15px;
+}
+.sketch-notes span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+@media (max-width: 860px) {
+  .sketchbook .stage {
+    padding: calc(12 * var(--u)) 14px calc(10 * var(--u));
+  }
+  .sketchbook :is(h2, .sketchbook-text) {
+    margin-inline: 6px;
+  }
+  .sketchbook-cream {
+    left: -30cqw;
+    top: 0;
+    width: 160cqw;
+  }
+  .sketchbook-leaf {
+    left: -20cqw;
+    top: 140cqw;
+    width: 150cqw;
+  }
+  .sketchbook .display {
+    font-size: calc(18.4 * var(--u));
+  }
+  .sketchbook .lettering {
+    width: calc(80 * var(--u));
+    margin-top: calc(3 * var(--u));
+  }
+  .sketchbook-text {
+    position: static;
+    width: auto;
+    margin-block: 22px;
+  }
+  .sketch-board[class] {
+    padding: 12px;
+  }
+  .sketch-surface {
+    height: calc(96 * var(--u));
+  }
+}

@@ -72,46 +72,42 @@ export const editorialGalleryPhotos = [
     alt: "A plate of spaghetti with Parmesan and basil on the café table",
   },
 ];
+// Cut-out photographs for the menu sections. The menu opening shows the captions.
 export const menuPhotos = {
   "hot-coffee": {
-    src: "/assets/photos/cafe-moments.webp",
-    alt: "A warm drink and sandwiches at Fourth Place",
-    caption: "A cup and a little time.",
+    cutout: "coffee-cup",
+    alt: "A cup of coffee with marshmallows on a pink saucer",
   },
   "cold-coffee": {
-    src: "/assets/posts/coconut-cloud.webp",
+    cutout: "coconut-cloud",
     alt: "Coconut Cloud Americano with espresso foam on the café table",
     caption: "Coconut Cloud Americano",
   },
   coolers: {
-    src: "/assets/editorial/cranberry-cooler.webp",
+    cutout: "cranberry-cooler",
     alt: "A red cooler served over ice on the café table",
-    caption: "Something cold for the table.",
   },
   snacks: {
-    src: "/assets/editorial/toasted-sandwich.webp",
-    alt: "A toasted sandwich and fries on the wooden café table",
-    caption: "Fries on the side.",
+    cutout: "loaded-fries",
+    alt: "A bowl of loaded fries with melted cheese and chili flakes",
   },
   burgers: {
-    src: "/assets/editorial/classic-burger.webp",
-    alt: "A burger with lettuce, cheese, and the Fourth Place flag",
+    cutout: "double-chicken-smash",
+    alt: "A double chicken smash burger with cheese and lettuce",
     caption: "Made for a proper lunch.",
   },
   pasta: {
-    src: "/assets/editorial/pasta-table.webp",
+    cutout: "pasta-plate",
     alt: "Pasta topped with Parmesan and basil on the café table",
     caption: "Pasta, Parmesan, and a little time.",
   },
   sandwiches: {
-    src: "/assets/editorial/toasted-sandwich.webp",
+    cutout: "toasted-sandwich",
     alt: "A toasted sandwich with fries and a Fourth Place flag",
-    caption: "Toasted, with fries on the side.",
   },
   art: {
-    src: "/assets/photos/art-table.jpg",
-    alt: "Paintings, palettes, and coffee at the café",
-    caption: "Your table can be a studio, too.",
+    cutout: "small-canvas",
+    alt: "A canvas painting of a woman beside a potted plant",
   },
 };
 export const menuItemPhotos = {

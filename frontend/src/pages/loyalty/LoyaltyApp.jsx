@@ -1,4 +1,5 @@
 import { imageProps } from "@/lib/media";
+import TeamDoor from "@/components/TeamDoor";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -349,15 +350,15 @@ export default function LoyaltyApp() {
       <aside className="studio-sidebar p-5">
         <Link to="/" aria-label="Fourth Place website">
           <img
-            src="/assets/fourthplace-logo-day.svg"
+            src="/assets/fourthplace-logo-night.svg"
             alt="Fourth Place"
             className="mb-8 mt-3 w-44"
           />
         </Link>
         {navigation}
-        <div className="mt-auto border-t border-border pt-5">
+        <div className="studio-account mt-auto border-t pt-5">
           <p className="text-sm font-medium">{session.staff.name}</p>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-sm opacity-80">
             {session.staff.is_admin ? "Administrator" : "Counter staff"}
           </p>
           <Button
@@ -490,37 +491,33 @@ function StaffLogin({ boot, onLogin }) {
     }
   }
   return (
-    <div className="grid min-h-svh lg:grid-cols-[1.1fr_1fr]">
-      <section className="relative hidden bg-ink lg:block">
+    <TeamDoor
+      className="counter-door"
+      tone="forest"
+      washes={["pine", "leaf"]}
+      start="Behind"
+      phrase="the-counter"
+      phraseText="the counter."
+      objects={
         <img
-          className="absolute inset-0 h-full w-full object-cover opacity-75"
+          className="room-photo"
           {...imageProps("/assets/cafe-hero.webp")}
           sizes="100vw"
           alt="Fourth Place courtyard"
         />
-        <div className="absolute inset-x-10 bottom-10 rounded-xl bg-[#153d30dc] p-8 text-white backdrop-blur-xl">
-          <h1 className="text-5xl">Behind the counter.</h1>
-          <p className="mt-5 max-w-sm text-white/85">
-            Members, purchases, rewards, and the numbers that help you run the
-            day.
-          </p>
-        </div>
-      </section>
-      <main className="flex items-center justify-center px-6 py-14">
-        <div className="w-full max-w-sm">
-          <Link to="/">
-            <img
-              src="/assets/fourthplace-logo-day.svg"
-              alt="Fourth Place"
-              className="mb-12 w-52"
-            />
-          </Link>
-          <h2 className="text-4xl">Staff sign-in</h2>
-          <p className="mt-4 text-muted-foreground">
-            Open the counter or manage the loyalty program.
-          </p>
+      }
+      intro={
+        <p className="lede">
+          Members, purchases, rewards, and the numbers that help you run the
+          day.
+        </p>
+      }
+      panel={
+        <>
+          <h2>Staff sign-in</h2>
+          <p>Open the counter or manage the loyalty program.</p>
           {boot.has_staff ? (
-            <form onSubmit={login} className="mt-8 space-y-5">
+            <form onSubmit={login}>
               <Field
                 id="username"
                 name="username"
@@ -539,7 +536,7 @@ function StaffLogin({ boot, onLogin }) {
                 maxLength={256}
               />
               {error && (
-                <p role="alert" className="text-sm text-destructive">
+                <p role="alert" className="form-error">
                   {error}
                 </p>
               )}
@@ -548,23 +545,19 @@ function StaffLogin({ boot, onLogin }) {
               </Button>
             </form>
           ) : (
-            <div className="mt-8 rounded-xl border p-5">
+            <div>
               <p>Create the first administrator account on the server.</p>
-              <code className="mt-3 block text-sm">
+              <code>
                 cd backend
                 <br />
                 python -m loyalty.cli create-staff
               </code>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Then refresh this page.
-              </p>
+              <p>Then refresh this page.</p>
             </div>
           )}
           {boot.demo_mode && (
-            <div className="mt-8 border-t border-border pt-6">
-              <p className="mb-4 text-sm text-muted-foreground">
-                Explore a separate workspace with sample data.
-              </p>
+            <div className="counter-door-demo">
+              <p>Explore a separate workspace with sample data.</p>
               <Button
                 variant="outline"
                 disabled={pending}
@@ -575,15 +568,12 @@ function StaffLogin({ boot, onLogin }) {
               </Button>
             </div>
           )}
-          <Link
-            to="/"
-            className="mt-8 inline-block text-sm text-muted-foreground underline"
-          >
-            Return to the café website
-          </Link>
-        </div>
-      </main>
-    </div>
+          <div className="team-door-links">
+            <Link to="/">Return to the café website</Link>
+          </div>
+        </>
+      }
+    />
   );
 }
 

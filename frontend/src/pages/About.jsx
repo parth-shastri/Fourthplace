@@ -1,43 +1,93 @@
-import { imageProps } from "@/lib/media";
-import { Link } from "react-router-dom";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { Link } from "react-router-dom";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { SiInstagram } from "@icons-pack/react-simple-icons";
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import {
+  ActionLink,
+  CutOut,
+  FloatingCanvases,
+  Lettering,
+  Wash,
+} from "@/components/Paint";
 import { openMic } from "@/lib/events";
-import { galleryPhotos } from "@/lib/photos";
+import { imageProps } from "@/lib/media";
 import "./about.css";
 
-const art = galleryPhotos.find((photo) => photo.id === "house-art-table");
-const lunch = galleryPhotos.find((photo) => photo.id === "house-coffee");
-const music = galleryPhotos.find((photo) => photo.id === "house-music");
+const canvases = ["tree-easel", "easel-pair", "abstract-easel"];
 
-function StoryMilestone({ title, children, photo, className }) {
+function StoryMilestone({ title, children, object }) {
   const ref = useRef(null);
   const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 90%", "start 38%"],
   });
-  const textY = useTransform(scrollYProgress, [0, 1], [24, 0]);
-  const textOpacity = useTransform(scrollYProgress, [0, 1], [0.7, 1]);
-  const imageClip = useTransform(scrollYProgress, [0, 1], ["inset(9% 0 0 0)", "inset(0% 0 0 0)"]);
+  const textY = useTransform(scrollYProgress, [0, 1], [36, 0]);
   return (
-    <li ref={ref}>
-      <motion.div style={reducedMotion ? undefined : { y: textY, opacity: textOpacity }}>
+    <li ref={ref} className="milestone">
+      {object}
+      <motion.div
+        className="milestone-text"
+        style={reducedMotion ? undefined : { y: textY }}
+      >
         <h3>{title}</h3>
         {children}
       </motion.div>
-      <motion.figure className={className} style={reducedMotion ? undefined : { clipPath: imageClip }}>
-        <img
-          {...imageProps(photo.image_url)}
-          alt={photo.alt}
-          sizes="(max-width: 799px) 85vw, 420px"
-          loading="lazy"
-        />
-        <figcaption>{photo.caption}</figcaption>
-      </motion.figure>
     </li>
+  );
+}
+
+function Origin() {
+  return (
+    <section className="room story-opening">
+      <Wash color="honey" className="story-opening-wash" />
+      <div className="stage">
+        <h1 className="story-heading">
+          <span className="display">Sourabh’s idea</span>{" "}
+          <Lettering name="fourth-place" text="for Fourth Place." />
+        </h1>
+        <figure className="story-opening-photo">
+          <img
+            {...imageProps("/assets/editorial/courtyard-evening.webp")}
+            className="room-photo"
+            sizes="(max-width: 860px) 100vw, 54vw"
+            alt="Café tables, plants, and rope-hung bulbs in the Fourth Place courtyard"
+            fetchPriority="high"
+          />
+          {/* The same heading in cream, cropped to the photograph. */}
+          <div className="story-heading" aria-hidden="true">
+            <span className="display">Sourabh’s idea</span>
+            <Lettering name="fourth-place" />
+          </div>
+          <figcaption className="paint-glass" data-glass="forest">
+            Fourth Place Art Cafe, Satara.
+          </figcaption>
+        </figure>
+        <div className="story-opening-text">
+          <p className="lede story-opening-lead">
+            A café where art, food, and music belong at the same table.
+          </p>
+          <p>
+            Sourabh’s vision for Fourth Place is simple: give people room to
+            make something, meet someone, or spend time on their own.
+          </p>
+          <p>
+            You do not need to be an artist to start a sketch. You do not need a
+            special occasion to share a meal. Come with a friend, bring an idea,
+            or see where the afternoon goes.
+          </p>
+          <ActionLink to="/menu" tone="ink">
+            Find something you like
+          </ActionLink>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -49,83 +99,95 @@ export default function About() {
     offset: ["start 75%", "end 65%"],
   });
   return (
-    <div className="page-width story-page">
-      <div className="story-origin">
-        <div>
-          <h1 className="text-5xl md:text-6xl">
-            Sourabh’s idea
-            <br />
-            <span className="accent-art story-lettering">
-              <span className="sr-only">for Fourth Place.</span>
-              <img
-                src="/assets/lettering/fourth-place.svg"
-                width="952"
-                height="120"
-                alt=""
+    <>
+      <Origin />
+      <section
+        aria-labelledby="milestones"
+        className="room story-history"
+        data-tone="moss"
+      >
+        <Wash color="pine" className="story-history-pine" />
+        <Wash color="leaf" className="story-history-leaf" />
+        <div className="stage">
+          <h2 id="milestones">
+            <span className="display">Café</span>{" "}
+            <Lettering name="milestones" text="milestones" />
+          </h2>
+          <div className="story-timeline">
+            <div className="story-progress" aria-hidden="true">
+              <motion.span
+                style={{ scaleY: reducedMotion ? 1 : scrollYProgress }}
               />
-            </span>
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            A café where art, food, and music belong at the same table.
-          </p>
-          <p className="mt-10 max-w-lg leading-relaxed">
-            Sourabh’s vision for Fourth Place is simple: give people room to
-            make something, meet someone, or spend time on their own.
-          </p>
-          <p className="mt-5 max-w-lg leading-relaxed text-muted-foreground">
-            You do not need to be an artist to start a sketch. You do not need a
-            special occasion to share a meal. Come with a friend, bring an idea,
-            or see where the afternoon goes.
-          </p>
-          <Button asChild className="public-action mt-8">
-            <Link to="/menu">Find something you like<span className="button-icon" aria-hidden="true"><ArrowRight className="action-icon size-[18px]" /></span></Link>
-          </Button>
-        </div>
-        <figure>
-          <img
-            {...imageProps("/assets/editorial/courtyard-evening.webp")}
-            sizes="(max-width: 799px) 100vw, 50vw"
-            alt="Café tables, plants, and rope-hung bulbs in the Fourth Place courtyard"
-            fetchPriority="high"
-          />
-          <figcaption className="mt-3 text-sm text-muted-foreground">
-            Fourth Place Art Cafe, Satara.
-          </figcaption>
-        </figure>
-      </div>
-      <section aria-labelledby="milestones" className="story-history">
-        <h2 id="milestones">Café milestones</h2>
-        <div className="story-timeline-shell">
-          <div className="story-progress" aria-hidden="true">
-            <motion.span style={{ scaleY: reducedMotion ? 1 : scrollYProgress }} />
-          </div>
-        <ol className="story-timeline" ref={timelineRef}>
-          <StoryMilestone title="Art kits at the table" photo={art} className="story-art">
-              <p>
-                We brought canvas painting and clay to the café tables. Try an
-                art kit, or start with a page in the sketchbook.
-              </p>
-          </StoryMilestone>
-          <StoryMilestone title="The Chicken High Protein Panini" photo={lunch} className="story-lunch">
-              <p>
-                We added a high-protein sandwich to the menu. It combines
-                grilled chicken breast, sausage, salami, coleslaw, mustard, and
-                garlic mayo.
-              </p>
-              <Link to="/menu">Explore the menu</Link>
-          </StoryMilestone>
-          {openMic && (
-            <StoryMilestone title="Open Mic at Fourth Place" photo={music} className="story-music">
-                <p className="story-schedule">{openMic.schedule}</p>
+            </div>
+            <ol ref={timelineRef}>
+              <StoryMilestone
+                title="Art kits at the table"
+                object={
+                  <FloatingCanvases
+                    names={canvases}
+                    className="milestone-canvases"
+                    sizes="(max-width: 860px) 36vw, 16vw"
+                  />
+                }
+              >
                 <p>
-                  Open Mic brings music, poetry, and comedy to the café.
+                  We brought canvas painting and clay to the café tables. Try an
+                  art kit, or start with a page in the sketchbook.
                 </p>
-                <a href={openMic.source}>Open Mic updates on Instagram</a>
-            </StoryMilestone>
-          )}
-        </ol>
+              </StoryMilestone>
+              <StoryMilestone
+                title="The Chicken High Protein Panini"
+                object={
+                  <CutOut
+                    name="toasted-sandwich"
+                    alt="A toasted sandwich on a plate with fries"
+                    className="milestone-sandwich"
+                    sizes="(max-width: 860px) 66vw, 27vw"
+                  />
+                }
+              >
+                <p>
+                  We added a high-protein sandwich to the menu. It combines
+                  grilled chicken breast, sausage, salami, coleslaw, mustard,
+                  and garlic mayo.
+                </p>
+                <Link to="/menu" className="text-link">
+                  Explore the menu
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              </StoryMilestone>
+              {openMic && (
+                <StoryMilestone
+                  title="Open Mic at Fourth Place"
+                  object={
+                    <img
+                      {...imageProps("/assets/posts/open-mic-weekly.webp")}
+                      className="milestone-poster"
+                      alt="Open Mic poster. You take the mic. Your gang brings the noise."
+                      width="1122"
+                      height="1402"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  }
+                >
+                  <p className="milestone-schedule">{openMic.schedule}</p>
+                  <p>Open Mic brings music, poetry, and comedy to the café.</p>
+                  <a
+                    href={openMic.source}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-link"
+                  >
+                    <SiInstagram size={19} aria-hidden="true" />
+                    Open Mic updates on Instagram
+                  </a>
+                </StoryMilestone>
+              )}
+            </ol>
+          </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

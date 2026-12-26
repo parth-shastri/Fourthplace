@@ -4,8 +4,10 @@ export const site = {
     "https://www.instagram.com/fourthplace__/",
   whatsapp: "https://wa.me/918006006989",
   maps: "https://maps.google.com/?q=Cafe+Fourth+Place+Satara",
+  // Opens driving directions from the location of the visitor.
+  drive: `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent("Cafe Fourth Place, Shaniwar Peth, Rajmachi, Guruwar Peth, Satara, Maharashtra 415002")}`,
   phone: "+91 80060 06989",
-  address: "Shaniwar Peth, Satara, Maharashtra 415001",
+  address: "Shaniwar Peth, Satara, Maharashtra 415002",
   hours: "11:00 AM to 11:00 PM, every day",
 };
 export const menuSections = [

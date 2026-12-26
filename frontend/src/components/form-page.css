@@ -1,0 +1,121 @@
+.form-page .stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(
+      0,
+      max(390px, calc(36 * var(--u)))
+    );
+  align-items: start;
+  gap: calc(4 * var(--u));
+  min-height: calc(54 * var(--u));
+  padding-bottom: calc(6 * var(--u));
+}
+/* Without a panel, the story takes the whole width. */
+.form-page .stage:not(:has(.form-page-panel)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.form-page-wash-left {
+  left: -18cqw;
+  top: 6cqw;
+  width: 80cqw;
+}
+.form-page-wash-right {
+  right: -20cqw;
+  top: -8cqw;
+  width: 76cqw;
+  opacity: 0.8;
+}
+.form-page h1 {
+  position: relative;
+  z-index: 3;
+}
+.form-page .display {
+  margin-left: -0.03em;
+  font-size: calc(9.2 * var(--u));
+}
+.form-page .lettering {
+  --tilt: -1.8deg;
+  width: calc(var(--phrase-width, 50) * var(--u));
+  margin-top: calc(1.6 * var(--u));
+}
+.form-page-intro {
+  position: relative;
+  z-index: 3;
+  max-width: 440px;
+  margin-top: calc(3 * var(--u));
+}
+.form-page-intro > * + * {
+  margin-top: 16px;
+}
+.form-page-panel[class] {
+  --glass: linear-gradient(135deg, #ffffffc7, #ffffff94 50%, #ffffffb3);
+  z-index: 4;
+  padding: clamp(24px, calc(2.6 * var(--u)), 44px);
+}
+.form-page-panel form,
+.form-stack {
+  display: grid;
+  gap: 16px;
+}
+.form-field {
+  display: grid;
+  gap: 8px;
+}
+.form-page-panel [data-slot="label"] {
+  font-size: 15px;
+  font-weight: 600;
+}
+.form-page-panel :is([data-slot="input"], [data-slot="textarea"]) {
+  min-height: 46px;
+  padding-inline: 16px;
+  border-radius: 12px;
+  background: #fffdf8;
+  font-size: 16px;
+}
+.form-page-panel [data-slot="textarea"] {
+  min-height: 132px;
+  padding-block: 13px;
+}
+.form-page-panel [data-slot="checkbox"][data-state="unchecked"] {
+  border-color: #15362e80;
+  background: #fffdf8;
+}
+.form-error {
+  color: #96231f;
+  font-weight: 500;
+}
+.form-success {
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .form-page .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 26px;
+    min-height: 0;
+    padding-inline: 14px;
+    padding-bottom: calc(12 * var(--u));
+  }
+  .form-page-story {
+    padding-inline: 6px;
+  }
+  .form-page-wash-left {
+    left: -40cqw;
+    top: 10cqw;
+    width: 170cqw;
+  }
+  .form-page-wash-right {
+    display: none;
+  }
+  .form-page .display {
+    font-size: calc(19 * var(--u));
+  }
+  .form-page .lettering {
+    width: calc(var(--phrase-width-narrow, 80) * var(--u));
+    margin-top: calc(3 * var(--u));
+  }
+  .form-page-intro {
+    margin-top: 22px;
+  }
+}

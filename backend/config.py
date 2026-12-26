@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     supabase_bucket: str = "fourthplace-uploads"
 
     google_maps_api_key: str = ""
-    cafe_map_query: str = "Cafe Fourth Place, Shaniwar Peth, Rajmachi, Guruwar Peth, Satara, Maharashtra 415001"
+    cafe_map_query: str = "Cafe Fourth Place, Shaniwar Peth, Rajmachi, Guruwar Peth, Satara, Maharashtra 415002"
     cafe_lat: float = 17.6785133
     cafe_lng: float = 73.9937337
 

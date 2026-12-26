@@ -75,11 +75,11 @@ export default function AdminStudio() {
   const [tab, setTab] = useState("Overview");
   return (
     <div className="studio legacy-studio">
-      <header className="border-b border-border bg-white/70">
+      <header className="studio-header">
         <div className="page-width flex min-h-20 flex-wrap items-center justify-between gap-4 py-4">
           <Link to="/">
             <img
-              src="/assets/fourthplace-logo-day.svg"
+              src="/assets/fourthplace-logo-night.svg"
               alt="Fourth Place"
               className="w-40"
             />
@@ -322,8 +322,9 @@ function Guests() {
                 <td>{c.date_of_birth}</td>
                 <td>
                   <Button
+                    variant="outline"
                     type="button"
-                    className="text-xs uppercase tracking-widest text-amber"
+                    size="sm"
                     onClick={() => awardStamp(c.id)}
                   >
                     Stamp
@@ -331,6 +332,7 @@ function Guests() {
                 </td>
                 <td>
                   <Button
+                    variant="outline"
                     type="button"
                     disabled={c.loyalty_stamps < c.loyalty_goal}
                     title={
@@ -338,7 +340,7 @@ function Guests() {
                         ? `Needs ${c.loyalty_goal - c.loyalty_stamps} more stamp${c.loyalty_goal - c.loyalty_stamps === 1 ? "" : "s"}`
                         : "Reset full card"
                     }
-                    className="text-xs uppercase tracking-widest text-terracotta disabled:opacity-30 disabled:cursor-not-allowed"
+                    size="sm"
                     onClick={() => resetLoyalty(c.id)}
                   >
                     Reset
@@ -346,8 +348,10 @@ function Guests() {
                 </td>
                 <td>
                   <Button
+                    variant="outline"
                     type="button"
-                    className="text-xs uppercase tracking-widest text-red-400 hover:text-red-300"
+                    size="sm"
+                    className="text-destructive"
                     onClick={() => deleteGuest(c.id, c.name)}
                   >
                     Delete
@@ -427,17 +431,18 @@ function Guestbook() {
       {rows.length > 0 && (
         <div className="flex items-center justify-between gap-3 border-b border-cream/20 pb-3">
           <label className="flex items-center gap-2 text-sm">
-            <Input
-              type="checkbox"
+            <Checkbox
               checked={selected.length === rows.length && rows.length > 0}
-              onChange={selectAll}
+              onCheckedChange={selectAll}
             />
             Select all
           </label>
 
           <Button
+            variant="outline"
             type="button"
-            className="text-xs uppercase tracking-widest text-red-400 disabled:opacity-40"
+            size="sm"
+            className="text-destructive"
             disabled={selected.length === 0}
             onClick={deleteSelected}
           >
@@ -449,10 +454,9 @@ function Guestbook() {
       {rows.map((f) => (
         <article key={f.id} className="paper-card rounded-2xl p-5 text-ink">
           <div className="flex items-start gap-3 text-sm">
-            <Input
-              type="checkbox"
+            <Checkbox
               checked={selected.includes(f.id)}
-              onChange={() => toggleSelect(f.id)}
+              onCheckedChange={() => toggleSelect(f.id)}
               aria-label={`Select note by ${f.guest_name}`}
             />
             <div>
@@ -579,19 +583,15 @@ function Offers() {
           />
         </label>
         <label className="flex items-center gap-2 text-sm">
-          <Input
-            type="checkbox"
+          <Checkbox
             checked={form.send_now}
-            onChange={(e) => setForm({ ...form, send_now: e.target.checked })}
+            onCheckedChange={(value) =>
+              setForm({ ...form, send_now: Boolean(value) })
+            }
           />
           Send now via email
         </label>
-        <Button
-          type="submit"
-          className="ink-btn px-6 py-3 rounded-full bg-terracotta text-cream text-xs uppercase tracking-widest"
-        >
-          Save offer
-        </Button>
+        <Button type="submit">Save offer</Button>
         {msg && <p className="text-sm text-gold">{msg}</p>}
       </form>
       <div className="space-y-3">
@@ -609,16 +609,19 @@ function Offers() {
               <div className="flex items-center gap-3">
                 {o.status !== "sent" && (
                   <Button
+                    variant="outline"
                     type="button"
-                    className="text-xs uppercase tracking-widest"
+                    size="sm"
                     onClick={() => launch(o.id)}
                   >
                     Launch
                   </Button>
                 )}
                 <Button
+                  variant="outline"
                   type="button"
-                  className="text-xs uppercase tracking-widest text-red-400"
+                  size="sm"
+                  className="text-destructive"
                   onClick={() => deleteOffer(o.id)}
                 >
                   Delete
@@ -1121,12 +1124,7 @@ function GalleryAdmin() {
           value={form.caption}
           onChange={(e) => setForm({ ...form, caption: e.target.value })}
         />
-        <Button
-          type="submit"
-          className="ink-btn px-6 py-2 rounded-full bg-terracotta text-cream text-xs uppercase tracking-widest"
-        >
-          Add to gallery
-        </Button>
+        <Button type="submit">Add to gallery</Button>
       </form>
       <div className="grid sm:grid-cols-3 gap-4 mt-8">
         {rows.map((img) => (
@@ -1138,8 +1136,9 @@ function GalleryAdmin() {
             />
             <figcaption className="text-xs mt-1">{img.title}</figcaption>
             <Button
+              variant="outline"
               type="button"
-              className="text-xs uppercase tracking-widest mt-1"
+              size="sm"
               onClick={() => remove(img.id)}
             >
               Delete

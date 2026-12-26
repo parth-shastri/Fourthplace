@@ -1,6 +1,11 @@
-import { ArrowRight } from "lucide-react";
 import { SiInstagram } from "@icons-pack/react-simple-icons";
-import { Button } from "@/components/ui/button";
+import {
+  ActionLink,
+  CutOut,
+  FloatingCanvases,
+  Lettering,
+  Wash,
+} from "@/components/Paint";
 import { eventProfile } from "@/lib/events";
 import { imageProps } from "@/lib/media";
 import { galleryPhotos } from "@/lib/photos";
@@ -8,76 +13,99 @@ import { site } from "@/lib/site";
 import "./events.css";
 
 const music = galleryPhotos.find((photo) => photo.id === "house-music");
-const art = galleryPhotos.find((photo) => photo.id === "house-art-table");
+
 export default function Events() {
   return (
-    <div className="page-width events-page">
-      <div className="events-cover">
-        <div className="events-intro">
-          <h1>Events</h1>
-          <img
-            src="/assets/lettering/art-food-music.svg"
-            width="837"
-            height="120"
-            alt="Art, food, music"
+    <>
+      <section className="room events-opening" data-tone="forest">
+        <Wash color="sage" className="events-opening-wash" />
+        <div className="stage">
+          <h1 className="display">Events</h1>
+          <Lettering
+            name="art-food-music"
+            text="Art, food, music"
+            className="events-opening-lettering"
           />
-          <p>{eventProfile.description}</p>
-          <Button asChild className="public-action events-instagram">
-            <a href={site.instagram}>
-              Visit Fourth Place on Instagram
-              <span className="button-icon" aria-hidden="true"><SiInstagram size={17} /></span>
-            </a>
-          </Button>
-        </div>
-        <figure>
-          <img
-            {...imageProps(music.image_url)}
-            sizes="(max-width: 750px) 90vw, 440px"
-            alt={music.alt}
-            fetchPriority="high"
-          />
-          <figcaption>Paintings and a guitar at the café</figcaption>
-        </figure>
-      </div>
-      <section aria-labelledby="weekend-heading" className="events-program">
-        <h2 id="weekend-heading">{eventProfile.title}</h2>
-        <article>
-          <div className="events-feature-photo">
+          <figure>
             <img
-              {...imageProps(art.image_url)}
-              sizes="(max-width: 750px) 80vw, 340px"
-              alt={art.alt}
-              loading="lazy"
+              {...imageProps(music.image_url)}
+              sizes="(max-width: 860px) 90vw, 46vw"
+              alt={music.alt}
+              fetchPriority="high"
             />
-          </div>
-          <div className="events-details">
-            <p className="events-schedule">{eventProfile.schedule}</p>
-            <p>
-              An art workshop, live music, or something new to try. See this
-              weekend’s plans on Instagram.
-            </p>
-            <a href={eventProfile.source}>
-              Weekend updates on Instagram{" "}
-              <ArrowRight aria-hidden="true" size={18} />
-            </a>
-          </div>
-        </article>
-        <div className="events-activities">
-          <h3>More at Fourth Place</h3>
-          <div>
-            <ul>
-              {eventProfile.activities.map((activity) => (
-                <li key={activity}>{activity}</li>
-              ))}
-            </ul>
-            <p className="mt-4">And much more.</p>
-            <a href={eventProfile.source}>
-              <SiInstagram aria-hidden="true" size={18} />
-              Follow us on Instagram for updates
-            </a>
+            <figcaption className="paint-glass" data-glass="forest">
+              Paintings and a guitar at the café
+            </figcaption>
+          </figure>
+          <div className="events-opening-text">
+            <p className="lede">{eventProfile.description}</p>
+            <ActionLink href={site.instagram} icon={SiInstagram}>
+              Visit Fourth Place on Instagram
+            </ActionLink>
           </div>
         </div>
       </section>
-    </div>
+      <section
+        aria-labelledby="weekend-heading"
+        className="room events-weekend"
+        data-tone="honey"
+      >
+        <Wash color="gold" className="events-weekend-gold" />
+        <Wash color="cream" className="events-weekend-cream" />
+        <div className="stage">
+          <h2 id="weekend-heading">
+            <span className="display">Weekends</span>{" "}
+            <Lettering name="at-fourth-place" text="at Fourth Place" />
+          </h2>
+          <FloatingCanvases
+            names={["tree-easel", "easel-pair", "abstract-easel"]}
+            className="events-weekend-canvases"
+            sizes="(max-width: 860px) 48vw, 20vw"
+          />
+          <CutOut
+            name="open-mic-hand"
+            className="events-weekend-mic"
+            sizes="(max-width: 860px) 56vw, 30vw"
+            alt="A hand holding a microphone"
+          />
+          <article
+            className="events-weekend-text paint-glass"
+            data-glass="light"
+          >
+            <h3>{eventProfile.schedule}</h3>
+            <p className="lede">
+              An art workshop, live music, or something new to try. See this
+              weekend’s plans on Instagram.
+            </p>
+            <ActionLink
+              href={eventProfile.source}
+              tone="ink"
+              icon={SiInstagram}
+            >
+              Weekend updates on Instagram
+            </ActionLink>
+          </article>
+        </div>
+      </section>
+      <section className="room events-more" aria-labelledby="more-heading">
+        <Wash color="honey" className="events-more-wash" />
+        <div className="stage">
+          <h2 id="more-heading">More at Fourth Place</h2>
+          <ul>
+            {eventProfile.activities.map((activity) => (
+              <li key={activity}>{activity}</li>
+            ))}
+          </ul>
+          <Lettering
+            name="much-more"
+            text="And much more."
+            className="events-more-lettering"
+          />
+          <ActionLink href={eventProfile.source} tone="ink" icon={SiInstagram}>
+            Follow us on Instagram for updates
+          </ActionLink>
+        </div>
+      </section>
+    </>
   );
 }

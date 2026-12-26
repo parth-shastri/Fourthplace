@@ -36,11 +36,10 @@
     {
       "file": "frontend/public/assets/posts/open-mic-weekly.webp",
       "source": "https://www.instagram.com/fourthplace__/p/DhDKeBIoVzY/",
-      "subject": "Weekly Open Mic poster",
+      "subject": "Open Mic poster",
       "sourceDimensions": [1080, 1350],
       "outputDimensions": [1122, 1402],
-      "scheduleSource": "The owner confirmed every Saturday night on December 23, 2026",
-      "processing": "Past dates, times, and prices removed. Weekly schedule added with image editing, followed by WebP conversion"
+      "processing": "Past dates, times, prices, and the weekly schedule removed with image editing, followed by WebP conversion"
     }
   ]
 }

@@ -1,6 +1,7 @@
 """Build fixed accent graphics from the licensed local font."""
 
 import argparse
+import json
 from pathlib import Path
 
 from fontTools.pens.boundsPen import BoundsPen
@@ -9,20 +10,38 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 
+# The page tints each phrase with a CSS mask, so one file serves every surface.
 RECIPES = {
-    "make-something": (["AND MAKE SOMETHING."], "#f9d290"),
-    "make-something-mobile": (["AND MAKE", "SOMETHING."], "#f9d290"),
-    "fourth-place": (["FOR FOURTH PLACE."], "#15362e"),
-    "on-house": (["ON THE HOUSE."], "#f9d290"),
-    "to-chance": (["TO CHANCE."], "#f9d290"),
-    "art-food-music": (["ART, FOOD, MUSIC"], "#f9d290"),
-    "next-idea": (["YOUR NEXT IDEA."], "#15362e"),
-    "favorites": (["A FEW FAVORITES."], "#f9d290"),
-    "paint-place": (["THE PAINT. THE PLACE."], "#15362e"),
+    "make-something": ["AND MAKE SOMETHING."],
+    "make-something-stacked": ["AND MAKE", "SOMETHING."],
+    "rest-can-wait": ["THE REST CAN WAIT."],
+    "rest-can-wait-stacked": ["THE REST", "CAN WAIT."],
+    "favorites": ["A FEW FAVORITES."],
+    "favorites-stacked": ["A FEW", "FAVORITES."],
+    "paint-place": ["THE PAINT. THE PLACE."],
+    "paint-place-stacked": ["THE PAINT.", "THE PLACE."],
+    "to-chance": ["TO CHANCE."],
+    "next-idea": ["YOUR NEXT IDEA."],
+    "next-idea-stacked": ["YOUR", "NEXT IDEA."],
+    "happening": ["HAPPENING."],
+    "art-food-music": ["ART, FOOD, MUSIC"],
+    "fourth-place": ["FOR FOURTH PLACE."],
+    "milestones": ["MILESTONES"],
+    "at-fourth-place": ["AT FOURTH PLACE"],
+    "much-more": ["AND MUCH MORE."],
+    "the-door": ["THE DOOR"],
+    "your-visit": ["YOUR VISIT?"],
+    "a-regular": ["A REGULAR."],
+    "back": ["BACK."],
+    "on-house": ["ON THE HOUSE."],
+    "wallet": ["WALLET"],
+    "not-here": ["IS NOT HERE."],
+    "studio": ["STUDIO"],
+    "the-counter": ["THE COUNTER."],
 }
 
 
-def render(font, lines, color):
+def render(font, lines):
     glyphs = font.getGlyphSet()
     cmap = font.getBestCmap()
     units = font["head"].unitsPerEm
@@ -55,12 +74,13 @@ def render(font, lines, color):
     output_height = 120 * len(lines)
     output_width = round(width / height * output_height)
     content = "".join(f'<path d="{path}"/>' for path in paths)
-    return (
+    markup = (
         f'<svg xmlns="http://www.w3.org/2000/svg" '
         f'width="{output_width}" height="{output_height}" '
         f'viewBox="{left:g} {top:g} {width:g} {height:g}">'
-        f'<g fill="{color}">{content}</g></svg>\n'
+        f"<g>{content}</g></svg>\n"
     )
+    return markup, output_width, output_height
 
 
 def main():
@@ -70,10 +90,15 @@ def main():
     font = TTFont(args.font)
     output = Path(__file__).resolve().parents[1] / "frontend/public/assets/lettering"
     output.mkdir(parents=True, exist_ok=True)
-    for name, (lines, color) in RECIPES.items():
+    sizes = {}
+    for name, lines in RECIPES.items():
         target = output / f"{name}.svg"
-        target.write_text(render(font, lines, color))
+        markup, width, height = render(font, lines)
+        target.write_text(markup)
+        sizes[name] = [width, height]
         print(target.name)
+    manifest = output.parents[2] / "src/lib/lettering.json"
+    manifest.write_text(json.dumps(sizes, indent=2) + "\n")
 
 
 if __name__ == "__main__":

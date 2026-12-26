@@ -1,0 +1,115 @@
+.team-door {
+  position: relative;
+}
+.team-door-logo {
+  position: absolute;
+  top: 30px;
+  left: calc(var(--bleed) + max(var(--gutter), 20px));
+  z-index: 5;
+}
+.team-door-logo img {
+  width: 168px;
+}
+.team-door-room .stage {
+  align-items: center;
+  min-height: 100svh;
+  padding-block: 128px 48px;
+}
+.team-door-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-top: 26px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.team-door-links a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.team-door-links a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* The website studio */
+.studio-door {
+  --phrase-width: 34;
+  --phrase-width-narrow: 66;
+}
+.studio-door .form-page-story {
+  padding-bottom: calc(20 * var(--u));
+}
+.studio-door-canvas {
+  left: calc(30 * var(--u));
+  bottom: calc(3 * var(--u));
+  width: calc(16 * var(--u));
+  rotate: -5deg;
+}
+.studio-door-guava {
+  left: calc(48 * var(--u));
+  bottom: calc(3 * var(--u));
+  width: calc(7.6 * var(--u));
+  rotate: 4deg;
+}
+
+/* The loyalty counter */
+.counter-door {
+  --phrase-width: 44;
+}
+.counter-door::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(100deg, #15362ed9, #15362e73 60%, #15362e99);
+}
+.counter-door .room-photo {
+  inset-inline: calc(-1 * var(--bleed));
+  width: 100cqw;
+  max-width: none;
+}
+.counter-door .form-page-wash-left {
+  opacity: 0.6;
+}
+.counter-door .form-page-wash-right {
+  display: none;
+}
+.counter-door-demo {
+  display: grid;
+  gap: 14px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid #15362e40;
+}
+.form-page-panel h2 {
+  margin-bottom: 8px;
+  font-size: 34px;
+}
+.form-page-panel h2 + p {
+  margin-bottom: 26px;
+}
+.form-page-panel code {
+  display: block;
+  margin-block: 14px;
+  font-size: 15px;
+}
+@media (max-width: 860px) {
+  .team-door-logo {
+    top: 24px;
+  }
+  .team-door-logo img {
+    width: 140px;
+  }
+  .team-door-room .stage {
+    align-items: stretch;
+    justify-content: flex-start;
+    padding-block: 104px 40px;
+  }
+  .studio-door .form-page-story {
+    padding-bottom: 0;
+  }
+  .studio-door :is(.studio-door-canvas, .studio-door-guava) {
+    display: none;
+  }
+}

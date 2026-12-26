@@ -1,0 +1,119 @@
+.stamp-card {
+  position: relative;
+  display: grid;
+  gap: 26px;
+  padding: clamp(24px, 3cqw, 48px);
+  overflow: hidden;
+  border-radius: 16px;
+  color: #f5f3ec;
+  background: #15362e url("/assets/washes/leaf.webp") right -160px top -180px /
+    760px auto no-repeat;
+}
+.stamp-card-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.stamp-card h2 {
+  margin-top: 4px;
+  font-size: clamp(34px, calc(4.4 * var(--u)), 76px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+.stamp-card-count {
+  color: #f9d290;
+  font-size: clamp(32px, calc(4 * var(--u)), 68px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.stamps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  gap: 12px;
+}
+.stamps span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-width: 108px;
+  border: 2px dashed #f5f3ec73;
+  border-radius: 50%;
+}
+.stamps span[data-stamped="true"] {
+  border: 0;
+  background: #f9d290;
+  rotate: -8deg;
+}
+.stamps span[data-stamped="true"]:nth-child(even) {
+  rotate: 6deg;
+}
+.stamps img {
+  width: 54%;
+  filter: brightness(0) opacity(0.82);
+}
+
+.coupon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  color: #15362e;
+  filter: drop-shadow(0 14px 16px #0a1e1833);
+}
+.coupon > div {
+  background: #fffdf8;
+}
+/* The notches sit on the tear line between the two halves. */
+.coupon-text {
+  padding: 22px 24px;
+  border-radius: 14px 0 0 14px;
+  mask:
+    radial-gradient(circle 11px at 100% 0, #0000 97%, #000) top / 100% 51%
+      no-repeat,
+    radial-gradient(circle 11px at 100% 100%, #0000 97%, #000) bottom / 100% 51%
+      no-repeat;
+}
+.coupon-stub {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 22px 24px;
+  border-left: 2px dashed #15362e59;
+  border-radius: 0 14px 14px 0;
+  font-size: 14px;
+  mask:
+    radial-gradient(circle 11px at 0 0, #0000 97%, #000) top / 100% 51%
+      no-repeat,
+    radial-gradient(circle 11px at 0 100%, #0000 97%, #000) bottom / 100% 51%
+      no-repeat;
+}
+.coupon h3 {
+  font-size: 28px;
+  line-height: 1.05;
+}
+.coupon-text p {
+  margin-top: 6px;
+}
+.coupon-source {
+  font-size: 14px;
+  text-transform: capitalize;
+}
+.coupon-code {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .coupon-text,
+  .coupon-stub {
+    padding: 18px 16px;
+  }
+  .coupon h3 {
+    font-size: 24px;
+  }
+  .coupon-code {
+    font-size: 17px;
+  }
+}

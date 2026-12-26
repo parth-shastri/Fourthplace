@@ -24,6 +24,8 @@ import {
   AlertDialogCancel,
   AlertDialogAction,
 } from "@/components/ui/alert-dialog";
+import { Lettering, Wash } from "@/components/Paint";
+import "./sketchbook.css";
 const COLORS = [
   ["Forest", "#155942"],
   ["Charcoal", "#253531"],
@@ -82,157 +84,156 @@ export default function Sketchbook() {
     }
   }
   return (
-    <section className="page-width py-12 md:py-20">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
-        <div>
-          <h2 className="section-heading">
-            <span className="sketch-heading-start">A page for</span>{" "}
-            <span className="accent-art sketch-lettering">
-              <span className="sr-only">your next idea.</span>
-              <img
-                src="/assets/lettering/next-idea.svg"
-                width="780"
-                height="120"
-                alt=""
-                loading="lazy"
-              />
-            </span>
-          </h2>
-          <p className="mt-4 max-w-xl text-muted-foreground">
-            Pick a color and draw. Your sketch stays in this browser. Download
-            it when you are done.
-          </p>
-        </div>
-        <span
-          className="flex items-center gap-2 text-sm text-muted-foreground"
-          role="status"
-        >
-          {saved ? (
-            <>
-              <Check size={15} />
-              Saved on this device
-            </>
-          ) : (
-            "A fresh page"
-          )}
-        </span>
-      </div>
-      <div className="glass rounded-2xl p-3 sm:p-5">
-        <div className="sketch-toolbar mb-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-4">
-            <ToggleGroup
-              type="single"
-              value={tool}
-              onValueChange={changeTool}
-              aria-label="Drawing tool"
-            >
-              <ToggleGroupItem value="pen" aria-label="Pen">
-                <Pencil size={17} />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="eraser" aria-label="Eraser">
-                <Eraser size={17} />
-              </ToggleGroupItem>
-            </ToggleGroup>
-            <div className="flex gap-1.5" role="group" aria-label="Ink color">
-              {COLORS.map(([name, value]) => (
-                <Button
-                  key={name}
-                  variant="ghost"
-                  size="icon"
-                  aria-label={name + " ink"}
-                  aria-pressed={color === value}
-                  onClick={() => {
-                    setColor(value);
-                    changeTool("pen");
-                  }}
-                  className={color === value ? "ring-1 ring-primary" : ""}
-                >
-                  <span
-                    className="size-5 rounded-full"
-                    style={{ background: value }}
-                  />
-                </Button>
-              ))}
-            </div>
-            <div className="flex items-center gap-3">
-              <label htmlFor="brush-width" className="text-sm">
-                Width
-              </label>
-              <Slider
-                id="brush-width"
-                aria-label="Brush width"
-                value={[width]}
-                min={1}
-                max={16}
-                step={1}
-                onValueChange={([value]) => setWidth(value)}
-                className="w-22"
-              />
-              <span className="numeric w-5 text-xs">{width}</span>
-            </div>
-          </div>
-          <div className="flex gap-1">
-            <Button
-              size="icon"
-              variant="ghost"
-              aria-label="Undo stroke"
-              onClick={() => canvas.current?.undo()}
-            >
-              <Undo2 />
-            </Button>
-            <Button
-              size="icon"
-              variant="ghost"
-              aria-label="Redo stroke"
-              onClick={() => canvas.current?.redo()}
-            >
-              <Redo2 />
-            </Button>
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button size="icon" variant="ghost" aria-label="Clear sketch">
-                  <Trash2 />
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>Clear this page?</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    Download your sketch first if you want to keep a copy.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>Keep drawing</AlertDialogCancel>
-                  <AlertDialogAction
-                    onClick={() => canvas.current?.clearCanvas()}
-                  >
-                    Clear page
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
-            <Button variant="outline" onClick={download}>
-              <Download />
-              Save PNG
-            </Button>
-          </div>
-        </div>
-        <div className="sketch-surface" aria-label="Sketchbook drawing area">
-          <ReactSketchCanvas
-            ref={canvas}
-            width="100%"
-            height="400px"
-            strokeWidth={width}
-            strokeColor={color}
-            eraserWidth={20}
-            canvasColor="#fffdfa"
-            style={{ border: "none", borderRadius: 0 }}
-            onChange={change}
+    <section className="room sketchbook" data-tone="honey">
+      <Wash color="cream" className="sketchbook-cream" />
+      <Wash color="leaf" className="sketchbook-leaf" />
+      <div className="stage">
+        <h2>
+          <span className="display">A page for</span>{" "}
+          <Lettering
+            name="next-idea"
+            stacked="next-idea-stacked"
+            text="your next idea."
           />
-        </div>
-        <p className="mt-3 text-xs text-muted-foreground">
-          Use a mouse, a finger, or a pen. This page is private to your device.
+        </h2>
+        <p className="lede sketchbook-text">
+          Pick a color and draw. Your sketch stays in this browser. Download it
+          when you are done.
         </p>
+        <div className="sketch-board paint-glass" data-glass="light">
+          <div className="sketch-toolbar">
+            <div className="sketch-tools">
+              <ToggleGroup
+                type="single"
+                value={tool}
+                onValueChange={changeTool}
+                aria-label="Drawing tool"
+              >
+                <ToggleGroupItem value="pen" aria-label="Pen">
+                  <Pencil size={17} />
+                </ToggleGroupItem>
+                <ToggleGroupItem value="eraser" aria-label="Eraser">
+                  <Eraser size={17} />
+                </ToggleGroupItem>
+              </ToggleGroup>
+              <div
+                className="sketch-colors"
+                role="group"
+                aria-label="Ink color"
+              >
+                {COLORS.map(([name, value]) => (
+                  <Button
+                    key={name}
+                    variant="ghost"
+                    size="icon"
+                    aria-label={name + " ink"}
+                    aria-pressed={color === value}
+                    onClick={() => {
+                      setColor(value);
+                      changeTool("pen");
+                    }}
+                    className="sketch-color"
+                  >
+                    <span
+                      className="size-5 rounded-full"
+                      style={{ background: value }}
+                    />
+                  </Button>
+                ))}
+              </div>
+              <div className="sketch-width">
+                <label htmlFor="brush-width" className="text-sm">
+                  Width
+                </label>
+                <Slider
+                  id="brush-width"
+                  aria-label="Brush width"
+                  value={[width]}
+                  min={1}
+                  max={16}
+                  step={1}
+                  onValueChange={([value]) => setWidth(value)}
+                  className="w-24"
+                />
+                <span className="numeric w-5 text-xs">{width}</span>
+              </div>
+            </div>
+            <div className="sketch-actions">
+              <Button
+                size="icon"
+                variant="ghost"
+                aria-label="Undo stroke"
+                onClick={() => canvas.current?.undo()}
+              >
+                <Undo2 />
+              </Button>
+              <Button
+                size="icon"
+                variant="ghost"
+                aria-label="Redo stroke"
+                onClick={() => canvas.current?.redo()}
+              >
+                <Redo2 />
+              </Button>
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button size="icon" variant="ghost" aria-label="Clear sketch">
+                    <Trash2 />
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Clear this page?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      Download your sketch first if you want to keep a copy.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Keep drawing</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={() => canvas.current?.clearCanvas()}
+                    >
+                      Clear page
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+              <Button className="sketch-save" onClick={download}>
+                <Download />
+                Save PNG
+              </Button>
+            </div>
+          </div>
+          <div className="sketch-surface" aria-label="Sketchbook drawing area">
+            <ReactSketchCanvas
+              ref={canvas}
+              width="100%"
+              height="100%"
+              strokeWidth={width}
+              strokeColor={color}
+              eraserWidth={20}
+              canvasColor="#fffdfa"
+              style={{ border: "none", borderRadius: 0 }}
+              onChange={change}
+            />
+          </div>
+          <div className="sketch-notes">
+            <p>
+              Use a mouse, a finger, or a pen. This page is private to your
+              device.
+            </p>
+            <span role="status">
+              {saved ? (
+                <>
+                  <Check size={15} aria-hidden="true" />
+                  Saved on this device
+                </>
+              ) : (
+                "A fresh page"
+              )}
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );

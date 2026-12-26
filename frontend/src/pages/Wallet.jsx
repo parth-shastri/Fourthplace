@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { api } from "../api";
 import { useAuth } from "../auth.jsx";
 import CouponCard from "../components/CouponCard.jsx";
 import LoyaltyCard from "../components/LoyaltyCard.jsx";
-import PageFade from "../components/PageFade.jsx";
+import FormPage from "@/components/FormPage";
+import { ActionLink, CutOut, Lettering, Wash } from "@/components/Paint";
+import "./wallet.css";
 
 export default function Wallet() {
   const { customer } = useAuth();
@@ -22,38 +23,82 @@ export default function Wallet() {
       if (couponsResult.status === "fulfilled") setCoupons(couponsResult.value);
       else setErr(couponsResult.reason.message);
       if (loyaltyResult.status === "fulfilled") setLoyalty(loyaltyResult.value);
-      else if (couponsResult.status === "fulfilled") setErr("Loyalty card is unavailable. Restart the backend to enable it.");
+      else if (couponsResult.status === "fulfilled")
+        setErr("Your stamp card could not load. Please try again later.");
       setLoading(false);
     });
   }, [customer]);
 
   if (!customer) {
     return (
-      <PageFade>
-        <div className="max-w-md mx-auto px-4 py-20 text-center">
-          <p>Sign in to open your paper wallet.</p>
-          <Link to="/register" className="inline-block mt-6 underline">
-            Register
-          </Link>
-        </div>
-      </PageFade>
+      <FormPage
+        className="wallet-signed-out"
+        tone="honey"
+        washes={["gold", "cream"]}
+        start="Your"
+        phrase="wallet"
+        phraseText="wallet"
+        objects={
+          <>
+            <CutOut
+              name="cranberry-cooler"
+              className="wallet-cooler"
+              sizes="(max-width: 860px) 22vw, 13vw"
+              loading="eager"
+            />
+            <CutOut
+              name="double-chicken-smash"
+              className="wallet-burger"
+              sizes="(max-width: 860px) 70vw, 38vw"
+              loading="eager"
+            />
+          </>
+        }
+        intro={
+          <>
+            <p className="lede">Sign in to open your paper wallet.</p>
+            <ActionLink to="/register" tone="ink">
+              Register
+            </ActionLink>
+          </>
+        }
+      />
     );
   }
 
   return (
-    <PageFade>
-      <div className="max-w-3xl mx-auto px-4 py-16">
-        <h1 className="font-display italic text-5xl">{customer.name}'s wallet</h1>
-        {err && <p className="mt-4 text-terracotta">{err}</p>}
-        {loyalty && <div className="mt-8"><LoyaltyCard card={loyalty} /></div>}
-        <div className="grid sm:grid-cols-2 gap-4 mt-10">
-          {coupons.map((c) => (
-            <CouponCard key={c.id} coupon={c} />
-          ))}
-          {loading && <p className="opacity-70">Opening your wallet…</p>}
-          {!loading && coupons.length === 0 && <p className="opacity-70">Empty for now. Spin the wheel or wait for a birthday.</p>}
-        </div>
+    <section className="room wallet-page">
+      <Wash color="honey" className="wallet-honey" />
+      <Wash color="sage" className="wallet-sage" />
+      <div className="stage">
+        <h1>
+          <span className="display">{customer.name}’s</span>{" "}
+          <Lettering name="wallet" text="wallet" />
+        </h1>
+        {err && (
+          <p role="alert" className="form-error">
+            {err}
+          </p>
+        )}
+        {loyalty && <LoyaltyCard card={loyalty} />}
+        {loading && (
+          <p role="status" className="lede">
+            Opening your wallet…
+          </p>
+        )}
+        {!loading && !coupons.length && (
+          <p className="lede">
+            Empty for now. Spin the wheel or wait for a birthday.
+          </p>
+        )}
+        {coupons.length > 0 && (
+          <div className="wallet-coupons">
+            {coupons.map((coupon) => (
+              <CouponCard key={coupon.id} coupon={coupon} />
+            ))}
+          </div>
+        )}
       </div>
-    </PageFade>
+    </section>
   );
 }

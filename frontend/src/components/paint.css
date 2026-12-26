@@ -1,0 +1,361 @@
+/*
+ * The layered look: full-width rooms, paint washes, large Helvetica headings,
+ * handwritten phrases, cut-out photographs, and glass panels.
+ *
+ * --u sizes every heading and photograph, so their overlaps stay fixed. The
+ * composition is 100 units wide. It fills small screens. On a laptop or a
+ * larger screen it takes four fifths of the page, and --bleed is the space
+ * left on each side. Photographs use --bleed to reach the window edge.
+ */
+.site {
+  container-type: inline-size;
+  --u: min(1cqw, max(0.8cqw, 10.24px), 18px);
+  --stage: calc(100 * var(--u));
+  --bleed: calc((100cqw - var(--stage)) / 2);
+  --gutter: calc(4 * var(--u));
+  --forest: #15362e;
+  --moss: #235443;
+  --honey: #f9d290;
+  --paper: #f5f3ec;
+  background: var(--paper);
+}
+.room {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: var(--forest);
+  background: var(--paper);
+}
+.room[data-tone="honey"] {
+  background: var(--honey);
+}
+.room[data-tone="moss"] {
+  color: var(--paper);
+  background: var(--moss);
+}
+.room[data-tone="forest"] {
+  color: var(--paper);
+  background: var(--forest);
+}
+.stage {
+  position: relative;
+  width: min(100%, var(--stage));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.wash {
+  position: absolute;
+  z-index: -2;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
+.room-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.display {
+  position: relative;
+  display: block;
+  width: fit-content;
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.lede {
+  font-size: max(18px, 1.2 * var(--u));
+  line-height: 1.55;
+}
+.small-print {
+  font-size: max(15px, 0.92 * var(--u));
+  line-height: 1.5;
+}
+
+.lettering {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  rotate: var(--tilt, -1.3deg);
+}
+.phrase {
+  display: block;
+  width: 100%;
+  background: currentColor;
+  mask: var(--phrase) center / 100% 100% no-repeat;
+  -webkit-mask: var(--phrase) center / 100% 100% no-repeat;
+  forced-color-adjust: none;
+}
+.phrase[data-when="narrow"] {
+  display: none;
+}
+.room:is([data-tone="moss"], [data-tone="forest"]) .lettering {
+  color: var(--honey);
+  filter: drop-shadow(0 2px 6px #041a12b3);
+}
+
+.cutout {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 calc(1.6 * var(--u)) calc(1.5 * var(--u)) #04140e80);
+}
+/*
+ * Cut-outs grow and tilt from their base under the pointer. Placement uses
+ * `rotate`, `scale` and `translate`, so `transform` stays free for this.
+ */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cutout,
+  .milestone-poster {
+    pointer-events: auto;
+    transform-origin: var(--hover-origin, 50% 90%);
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cutout:hover,
+  .milestone-poster:hover,
+  .favorite:hover .cutout {
+    transform: rotate(var(--hover-tilt, -3deg)) scale(1.07);
+  }
+}
+
+/* Canvases that drift, each at its own pace. Pages set `--x`, `--y`, `--size`. */
+.canvases {
+  --unit: var(--u);
+  position: relative;
+}
+.canvases .cutout {
+  left: calc(var(--x) * var(--unit));
+  top: calc(var(--y) * var(--unit));
+  width: calc(var(--size) * var(--unit));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .canvases .cutout {
+    animation: canvas-drift 5.2s ease-in-out infinite alternate;
+  }
+  .canvases .cutout:nth-child(2n) {
+    animation-duration: 6.1s;
+    animation-direction: alternate-reverse;
+  }
+  .canvases .cutout:nth-child(3n) {
+    animation-duration: 6.8s;
+  }
+}
+@keyframes canvas-drift {
+  from {
+    translate: 0 calc(0.8 * var(--unit));
+  }
+  to {
+    translate: 0 calc(-0.8 * var(--unit));
+  }
+}
+
+/* Glass. `clear` sits on dark rooms and photographs, `light` on pale ones. */
+.paint-glass {
+  --glass: linear-gradient(135deg, #ffffff42, #ffffff1a 45%, #ffffff2b);
+  --glass-solid: #3d5f52;
+  --glass-blur: 11px;
+  --brush: 0.26;
+  --brush-filter: grayscale(1) brightness(1.5);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--glass);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  box-shadow:
+    inset 1.5px 1.5px 1px #ffffff8c,
+    inset -1.5px -1.5px 1px #ffffff47,
+    inset 0 0 22px #ffffff1a,
+    0 22px 44px -20px #04140e99;
+}
+.paint-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/assets/glass-paint-wash.webp") center / cover no-repeat;
+  opacity: var(--brush);
+  filter: var(--brush-filter);
+}
+.paint-glass:is([data-glass="forest"], [data-tone="glass-forest"]) {
+  --glass: linear-gradient(135deg, #15362ebd, #15362e94 50%, #15362eb3);
+  --glass-solid: #15362e;
+  color: var(--paper, #f5f3ec);
+}
+.paint-glass:is([data-glass="light"], [data-tone="glass-light"]) {
+  --glass: linear-gradient(135deg, #ffffffa8, #ffffff61 50%, #ffffff8c);
+  --glass-solid: #fdfcf7;
+  --brush: 0.3;
+  --brush-filter: none;
+  color: var(--forest, #15362e);
+}
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .paint-glass {
+    background: var(--glass-solid) !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .paint-glass {
+    background: var(--glass-solid) !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .paint-glass::before {
+    display: none;
+  }
+}
+
+/* Actions. One shape on every public page and in the navigation. */
+.action[data-slot="button"],
+.site
+  [data-slot="button"]:where(
+    [data-variant="default"],
+    [data-variant="outline"],
+    [data-variant="secondary"]
+  ):where([data-size="default"], [data-size="lg"]) {
+  min-height: 48px;
+  height: auto;
+  gap: 12px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  white-space: normal;
+  text-align: left;
+}
+.action[data-tone="honey"] {
+  color: #15362e;
+  background: #f9d290;
+}
+.action[data-tone="honey"]:hover {
+  background: #ffe3b4;
+}
+.action[data-tone="ink"],
+.site [data-slot="button"][data-variant="default"]:not(.action, .wheel-action) {
+  color: #f5f3ec;
+  background: #15362e;
+}
+.action[data-tone="ink"]:hover,
+.site
+  [data-slot="button"][data-variant="default"]:not(
+    .action,
+    .wheel-action
+  ):hover {
+  color: #f9d290;
+  background: #235443;
+}
+.action[data-tone="glass"] {
+  color: #f5f3ec;
+}
+.action[data-tone="glass"]:hover {
+  color: #f9d290;
+  --glass: linear-gradient(135deg, #ffffff57, #ffffff33);
+}
+.action[data-tone="glass-light"]:hover {
+  --glass: linear-gradient(135deg, #ffffffde, #ffffffb8);
+}
+.action.paint-glass {
+  box-shadow:
+    inset 1.5px 1.5px 1px #ffffff8c,
+    inset -1.5px -1.5px 1px #ffffff47,
+    0 12px 24px -16px #04140e99;
+}
+.site [data-slot="button"][data-variant="outline"]:not(.paint-glass) {
+  background: #fffdf899;
+  box-shadow: inset 0 0 0 1px #15362e59;
+}
+.site [data-slot="button"][data-variant="outline"]:not(.paint-glass):hover {
+  background: #fffdf8;
+}
+.site [data-slot="button"][data-variant="link"] {
+  padding-inline: 0;
+  min-height: 44px;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.action-icon[class] {
+  width: 19px;
+  height: 19px;
+}
+.room:is([data-tone="moss"], [data-tone="forest"]) :focus-visible,
+.site-header :focus-visible,
+.mobile-navigation :focus-visible {
+  outline-color: #f9d290;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .action .action-icon {
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .action:is(:hover, :focus-visible) .action-icon {
+    transform: translateX(4px);
+  }
+  .action:active {
+    transform: translateY(1px);
+  }
+}
+
+/* Links inside running text. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.text-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.page-main {
+  outline: none;
+}
+/* The header floats, so the first room keeps clear space below it. */
+.page-main > .room:first-child .stage {
+  padding-top: max(116px, 9.6 * var(--u));
+}
+
+@media (max-width: 860px) {
+  .site {
+    --gutter: 20px;
+  }
+  .lede {
+    font-size: 17px;
+  }
+  .phrase[data-when="wide"] {
+    display: none;
+  }
+  .phrase[data-when="narrow"] {
+    display: block;
+  }
+  .action[data-slot="button"],
+  .site
+    [data-slot="button"]:where(
+      [data-variant="default"],
+      [data-variant="outline"],
+      [data-variant="secondary"]
+    ):where([data-size="default"], [data-size="lg"]) {
+    padding-inline: 20px;
+    font-size: 16px;
+  }
+  .page-main > .room:first-child .stage {
+    padding-top: 118px;
+  }
+}

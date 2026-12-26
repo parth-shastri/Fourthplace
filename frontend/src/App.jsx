@@ -9,6 +9,7 @@ const Location = lazy(() => import("./pages/Location.jsx"));
 const Feedback = lazy(() => import("./pages/Feedback.jsx"));
 const Register = lazy(() => import("./pages/Register.jsx"));
 const Spin = lazy(() => import("./pages/Spin.jsx"));
+const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 const Wallet = lazy(() => import("./pages/Wallet.jsx"));
 import { useAuth } from "./auth.jsx";
 const AdminLogin = lazy(() => import("./pages/admin/Login.jsx"));
@@ -65,17 +66,7 @@ export default function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/spin" element={<Spin />} />
           <Route path="/wallet" element={<Wallet />} />
-          <Route
-            path="*"
-            element={
-              <div className="page-width py-20">
-                <h1 className="text-4xl">This page is not here.</h1>
-                <a className="mt-5 inline-block underline" href="/">
-                  Return to Fourth Place
-                </a>
-              </div>
-            }
-          />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </Suspense>

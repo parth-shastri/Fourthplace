@@ -2,11 +2,15 @@ import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
 import { api } from "@/api";
 import { useAuth } from "@/auth";
+import FormPage from "@/components/FormPage";
+import { CutOut } from "@/components/Paint";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import "./feedback.css";
+
 export default function Feedback() {
   const { customer } = useAuth();
   const [summary, setSummary] = useState({ average: 0, count: 0 }),
@@ -53,23 +57,37 @@ export default function Feedback() {
     }
   }
   return (
-    <div className="page-width py-14">
-      <div className="mx-auto max-w-lg">
-        <h1 className="text-5xl">How was your visit?</h1>
-        <p className="mt-5 leading-relaxed text-muted-foreground">
-          Your comments stay with the café team. The public sees only the
-          average rating.
-        </p>
-        <p className="mt-4 text-sm text-muted-foreground">
-          {summary.count
-            ? `${summary.average} out of 5 from ${summary.count} ratings.`
-            : "No ratings yet."}
-        </p>
-        <form
-          onSubmit={submit}
-          className="glass mt-8 space-y-5 rounded-2xl p-6"
-        >
-          <div className="space-y-2">
+    <FormPage
+      className="feedback-page"
+      washes={["honey", "sage"]}
+      start="How was"
+      phrase="your-visit"
+      phraseText="your visit?"
+      objects={
+        <CutOut
+          name="toasted-sandwich"
+          className="feedback-plate"
+          sizes="(max-width: 860px) 70vw, 44vw"
+          alt="Toasted sandwich and fries with a Fourth Place flag"
+          loading="eager"
+        />
+      }
+      intro={
+        <>
+          <p className="lede">
+            Your comments stay with the café team. The public sees only the
+            average rating.
+          </p>
+          <p className="small-print">
+            {summary.count
+              ? `${summary.average} out of 5 from ${summary.count} ratings.`
+              : "No ratings yet."}
+          </p>
+        </>
+      }
+      panel={
+        <form onSubmit={submit}>
+          <div className="form-field">
             <Label htmlFor="guest-name">Your name</Label>
             <Input
               id="guest-name"
@@ -80,7 +98,7 @@ export default function Feedback() {
               autoComplete="name"
             />
           </div>
-          <div className="space-y-2">
+          <div className="form-field">
             <Label htmlFor="guest-phone">Phone number (optional)</Label>
             <Input
               id="guest-phone"
@@ -91,7 +109,7 @@ export default function Feedback() {
               autoComplete="tel"
             />
           </div>
-          <div className="space-y-2">
+          <div className="form-field">
             <Label>Your rating</Label>
             <ToggleGroup
               type="single"
@@ -100,7 +118,7 @@ export default function Feedback() {
                 value && setForm({ ...form, rating: Number(value) })
               }
               aria-label="Your rating"
-              className="justify-start"
+              className="rating"
             >
               {[1, 2, 3, 4, 5].map((value) => (
                 <ToggleGroupItem
@@ -111,15 +129,15 @@ export default function Feedback() {
                   <Star
                     className={
                       value <= form.rating
-                        ? "fill-[#b48c48] text-[#8e6729]"
-                        : "text-muted-foreground"
+                        ? "rating-star is-filled"
+                        : "rating-star"
                     }
                   />
                 </ToggleGroupItem>
               ))}
             </ToggleGroup>
           </div>
-          <div className="space-y-2">
+          <div className="form-field">
             <Label htmlFor="guest-comment">Your feedback</Label>
             <Textarea
               id="guest-comment"
@@ -127,16 +145,15 @@ export default function Feedback() {
               onChange={(e) => setForm({ ...form, comment: e.target.value })}
               maxLength={2000}
               placeholder="What worked well? What could we change?"
-              className="min-h-28"
             />
           </div>
           {error && (
-            <p role="alert" className="text-sm text-destructive">
+            <p role="alert" className="form-error">
               {error}
             </p>
           )}
           {success && (
-            <p role="status" className="text-sm text-primary">
+            <p role="status" className="form-success">
               {success}
             </p>
           )}
@@ -144,7 +161,7 @@ export default function Feedback() {
             {pending ? "Sending feedback…" : "Send feedback"}
           </Button>
         </form>
-      </div>
-    </div>
+      }
+    />
   );
 }

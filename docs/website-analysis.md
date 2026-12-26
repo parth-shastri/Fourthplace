@@ -78,7 +78,7 @@ The local preview spin stops on the server result. Its button prevents duplicate
 
 The production frontend build passes after the palette, menu, and wheel changes. The preview uses the existing isolated databases.
 
-The Events page lists Open Mic every Saturday night, as the owner confirmed. Its local data module supplies the same schedule to the story timeline.
+The Events page lists Open Mic without a fixed day. The local data module directs visitors to Instagram for the next date.
 
 The poster and page omit old calendar dates, clock times, and entry prices. Instagram links supply current event details.
 

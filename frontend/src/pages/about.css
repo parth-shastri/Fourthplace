@@ -1,195 +1,305 @@
-.story-page {
-  --pine: #15362e;
-  --honey: #f9d290;
-  color: var(--pine);
-  padding-block: clamp(38px, 6vw, 94px);
+.story-opening .stage {
+  min-height: calc(55 * var(--u));
+  padding-bottom: calc(5 * var(--u));
 }
-.story-origin,
-.story-timeline > li {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 12%;
-  align-items: center;
+.story-opening-wash {
+  left: -20cqw;
+  top: 14cqw;
+  width: 80cqw;
 }
-.story-origin figure,
-.story-timeline figure {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-}
-.story-page figcaption {
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--color-muted-foreground);
-}
-.story-origin figure::before,
-.story-timeline figure::before {
+.story-heading {
+  --tilt: -1.2deg;
   position: absolute;
-  grid-area: 1 / 1 / 2 / 2;
+  left: calc(3.6 * var(--u));
+  top: max(116px, 10 * var(--u));
+}
+.story-heading .display {
+  font-size: calc(9 * var(--u));
+}
+.story-heading .lettering {
+  width: calc(60 * var(--u));
+  max-width: none;
+  margin-top: calc(1.4 * var(--u));
+}
+.story-opening-photo {
+  --edge: calc(43 * var(--u));
+  position: absolute;
+  inset: 0 calc(-1 * var(--bleed)) 0 var(--edge);
+  overflow: hidden;
+  isolation: isolate;
+}
+.story-opening-photo .room-photo {
+  object-position: 50% 40%;
+}
+.story-opening-photo::after {
   content: "";
+  position: absolute;
+  inset: 0;
   z-index: -1;
-  inset: 7% 0 8% 8%;
+  background: linear-gradient(180deg, #15362e66 20%, #15362e00 70%);
+}
+.story-opening-photo .story-heading {
+  left: calc(3.6 * var(--u) - var(--edge));
+  color: var(--honey);
+  font-weight: 600;
+}
+.story-opening-photo figcaption[class] {
+  position: absolute;
+  z-index: 1;
+  padding: 12px 18px;
   border-radius: 14px;
-  background: var(--pine) url("/assets/botanical-branch.svg") right top / 35%
-    auto no-repeat;
+  font-size: 16px;
+  font-weight: 500;
+  right: calc(4 * var(--u) + var(--bleed));
+  bottom: calc(3 * var(--u));
 }
-.story-origin figure img,
-.story-timeline figure img {
-  grid-area: 1 / 1;
-  width: 84%;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 12px 24px -14px #132c2670;
+.story-opening-text {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  width: calc(36 * var(--u));
+  max-width: 560px;
+  padding-top: calc(21.4 * var(--u));
+  font-size: 17px;
+  line-height: 1.55;
 }
-.story-history {
-  margin-top: clamp(70px, 9vw, 134px);
+.story-opening-lead[class] {
+  font-size: clamp(20px, calc(1.9 * var(--u)), 34px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.story-opening-text .action {
+  margin-top: 10px;
+}
+
+.story-history .stage {
+  padding-block: calc(6 * var(--u)) calc(9 * var(--u));
+}
+.story-history-pine {
+  left: -14cqw;
+  top: 16cqw;
+  width: 96cqw;
+}
+.story-history-leaf {
+  left: 50cqw;
+  top: 80cqw;
+  width: 70cqw;
+  opacity: 0.6;
 }
 .story-history h2 {
-  font-size: clamp(36px, 5vw, 64px);
-  text-align: center;
-  letter-spacing: -0.035em;
-  line-height: 1.06;
-}
-.story-timeline-shell {
   position: relative;
-  margin-top: 56px;
+  z-index: 2;
+}
+.story-history .display {
+  margin-left: -0.03em;
+  font-size: calc(10 * var(--u));
+}
+.story-history h2 .lettering {
+  --tilt: -2deg;
+  width: calc(40 * var(--u));
+  margin-top: calc(0.4 * var(--u));
+}
+.story-timeline {
+  position: relative;
+  margin-top: calc(4 * var(--u));
 }
 .story-progress {
   position: absolute;
   inset: 0 auto 0 50%;
-  width: 1px;
-  background: #15362e26;
-  transform: translateX(-50%);
-  pointer-events: none;
+  width: 3px;
+  background: #f5f3ec2e;
 }
-.story-progress > span {
+.story-progress span {
   display: block;
-  width: 2px;
   height: 100%;
-  background: #9b7129;
+  background: var(--honey);
   transform-origin: top;
 }
-.story-timeline {
+.milestone {
   position: relative;
-}
-.story-timeline > li {
-  position: relative;
-  padding-block: clamp(32px, 4vw, 64px);
-}
-.story-timeline > li::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: #9b7129;
-  box-shadow: 0 0 0 6px var(--background);
-  transform: translate(-50%, -50%);
-}
-.story-timeline > li:nth-child(odd) figure {
-  grid-area: 1 / 1;
-}
-.story-timeline > li:nth-child(even) > div {
-  justify-self: end;
-}
-.story-timeline h3 {
-  font-size: clamp(30px, 3.3vw, 44px);
-  max-width: 18ch;
-}
-.story-timeline .story-schedule {
-  display: block;
-  margin-top: 18px;
-  font-weight: 600;
-  color: var(--pine);
-  font-size: 20px;
-}
-.story-timeline p {
-  color: var(--color-muted-foreground);
-  max-width: 42ch;
-  line-height: 1.6;
-  margin-top: 16px;
-  font-size: 18px;
-}
-.story-timeline a {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
-  margin-top: 12px;
-  min-height: 44px;
-  text-decoration: underline;
-  font-weight: 500;
 }
-.story-timeline a:hover {
-  text-decoration-thickness: 2px;
+.milestone + .milestone {
+  margin-top: calc(7 * var(--u));
 }
-.story-timeline figure {
-  width: min(100%, 470px);
+.milestone-text {
+  position: relative;
+  z-index: 3;
+  grid-area: 1 / 7 / 2 / 13;
+  padding-left: calc(4 * var(--u));
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  font-size: 18px;
+  line-height: 1.55;
 }
-.story-timeline .story-art img {
-  aspect-ratio: 1.2;
-  object-position: center 60%;
-  margin-left: auto;
+.milestone h3 {
+  font-size: calc(4.4 * var(--u));
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-shadow: 0 2px 22px #0a221cb3;
 }
-.story-timeline .story-art::before {
-  background: var(--honey) url("/assets/botanical-sprig.svg") left bottom / 38%
-    auto no-repeat;
-  inset: 10% 9% 8% 0;
+.milestone-schedule {
+  color: var(--honey);
+  font-weight: 600;
 }
-.story-timeline .story-art figcaption {
-  margin-left: 16%;
+.milestone-sandwich {
+  position: relative;
+  grid-area: 1 / 7 / 2 / 13;
+  justify-self: center;
+  width: calc(32 * var(--u));
 }
-.story-timeline .story-lunch img {
-  aspect-ratio: 1.1;
-  object-position: center bottom;
+.milestone-poster {
+  grid-area: 1 / 1 / 2 / 7;
+  justify-self: center;
+  width: calc(26 * var(--u));
+  height: auto;
+  box-shadow: 0 calc(1.6 * var(--u)) calc(3 * var(--u)) #04140e99;
+  rotate: -3deg;
 }
-.story-timeline .story-music img {
-  margin-left: auto;
-  aspect-ratio: 1.1;
+.milestone-text > :not(h3) {
+  max-width: 40ch;
 }
-.story-timeline .story-music::before {
-  inset: 12% 0;
-  background-color: #dfe8d9;
+.milestone:nth-child(even) .milestone-text {
+  grid-area: 1 / 1 / 2 / 7;
+  padding-left: 0;
 }
-.story-timeline .story-music figcaption {
-  margin-left: 16%;
+
+.milestone-canvases {
+  grid-area: 1 / 1 / 2 / 7;
+  width: calc(44 * var(--unit));
+  height: calc(43 * var(--unit));
 }
-@media (max-width: 799px) {
-  .story-origin,
-  .story-timeline > li {
+.milestone-canvases [data-canvas="tree-easel"] {
+  --x: 0.5;
+  --y: 0.5;
+  --size: 15;
+  rotate: -5deg;
+}
+.milestone-canvases [data-canvas="easel-pair"] {
+  --x: 21;
+  --y: 1;
+  --size: 20;
+  rotate: 2deg;
+}
+.milestone-canvases [data-canvas="abstract-easel"] {
+  --x: 4;
+  --y: 23;
+  --size: 15;
+  rotate: 4deg;
+}
+@media (max-width: 860px) {
+  .story-opening .stage {
     display: flex;
     flex-direction: column;
-    align-items: start;
-    gap: 30px;
+    padding-top: 0 !important;
+    padding-bottom: calc(14 * var(--u));
   }
-  .story-origin figure {
-    width: min(100%, 480px);
+  .story-opening h1.story-heading {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
-  .story-origin figure img {
-    aspect-ratio: 1.2;
+  .story-opening-photo {
+    --edge: 0px;
+    position: relative;
+    inset: auto;
+    height: calc(142 * var(--u));
+    margin-inline: calc(-1 * var(--gutter));
   }
-  .story-history h2 {
-    text-align: left;
+  .story-opening-photo::after {
+    background: linear-gradient(180deg, #15362e8c, #15362e26 40%, #15362ed9);
   }
-  .story-timeline-shell {
-    margin-top: 30px;
+  .story-opening-photo .story-heading {
+    left: calc(4.6 * var(--u));
+    top: auto;
+    bottom: 84px;
   }
-  .story-progress,
-  .story-timeline > li::before {
-    left: 10px;
+  .story-heading .display {
+    font-size: calc(14 * var(--u));
   }
-  .story-timeline > li {
-    padding: 20px 0 40px 38px;
+  .story-heading .lettering {
+    width: calc(88 * var(--u));
+    margin-top: calc(2.4 * var(--u));
   }
-  .story-timeline > li::before {
-    top: 37px;
+  .story-opening-photo figcaption[class] {
+    right: auto;
+    left: 14px;
+    bottom: 16px;
   }
-  .story-timeline p {
-    font-size: 16px;
+  .story-opening-text {
+    width: auto;
+    padding-top: 32px;
+    font-size: 17px;
   }
-  .story-timeline .story-art img,
-  .story-timeline .story-lunch img {
-    aspect-ratio: 1;
+  .story-opening-wash {
+    left: -50cqw;
+    top: 110cqw;
+    width: 170cqw;
+  }
+
+  .story-history .stage {
+    padding-block: calc(12 * var(--u)) calc(14 * var(--u));
+  }
+  .story-history .display {
+    font-size: calc(26 * var(--u));
+  }
+  .story-history h2 .lettering {
+    width: calc(82 * var(--u));
+    margin-top: calc(1 * var(--u));
+  }
+  .story-history-pine {
+    left: -40cqw;
+    width: 180cqw;
+  }
+  .story-history-leaf {
+    left: -20cqw;
+    top: 210cqw;
+    width: 160cqw;
+  }
+  .story-timeline {
+    margin-top: calc(12 * var(--u));
+  }
+  .story-progress {
+    left: 0;
+  }
+  .milestone {
+    display: block;
+  }
+  .milestone + .milestone {
+    margin-top: calc(20 * var(--u));
+  }
+  .milestone-text {
+    gap: 14px;
+    margin-top: calc(6 * var(--u));
+    padding-left: 20px;
+    font-size: 17px;
+  }
+  .milestone h3 {
+    font-size: calc(12.4 * var(--u));
+  }
+  .milestone-poster {
+    display: block;
+    width: calc(66 * var(--u));
+    margin-inline: auto;
+  }
+  .milestone:nth-child(even) .milestone-text {
+    padding-left: 20px;
+  }
+  .milestone-text > :not(h3) {
+    max-width: none;
+  }
+  .milestone-canvases {
+    --unit: calc(2 * var(--u));
+    margin-inline: auto;
+  }
+  .milestone-sandwich {
+    display: block;
+    width: calc(66 * var(--u));
+    margin-inline: auto;
   }
 }

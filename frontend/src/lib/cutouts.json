@@ -1,0 +1,262 @@
+{
+  "abstract-easel": {
+    "width": 878,
+    "height": 1125,
+    "variants": [
+      {
+        "src": "/assets/cutouts/abstract-easel-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/abstract-easel-878.webp",
+        "width": 878
+      }
+    ]
+  },
+  "classic-burger": {
+    "width": 573,
+    "height": 787,
+    "variants": [
+      {
+        "src": "/assets/cutouts/classic-burger-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/classic-burger-573.webp",
+        "width": 573
+      }
+    ]
+  },
+  "coconut-cloud": {
+    "width": 330,
+    "height": 937,
+    "variants": [
+      {
+        "src": "/assets/cutouts/coconut-cloud-330.webp",
+        "width": 330
+      }
+    ]
+  },
+  "coffee-cup": {
+    "width": 1116,
+    "height": 964,
+    "variants": [
+      {
+        "src": "/assets/cutouts/coffee-cup-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/coffee-cup-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/cutouts/coffee-cup-1116.webp",
+        "width": 1116
+      }
+    ]
+  },
+  "coffee-table": {
+    "width": 1900,
+    "height": 1191,
+    "variants": [
+      {
+        "src": "/assets/cutouts/coffee-table-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/coffee-table-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/cutouts/coffee-table-1900.webp",
+        "width": 1900
+      }
+    ]
+  },
+  "cranberry-cooler": {
+    "width": 289,
+    "height": 819,
+    "variants": [
+      {
+        "src": "/assets/cutouts/cranberry-cooler-289.webp",
+        "width": 289
+      }
+    ]
+  },
+  "double-chicken-smash": {
+    "width": 566,
+    "height": 493,
+    "variants": [
+      {
+        "src": "/assets/cutouts/double-chicken-smash-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/double-chicken-smash-566.webp",
+        "width": 566
+      }
+    ]
+  },
+  "easel-pair": {
+    "width": 1202,
+    "height": 2438,
+    "variants": [
+      {
+        "src": "/assets/cutouts/easel-pair-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/easel-pair-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/cutouts/easel-pair-1202.webp",
+        "width": 1202
+      }
+    ]
+  },
+  "fried-chicken-burger": {
+    "width": 583,
+    "height": 747,
+    "variants": [
+      {
+        "src": "/assets/cutouts/fried-chicken-burger-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/fried-chicken-burger-583.webp",
+        "width": 583
+      }
+    ]
+  },
+  "loaded-fries": {
+    "width": 2031,
+    "height": 1596,
+    "variants": [
+      {
+        "src": "/assets/cutouts/loaded-fries-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/loaded-fries-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/cutouts/loaded-fries-2031.webp",
+        "width": 2031
+      }
+    ]
+  },
+  "open-mic-hand": {
+    "width": 855,
+    "height": 608,
+    "variants": [
+      {
+        "src": "/assets/cutouts/open-mic-hand-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/open-mic-hand-855.webp",
+        "width": 855
+      }
+    ]
+  },
+  "painted-hand": {
+    "width": 1400,
+    "height": 1517,
+    "variants": [
+      {
+        "src": "/assets/cutouts/painted-hand-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/painted-hand-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/cutouts/painted-hand-1400.webp",
+        "width": 1400
+      }
+    ]
+  },
+  "pasta-plate": {
+    "width": 844,
+    "height": 693,
+    "variants": [
+      {
+        "src": "/assets/cutouts/pasta-plate-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/pasta-plate-844.webp",
+        "width": 844
+      }
+    ]
+  },
+  "plant-easel": {
+    "width": 1016,
+    "height": 1530,
+    "variants": [
+      {
+        "src": "/assets/cutouts/plant-easel-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/plant-easel-1016.webp",
+        "width": 1016
+      }
+    ]
+  },
+  "small-canvas": {
+    "width": 526,
+    "height": 662,
+    "variants": [
+      {
+        "src": "/assets/cutouts/small-canvas-526.webp",
+        "width": 526
+      }
+    ]
+  },
+  "toasted-sandwich": {
+    "width": 1093,
+    "height": 1130,
+    "variants": [
+      {
+        "src": "/assets/cutouts/toasted-sandwich-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/toasted-sandwich-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/assets/cutouts/toasted-sandwich-1093.webp",
+        "width": 1093
+      }
+    ]
+  },
+  "tree-easel": {
+    "width": 789,
+    "height": 1173,
+    "variants": [
+      {
+        "src": "/assets/cutouts/tree-easel-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/cutouts/tree-easel-789.webp",
+        "width": 789
+      }
+    ]
+  },
+  "velvet-guava": {
+    "width": 323,
+    "height": 914,
+    "variants": [
+      {
+        "src": "/assets/cutouts/velvet-guava-323.webp",
+        "width": 323
+      }
+    ]
+  }
+}

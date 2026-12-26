@@ -3,7 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent } from "@/components/ui/card";
+import TeamDoor from "@/components/TeamDoor";
+import { CutOut } from "@/components/Paint";
 import { api } from "@/api";
 import { useAuth } from "@/auth";
 export default function AdminLogin() {
@@ -29,27 +30,43 @@ export default function AdminLogin() {
     }
   }
   return (
-    <main className="flex min-h-svh items-center justify-center bg-[#eaf0e6] px-5 py-12">
-      <Card className="glass w-full max-w-md border-white/80">
-        <CardContent className="p-7 sm:p-9">
-          <Link to="/">
-            <img
-              src="/assets/fourthplace-logo-day.svg"
-              alt="Fourth Place"
-              className="mb-10 w-48"
-            />
-          </Link>
-          <h1 className="text-3xl">Website studio</h1>
-          <p className="mt-3 text-muted-foreground">
+    <TeamDoor
+      className="studio-door"
+      tone="honey"
+      washes={["honey", "cream"]}
+      start="Website"
+      phrase="studio"
+      phraseText="studio"
+      objects={
+        <>
+          <CutOut
+            name="small-canvas"
+            className="studio-door-canvas"
+            sizes="20vw"
+          />
+          <CutOut
+            name="velvet-guava"
+            className="studio-door-guava"
+            sizes="10vw"
+          />
+        </>
+      }
+      intro={
+        <>
+          <p className="lede">
             Manage the menu, gallery, offers, and guest feedback.
           </p>
           {admin && (
-            <Button asChild variant="link" className="mt-4 px-0">
+            <Button asChild variant="link" className="h-auto px-0">
               <Link to="/admin">Continue as {admin.email}</Link>
             </Button>
           )}
-          <form onSubmit={submit} className="mt-7 space-y-5">
-            <div className="space-y-2">
+        </>
+      }
+      panel={
+        <>
+          <form onSubmit={submit}>
+            <div className="form-field">
               <Label htmlFor="admin-email">Email</Label>
               <Input
                 id="admin-email"
@@ -59,7 +76,7 @@ export default function AdminLogin() {
                 required
               />
             </div>
-            <div className="space-y-2">
+            <div className="form-field">
               <Label htmlFor="admin-password">Password</Label>
               <Input
                 id="admin-password"
@@ -70,7 +87,7 @@ export default function AdminLogin() {
               />
             </div>
             {error && (
-              <p role="alert" className="text-sm text-destructive">
+              <p role="alert" className="form-error">
                 {error}
               </p>
             )}
@@ -78,16 +95,12 @@ export default function AdminLogin() {
               {pending ? "Signing in…" : "Sign in"}
             </Button>
           </form>
-          <div className="mt-7 flex justify-between gap-4 border-t border-border pt-5 text-sm">
-            <Link to="/" className="underline">
-              Café website
-            </Link>
-            <Link to="/staff" className="underline">
-              NFC loyalty counter
-            </Link>
+          <div className="team-door-links">
+            <Link to="/">Café website</Link>
+            <Link to="/staff">NFC loyalty counter</Link>
           </div>
-        </CardContent>
-      </Card>
-    </main>
+        </>
+      }
+    />
   );
 }

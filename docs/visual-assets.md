@@ -6,7 +6,7 @@ The comparison uses the full-resolution Arrabbiata post at `https://www.instagra
 
 The site uses installed fonts. It does not distribute licensed Apple font files. Devices without Helvetica Neue use the fallback fonts.
 
-Spooky Whisper supplies fixed handwritten accents on the home, story, menu, and sketchbook sections. The font comes from the [Creative Fabrica freebie](https://www.creativefabrica.com/product/spooky-whisper-3/), downloaded on December 23, 2026.
+Spooky Whisper supplies fixed handwritten phrases on every public page and on both sign-in pages. The font comes from the [Creative Fabrica freebie](https://www.creativefabrica.com/product/spooky-whisper-3/), downloaded on December 23, 2026.
 
 The [Single Sales License](https://www.creativefabrica.com/single-sales-license/) permits font designs but excludes webfont embedding. The site serves complete phrases as SVG artwork. Accessible text accompanies each phrase. The original font stays outside the repository and public assets.
 
@@ -17,6 +17,30 @@ To rebuild the accents, use the licensed font on your computer:
 ```sh
 uv run --with fonttools python scripts/build-accent-lettering.py /path/to/font.ttf
 ```
+
+The script writes one SVG for each phrase and records each size in `frontend/src/lib/lettering.json`. The `Lettering` component uses the SVG as a mask, so the phrase takes the current text color. Some phrases have a stacked version for narrow screens.
+
+## Layered pages
+
+Each public page uses full-width sections with a paint wash, a large Helvetica heading, and a handwritten phrase. Photographs overlap the headings. Glass panels hold short text, forms, and controls.
+
+`frontend/src/components/paint.css` holds the shared rules. `frontend/src/components/Paint.jsx` holds the `Wash`, `Lettering`, `CutOut`, and `ActionLink` components. The content of each section is 100 units wide, and `--u` is one unit. The content fills small screens and takes four fifths of a laptop screen. Use `--u` for the sizes of headings and photographs, so that the overlaps stay the same on each screen. Use `--bleed` to move a photograph to the edge of the window.
+
+The cut-out photographs come only from the warm photographs that the website already uses. The microphone on the Events page comes from the Open Mic poster. To rebuild them on a Mac:
+
+1. Run `scripts/cut-out-photos.swift` to separate each object from its background.
+2. Run `scripts/cut-out-easels.py` to cut out the canvases with their wooden stands. Give it the directory of cut-outs.
+3. Run `scripts/build-layered-assets.py` to write the washes and the WebP variants.
+
+The homepage, the Events page, and Our story show the canvases from the art table photograph on their wooden stands. The tree canvas hides one end of the abstract stand in the photograph, so the script rebuilds that end from the same stand. All these canvases drift slowly. All cut-outs grow and tilt under the pointer. Both effects stop when the visitor asks for reduced motion.
+
+The comments at the start of each script show the full commands. The second script records the photograph sizes in `frontend/src/lib/cutouts.json`.
+
+Links to Instagram use the Instagram logo. Other links use an arrow or an icon for the action.
+
+The website studio and the staff workspace use the same colors with plain, solid surfaces. Their rules are in `frontend/src/components/studio.css`.
+
+## Photographs and logos
 
 The SVG logos trace the original logo outlines. They preserve the FP mark and original lettering. The favicon uses the SVG FP mark.
 
@@ -46,17 +70,15 @@ The build saves WebP images and responsive variants in `frontend/public/assets/e
 
 The post background supplies the main green, `#15362e`. Its lettering supplies the warm yellow, `#f9d290`. The shared theme and menu use these colors.
 
-Thin SVG leaf outlines follow the post treatment around photographs and green sections. The leaf artwork uses local assets without external image requests.
-
 The wheel uses SVG sectors, a brass rim, and the FP center mark. Its animation stops on the result from the server. Reduced motion skips the rotation.
 
-The menu uses photographs beside each section and square dietary marks. Existing Radix controls supply search filters and the printed menu dialog.
+The menu shows a cut-out photograph on a honey wash beside each section, and square dietary marks. Desserts and Add-ons have no photograph. `menuPhotos` in `frontend/src/lib/photos.js` selects the cut-out for each section. Existing Radix controls supply search filters and the printed menu dialog.
 
 The footer includes a 2172-pixel image variant. Its responsive sizes account for the full image width behind the mobile crop.
 
 The food and drink images use café posts as references. The Events page now promotes interesting events every weekend.
 
-The Events page uses an art photograph instead of the earlier Saturday poster. The story timeline directs visitors to Instagram for the next Open Mic.
+The Events page shows the canvases on their stands with the microphone from the Open Mic poster. The story timeline shows the poster without a schedule, and directs visitors to Instagram for the next Open Mic.
 
 `docs/post-sources.json` records the source links and dimensions. Edited food and drink images remove text overlays. CSS controls the visible crop and photo overflow.
 
@@ -68,21 +90,15 @@ Velvet Guava now uses the uploaded photograph of a single glass. The burger phot
 
 The gallery uses a stable collage with different photo sizes and rotations. Each photo still opens in the existing viewer.
 
-The approved Gallery mock supplies compact button corners, separate icon spaces, and soft shadows. The website keeps its page layout and section order.
-
-Gallery headings pair bold Helvetica Neue with smaller Spooky Whisper artwork. White photo frames use gentle rotations and keep captions outside the images.
-
 The story timeline draws its progress line as the visitor scrolls. Text moves into place beside each photo reveal. Reduced motion shows complete photos and a full progress line.
 
-The navigation uses the existing Radix sheet. Its membership button uses a translucent fill without a gradient or border.
+The header is a glass bar above the page. Narrow screens use the existing Radix sheet for navigation.
 
 Glass surfaces use irregular dry-brush marks and small paint drops over blurred backgrounds. A faint monochrome blend keeps the paint in each surface’s color tone.
 
-Light page backgrounds and photo frames use a fine canvas weave. The texture stays beneath the content and does not cover photographs.
+Reduced transparency hides the brush marks and uses opaque surfaces.
 
-Reduced transparency hides the decorative textures and uses opaque surfaces. Membership buttons include a right arrow. Text links align with adjacent paragraphs.
-
-New fixed Spooky Whisper phrases appear in the favorites and gallery headings. The wheel adds a raised rim, recessed face, and raised center mark.
+The wheel has a raised rim, a recessed face, and a raised center mark.
 
 Handwritten accents use varied, gentle angles. The angles stay fixed between visits and become slightly smaller on narrow screens.
 
