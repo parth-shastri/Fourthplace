@@ -1,0 +1,39 @@
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"]) {
+  border: 1px solid #15362e33;
+  border-radius: 9px;
+  background-color: var(--card);
+  color: var(--foreground);
+  box-shadow: none;
+  outline: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"]):hover:not(:disabled) {
+  border-color: #15362e80;
+}
+
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"]):focus-visible {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"])[aria-invalid="true"] {
+  border-color: var(--color-destructive);
+  outline-color: var(--color-destructive);
+}
+
+#main-content :is([data-slot="input"], [data-slot="select-trigger"], [data-slot="native-select"]) {
+  min-height: 48px;
+}
+
+#main-content :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"]) {
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"]) {
+    transition: none;
+  }
+}

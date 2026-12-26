@@ -100,24 +100,30 @@
     0 10px 30px -12px #132c2652;
 }
 .menu-page .cafe-tools :is(input, button) {
-  height: 44px;
+  height: 48px;
   border-radius: 9px;
   min-width: 0;
   width: 100%;
 }
 .menu-page .cafe-tools :is(input, [data-slot="select-trigger"]) {
-  background: #fffdf8b8;
-  border-color: #15362e38;
+  background: #fffdf88c;
+  border-color: #15362e26;
+  padding-inline: 14px;
 }
 .menu-page .cafe-tools :is(input, [data-slot="select-trigger"]):hover {
   background: var(--card);
-  border-color: var(--menu-green);
+  border-color: #15362e66;
+}
+.menu-page .cafe-tools input[data-slot="input"] {
+  padding-left: 44px;
 }
 .menu-page .cafe-tools .cafe-category {
   display: none;
 }
 .menu-page [data-slot="select-value"] {
   display: block;
+  flex: 1;
+  text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
 }

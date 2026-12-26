@@ -227,7 +227,7 @@ export default function Menu() {
       <div className="cafe-book">
         <div className="cafe-tools paint-glass" ref={toolbar}>
           <div className="cafe-search relative min-w-0">
-            <Search className="absolute left-3 top-3.5 size-4 text-muted-foreground" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={search}
               onChange={(e) => {
@@ -237,7 +237,7 @@ export default function Menu() {
               type="search"
               placeholder="Find a dish, drink, or ingredient"
               aria-label="Search the menu"
-              className="bg-white/80 pl-9"
+              className="pl-11"
             />
           </div>
           <Select value={section} onValueChange={chooseSection}>
