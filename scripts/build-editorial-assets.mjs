@@ -32,7 +32,7 @@ for (const source of sources) {
 const gradeManifest = process.argv[3];
 if (gradeManifest) {
   for (const source of JSON.parse(fs.readFileSync(gradeManifest, 'utf8'))) {
-    build(source.path, 'mood', source.name, 'Warm photo treatment of the existing café photograph');
+    build(source.path, 'mood', source.name, source.description || 'Warm photo treatment of the existing café photograph');
   }
 }
 

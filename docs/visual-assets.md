@@ -38,6 +38,8 @@ node scripts/build-editorial-assets.mjs /path/to/artboards /path/to/grades.json 
 
 Each grade entry contains a `name` and a source `path`. The script writes WebP variants and updates the image manifest.
 
+The sandwich photograph uses an edited version with a clean tabletop, a closer crop, and stronger light on the food. The original photograph remains available.
+
 The image build uses the official Real-ESRGAN x4plus model for small photographs. It uses Lanczos for printed pages and large images. Larger dimensions do not restore lost original detail.
 
 The build saves WebP images and responsive variants in `frontend/public/assets/enhanced`. The manifest records source dimensions, output dimensions, and processing methods. Original images remain available.

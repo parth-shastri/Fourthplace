@@ -9,6 +9,7 @@ const treatments = {
   "/assets/posts/fried-chicken-burger.webp": "/assets/editorial/fried-chicken-burger.webp",
   "/assets/posts/velvet-guava.webp": "/assets/editorial/velvet-guava.webp",
   "/assets/posts/alfredo-bianco.webp": "/assets/editorial/alfredo-bianco.webp",
+  "/assets/editorial/toasted-sandwich.webp": "/assets/mood/toasted-sandwich-clean.webp",
 };
 
 export function treatedPhoto(source) {

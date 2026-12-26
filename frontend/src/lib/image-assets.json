@@ -767,5 +767,23 @@
         "width": 2172
       }
     ]
+  },
+  "/assets/mood/toasted-sandwich-clean.webp": {
+    "sourceWidth": 1122,
+    "sourceHeight": 1402,
+    "width": 1122,
+    "height": 1402,
+    "engine": "Source image, Lanczos variants",
+    "description": "Table cleanup, closer crop, and stronger food lighting from Artboard 10.png",
+    "variants": [
+      {
+        "src": "/assets/mood/toasted-sandwich-clean-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/assets/mood/toasted-sandwich-clean.webp",
+        "width": 1122
+      }
+    ]
   }
 }
