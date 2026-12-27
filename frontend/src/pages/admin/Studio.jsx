@@ -1,17 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { BookOpen, Gift, Star, Users } from "lucide-react";
 import {
-  CartesianGrid,
-  Cell,
-  Line,
-  LineChart,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+  ChartCard,
+  ChartEmpty,
+  RankedBars,
+  StatTile,
+  TrendChart,
+  shortDate,
+} from "@/components/Analytics";
 import { api } from "../../api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -46,15 +43,6 @@ import {
 import { useAuth } from "../../auth.jsx";
 
 const TABS = ["Overview", "Guests", "Guestbook", "Offers", "Menu", "Gallery"];
-const PIE_COLORS = [
-  "#6f9f7a",
-  "#a9bf8e",
-  "#b49a61",
-  "#47745a",
-  "#e9e1d2",
-  "#234234",
-];
-
 function authOpts() {
   return { auth: true, role: "admin" };
 }
@@ -133,90 +121,75 @@ function Overview() {
       .catch((e) => setErr(e.message));
   }, []);
 
-  const pie = useMemo(
-    () =>
-      Object.entries(data?.prize_breakdown || {}).map(([name, value]) => ({
-        name,
-        value,
-      })),
-    [data],
-  );
-
   if (err) return <p className="text-terracotta">{err}</p>;
   if (!data) return <p className="opacity-70">Gathering the house numbers…</p>;
 
+  const landings = Object.entries(data.prize_breakdown)
+    .map(([name, value]) => ({ name, value }))
+    .sort((first, second) => second.value - first.value);
+
   return (
-    <div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Stat label="Regulars" value={data.total_customers} />
-        <Stat label="Average rating" value={data.average_rating} />
-        <Stat label="Guestbook notes" value={data.feedback_count} />
-        <Stat
+    <div className="report">
+      <div className="stat-row">
+        <StatTile
+          label="Regulars"
+          value={data.total_customers}
+          icon={Users}
+          color="members"
+        />
+        <StatTile
+          label="Average rating"
+          value={data.average_rating}
+          icon={Star}
+          color="spend"
+        />
+        <StatTile
+          label="Guestbook notes"
+          value={data.feedback_count}
+          icon={BookOpen}
+          color="points"
+        />
+        <StatTile
           label="Spin wins"
-          value={`${data.spin_wins} / ${data.spin_total}`}
+          value={data.spin_wins}
+          note={`From ${data.spin_total} spins`}
+          icon={Gift}
+          color="rewards"
         />
       </div>
-      <div className="grid lg:grid-cols-2 gap-8 mt-10">
-        <div className="h-72 paper-card rounded-2xl p-4 text-ink">
-          <p className="text-xs uppercase tracking-widest mb-3">
-            Feedback volume
-          </p>
-          <ResponsiveContainer width="100%" height="90%">
-            <LineChart data={data.feedback_trend}>
-              <CartesianGrid stroke="#d5ddd2" />
-              <XAxis dataKey="date" tick={{ fill: "#52665c", fontSize: 10 }} />
-              <YAxis
-                allowDecimals={false}
-                tick={{ fill: "#52665c", fontSize: 10 }}
-              />
-              <Tooltip />
-              <Line
-                type="monotone"
-                dataKey="count"
-                stroke="#246950"
-                strokeWidth={2}
-                dot={false}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
-        <div className="h-72 paper-card rounded-2xl p-4 text-ink">
-          <p className="text-xs uppercase tracking-widest mb-3">
-            Wheel landings
-          </p>
-          {pie.length === 0 ? (
-            <p className="opacity-60 text-sm mt-8">No spins yet.</p>
+      <div className="report-row" data-split="even">
+        <ChartCard title="Guestbook notes" description="By day, last 14 days">
+          {data.feedback_trend.some((row) => row.count) ? (
+            <TrendChart
+              data={data.feedback_trend.map((row) => ({
+                ...row,
+                label: shortDate(row.date),
+              }))}
+              dataKey="count"
+              color="points"
+              label="notes"
+            />
           ) : (
-            <ResponsiveContainer width="100%" height="90%">
-              <PieChart>
-                <Pie
-                  data={pie}
-                  dataKey="value"
-                  nameKey="name"
-                  innerRadius={50}
-                  outerRadius={80}
-                >
-                  {pie.map((_, i) => (
-                    <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
+            <ChartEmpty
+              title="No recent notes"
+              text="Notes from the last 14 days appear here."
+            />
           )}
-        </div>
+        </ChartCard>
+        <ChartCard
+          title="Wheel landings"
+          description="How often each prize came up"
+        >
+          {landings.length ? (
+            <RankedBars color="rewards" rows={landings} />
+          ) : (
+            <ChartEmpty
+              title="No spins yet"
+              text="Prizes will appear here after the first spin."
+            />
+          )}
+        </ChartCard>
       </div>
-    </div>
-  );
-}
-
-function Stat({ label, value }) {
-  return (
-    <div className="paper-card rounded-2xl p-5">
-      <p className="text-[10px] uppercase tracking-[0.3em] opacity-70">
-        {label}
-      </p>
-      <p className="font-display italic text-4xl mt-2">{value}</p>
     </div>
   );
 }

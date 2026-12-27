@@ -109,12 +109,14 @@ Set these values on Render for the live loyalty service:
 | `LOYALTY_ALLOWED_HOSTS` | The Render host, for example `["fourthplace.onrender.com"]` |
 | `LOYALTY_ALLOWED_ORIGINS` | The website address, for example `["https://www.fourthplace.cafe"]` |
 | `LOYALTY_DATABASE_URL` | Optional. A separate PostgreSQL database |
+| `LOYALTY_ADMIN_USERNAME` | The username of the first administrator |
+| `LOYALTY_ADMIN_PASSWORD` | The password of the first administrator, at least 12 characters |
 
 The loyalty service uses the PostgreSQL server in `DATABASE_URL` when `LOYALTY_DATABASE_URL` is empty. Its tables stay in a private `loyalty` schema. On Render, the backend does not start with a temporary SQLite file for loyalty, because each restart deletes that file.
 
-Create the first administrator from a local computer. Set `LOYALTY_DATABASE_URL` to the live database for that one command.
+The server creates the first administrator when there are no staff accounts. Later changes to these two values do not change the account.
 
-`render.yaml` describes a separate preview backend. It uses the loyalty demo with sample members. Each restart resets its data. Do not enter real customers there.
+`render.yaml` describes a separate preview backend. It uses real staff accounts and a free PostgreSQL database. Render expires that database 30 days after creation. Do not enter real customers there.
 
 ## Checks
 

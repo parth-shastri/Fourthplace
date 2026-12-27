@@ -13,12 +13,14 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from sqlalchemy import select
 from sqlalchemy.engine import make_url
+from sqlalchemy.orm import Session
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.responses import RedirectResponse, Response
 
 from loyalty.api import activity, auth, management, members, program
 from loyalty.db import create_database, initialize_database
 from loyalty.models import Program, Staff
+from loyalty.security import hash_password
 from loyalty.seed import seed_demo
 from loyalty.service import LoyaltyError
 from loyalty.settings import Settings
@@ -40,6 +42,21 @@ def guide_content_policy() -> str:
         f"default-src 'none'; script-src {hashes('script')}; style-src {hashes('style')}; "
         "img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; "
         "frame-ancestors 'none'"
+    )
+
+
+def create_first_administrator(db: Session, settings: Settings) -> None:
+    """Existing accounts stay unchanged, so a restart cannot reset a password."""
+    if db.scalar(select(Staff.id).limit(1)) is not None:
+        return
+    username = settings.admin_username.strip()
+    db.add(
+        Staff(
+            username=username.casefold(),
+            name=username,
+            password_hash=hash_password(settings.admin_password.get_secret_value()),
+            is_admin=True,
+        )
     )
 
 
@@ -67,7 +84,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
         if settings.demo_mode:
             with sessions() as db:
-                seed_demo(db)
+                seed_demo(db, settings.timezone)
+        elif settings.admin_password.get_secret_value():
+            with sessions.begin() as db:
+                create_first_administrator(db, settings)
         yield
         engine.dispose()
 

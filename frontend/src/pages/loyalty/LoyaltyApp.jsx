@@ -5,10 +5,10 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   Activity,
   ReceiptText,
-  BarChart3,
   Check,
   ChevronLeft,
   ChevronRight,
+  Coins,
   CreditCard,
   Download,
   Gift,
@@ -20,19 +20,23 @@ import {
   Search,
   Settings,
   ShieldCheck,
+  Table2,
   Users,
   Wallet,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  XAxis,
-  YAxis,
-} from "recharts";
+  ChartCard,
+  ChartEmpty,
+  PointsFlow,
+  RankedBars,
+  SplitBar,
+  StatTile,
+  TrendChart,
+  WeekdayColumns,
+  groupSeries,
+  shortDate,
+} from "@/components/Analytics";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -80,13 +84,6 @@ import {
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-  ChartLegend,
-  ChartLegendContent,
-} from "@/components/ui/chart";
-import {
   loyaltyApi as api,
   setLoyaltyCsrf,
   setLoyaltyContext,
@@ -105,12 +102,6 @@ const navItems = [
   ["settings", "Earning rules", Settings, true],
   ["staff", "Staff accounts", ShieldCheck, true],
 ];
-const chartConfig = {
-  spend_minor: { label: "Recorded spend", color: "#246950" },
-  redemptions: { label: "Redemptions", color: "#b48c48" },
-  points_earned: { label: "Points earned", color: "#246950" },
-  points_redeemed: { label: "Points redeemed", color: "#b48c48" },
-};
 function useLoad(loader, deps = []) {
   const [data, setData] = useState(null),
     [error, setError] = useState(""),
@@ -546,13 +537,16 @@ function StaffLogin({ boot, onLogin }) {
             </form>
           ) : (
             <div>
-              <p>Create the first administrator account on the server.</p>
+              <p>
+                There are no staff accounts yet. Set these two values on the
+                server, then restart it.
+              </p>
               <code>
-                cd backend
+                LOYALTY_ADMIN_USERNAME
                 <br />
-                python -m loyalty.cli create-staff
+                LOYALTY_ADMIN_PASSWORD
               </code>
-              <p>Then refresh this page.</p>
+              <p>Then refresh this page and sign in.</p>
             </div>
           )}
           {boot.demo_mode && (
@@ -577,23 +571,20 @@ function StaffLogin({ boot, onLogin }) {
   );
 }
 
+/* Axis labels stay short: 8,000 in full, then 12K and 1.5M. */
+function axisMoney(minor) {
+  const symbol = money(0).replace(/[\d.,\s]/g, "");
+  const value = minor / 100;
+  if (value < 10000) return `${symbol}${count(value)}`;
+  const [size, unit] = value < 1e6 ? [1e3, "K"] : [1e6, "M"];
+  return `${symbol}${Math.round((value / size) * 100) / 100}${unit}`;
+}
+
 function Overview() {
   const [days, setDays] = useState("30");
+  const [showNumbers, setShowNumbers] = useState(false);
   const request = useLoad(() => api(`/analytics?days=${days}`), [days]);
   const data = request.data;
-  const day = (value) =>
-    new Date(`${value}T12:00:00`).toLocaleDateString("en-IN", {
-      day: "numeric",
-      month: "short",
-    });
-  const delta = (key) => {
-    const previous = data.previous[key];
-    if (!previous) return "No activity in the previous period";
-    const percent = Math.round(
-      ((data.totals[key] - previous) / previous) * 100,
-    );
-    return `${percent > 0 ? "+" : ""}${percent}% against the previous ${days} days`;
-  };
   return (
     <>
       <PageTitle
@@ -601,7 +592,7 @@ function Overview() {
         description="A clear view of recorded purchases, member activity, and rewards."
       >
         <Tabs value={days} onValueChange={setDays}>
-          <TabsList aria-label="Report period">
+          <TabsList aria-label="Report period" className="report-period">
             {["7", "30", "90"].map((value) => (
               <TabsTrigger key={value} value={value}>
                 {value} days
@@ -610,315 +601,261 @@ function Overview() {
           </TabsList>
         </Tabs>
       </PageTitle>
-      <LoadState request={request}>
+      {/* A new period keeps the current charts on screen until it loads. */}
+      <LoadState request={{ ...request, busy: request.busy && !request.data }}>
         {data && (
-          <>
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {[
-                [
-                  "Recorded spend",
-                  money(data.totals.spend_minor),
-                  delta("spend_minor"),
-                ],
-                [
-                  "Qualifying purchases",
-                  count(data.totals.purchases),
-                  delta("purchases"),
-                ],
-                [
-                  "Rewards redeemed",
-                  count(data.totals.redemptions),
-                  delta("redemptions"),
-                ],
-                [
-                  "Outstanding points",
-                  count(data.outstanding_points),
-                  "Current balance across all members",
-                ],
-              ].map(([label, value, note]) => (
-                <Card key={label}>
-                  <CardContent className="pt-6">
-                    <p className="text-sm text-muted-foreground">{label}</p>
-                    <p className="numeric mt-3 text-3xl font-medium tracking-tight">
-                      {value}
-                    </p>
-                    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                      {note}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-            <div className="mt-6 grid gap-5 xl:grid-cols-[1.65fr_1fr]">
-              <Card className="chart-panel">
-                <CardHeader>
-                  <CardTitle>Recorded spend</CardTitle>
-                  <CardDescription>
-                    Qualifying purchases entered by staff.{" "}
-                    {day(data.start_date)} to {day(data.end_date)}.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  {data.totals.purchases ? (
-                    <ChartContainer
-                      config={chartConfig}
-                      className="h-72 w-full"
-                    >
-                      <AreaChart
-                        accessibilityLayer
-                        data={data.series}
-                        margin={{ left: 0, right: 10, top: 10, bottom: 0 }}
-                      >
-                        <defs>
-                          <linearGradient
-                            id="spend-fill"
-                            x1="0"
-                            y1="0"
-                            x2="0"
-                            y2="1"
-                          >
-                            <stop
-                              offset="0%"
-                              stopColor="#246950"
-                              stopOpacity={0.25}
-                            />
-                            <stop
-                              offset="100%"
-                              stopColor="#246950"
-                              stopOpacity={0.015}
-                            />
-                          </linearGradient>
-                        </defs>
-                        <CartesianGrid vertical={false} stroke="#dde5d8" />
-                        <XAxis
-                          dataKey="date"
-                          tickFormatter={day}
-                          minTickGap={35}
-                          axisLine={false}
-                          tickLine={false}
-                        />
-                        <YAxis
-                          tickFormatter={(value) => money(value)}
-                          width={65}
-                          axisLine={false}
-                          tickLine={false}
-                        />
-                        <ChartTooltip
-                          content={
-                            <ChartTooltipContent
-                              labelFormatter={day}
-                              formatter={(value) => (
-                                <span className="numeric font-medium">
-                                  {money(value)}
-                                </span>
-                              )}
-                            />
-                          }
-                        />
-                        <Area
-                          type="monotone"
-                          dataKey="spend_minor"
-                          stroke="#246950"
-                          strokeWidth={2.5}
-                          fill="url(#spend-fill)"
-                        />
-                      </AreaChart>
-                    </ChartContainer>
-                  ) : (
-                    <Empty
-                      title="No purchases in this period"
-                      text="The graph will show real purchases after staff record them at the counter."
-                    />
-                  )}
-                </CardContent>
-              </Card>
-              <Card className="chart-panel">
-                <CardHeader>
-                  <CardTitle>Points in and out</CardTitle>
-                  <CardDescription>
-                    Earned through purchases and used for rewards.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  {data.totals.purchases || data.totals.redemptions ? (
-                    <ChartContainer
-                      config={chartConfig}
-                      className="h-72 w-full"
-                    >
-                      <BarChart accessibilityLayer data={data.series}>
-                        <CartesianGrid vertical={false} stroke="#dde5d8" />
-                        <XAxis
-                          dataKey="date"
-                          tickFormatter={day}
-                          minTickGap={40}
-                          tickLine={false}
-                          axisLine={false}
-                        />
-                        <YAxis
-                          width={38}
-                          allowDecimals={false}
-                          tickLine={false}
-                          axisLine={false}
-                        />
-                        <ChartTooltip
-                          content={<ChartTooltipContent labelFormatter={day} />}
-                        />
-                        <ChartLegend content={<ChartLegendContent />} />
-                        <Bar
-                          dataKey="points_earned"
-                          fill="#246950"
-                          radius={[3, 3, 0, 0]}
-                        />
-                        <Bar
-                          dataKey="points_redeemed"
-                          fill="#b48c48"
-                          radius={[3, 3, 0, 0]}
-                        />
-                      </BarChart>
-                    </ChartContainer>
-                  ) : (
-                    <Empty
-                      title="No point activity yet"
-                      text="Earned and redeemed points will appear here."
-                    />
-                  )}
-                </CardContent>
-              </Card>
-            </div>
-            <div className="my-6 flex flex-wrap gap-x-8 gap-y-3 rounded-xl border border-border px-5 py-4 text-sm">
-              <span>
-                <strong className="numeric">{count(data.members)}</strong>{" "}
-                members in total
-              </span>
-              <span>
-                <strong className="numeric">
-                  {count(data.totals.active_members)}
-                </strong>{" "}
-                purchased in this period
-              </span>
-              <span>
-                <strong className="numeric">
-                  {count(data.totals.repeat_members)}
-                </strong>{" "}
-                purchased more than once
-              </span>
-              <span>
-                <strong className="numeric">
-                  {count(data.totals.new_members)}
-                </strong>{" "}
-                new members
-              </span>
-              <span>
-                Average purchase{" "}
-                <strong className="numeric">
-                  {money(data.totals.average_purchase_minor)}
-                </strong>
-              </span>
-            </div>
-            <div className="grid gap-5 lg:grid-cols-2">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Member purchases</CardTitle>
-                  <CardDescription>
-                    Recorded spend and purchases during this period.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  {data.top_members.length ? (
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead>Member</TableHead>
-                          <TableHead className="text-right">
-                            Purchases
-                          </TableHead>
-                          <TableHead className="text-right">Spend</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {data.top_members.map((row) => (
-                          <TableRow key={row.id}>
-                            <TableCell className="font-medium">
-                              {row.name}
-                            </TableCell>
-                            <TableCell className="numeric text-right">
-                              {row.visits}
-                            </TableCell>
-                            <TableCell className="numeric text-right">
-                              {money(row.spend_minor)}
-                            </TableCell>
-                          </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
-                  ) : (
-                    <Empty
-                      title="No member purchases yet"
-                      text="Member activity will appear after a purchase."
-                    />
-                  )}
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle>Rewards people chose</CardTitle>
-                  <CardDescription>
-                    Completed redemptions during this period.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  {data.reward_redemptions.length ? (
-                    <ChartContainer
-                      config={{
-                        count: { label: "Redemptions", color: "#b48c48" },
-                      }}
-                      className="h-64 w-full"
-                    >
-                      <BarChart
-                        accessibilityLayer
-                        layout="vertical"
-                        data={data.reward_redemptions}
-                        margin={{ left: 0, right: 24 }}
-                      >
-                        <CartesianGrid horizontal={false} stroke="#dde5d8" />
-                        <XAxis
-                          type="number"
-                          allowDecimals={false}
-                          axisLine={false}
-                          tickLine={false}
-                        />
-                        <YAxis
-                          type="category"
-                          dataKey="name"
-                          width={130}
-                          axisLine={false}
-                          tickLine={false}
-                        />
-                        <ChartTooltip content={<ChartTooltipContent />} />
-                        <Bar
-                          dataKey="count"
-                          fill="#b48c48"
-                          radius={[0, 4, 4, 0]}
-                          maxBarSize={24}
-                        />
-                      </BarChart>
-                    </ChartContainer>
-                  ) : (
-                    <Empty
-                      title="No rewards redeemed yet"
-                      text="Completed redemptions will appear here."
-                    />
-                  )}
-                </CardContent>
-              </Card>
-            </div>
-            <p className="mt-6 text-xs text-muted-foreground">
-              Dates use {data.timezone}. Recorded spend covers the loyalty
-              ledger, not the café’s total sales.
-            </p>
-          </>
+          <Report
+            data={data}
+            busy={request.busy}
+            showNumbers={showNumbers}
+            toggleNumbers={() => setShowNumbers((value) => !value)}
+          />
         )}
       </LoadState>
+    </>
+  );
+}
+
+function Report({ data, busy, showNumbers, toggleNumbers }) {
+  const { totals, previous, series } = data;
+  const groups = groupSeries(series);
+  const step = groups.length < series.length ? "week" : "day";
+  const compare = (key) =>
+    previous[key]
+      ? {
+          change: Math.round(
+            ((totals[key] - previous[key]) / previous[key]) * 100,
+          ),
+          note: `vs previous ${data.days} days`,
+        }
+      : { note: "Nothing to compare with yet" };
+  const trend = (key) => groups.map((row) => row[key]);
+  return (
+    <>
+      <div className="report" aria-busy={busy}>
+        <div className="stat-row">
+          <StatTile
+            label="Recorded spend"
+            value={money(totals.spend_minor)}
+            {...compare("spend_minor")}
+            icon={Wallet}
+            color="spend"
+            trend={trend("spend_minor")}
+          />
+          <StatTile
+            label="Purchases"
+            value={count(totals.purchases)}
+            {...compare("purchases")}
+            icon={ReceiptText}
+            color="visits"
+            trend={trend("purchases")}
+          />
+          <StatTile
+            label="Rewards redeemed"
+            value={count(totals.redemptions)}
+            {...compare("redemptions")}
+            icon={Gift}
+            color="rewards"
+            trend={trend("redemptions")}
+          />
+          <StatTile
+            label="Points to be used"
+            value={count(data.outstanding_points)}
+            note="Current balance across all members"
+            icon={Coins}
+            color="points"
+          />
+        </div>
+
+        <div className="report-row" data-split="wide">
+          <ChartCard
+            title="Recorded spend"
+            description={`By ${step}, ${shortDate(data.start_date)} to ${shortDate(data.end_date)}`}
+          >
+            {totals.purchases ? (
+              <TrendChart
+                data={groups}
+                dataKey="spend_minor"
+                color="spend"
+                label="spent"
+                format={money}
+                axisFormat={axisMoney}
+              />
+            ) : (
+              <ChartEmpty
+                title="No purchases in this period"
+                text="Spend appears here after staff record a purchase at the counter."
+              />
+            )}
+          </ChartCard>
+          <ChartCard
+            title="Busiest days"
+            description="Average purchases on each day of the week"
+          >
+            {totals.purchases ? (
+              <WeekdayColumns
+                series={series}
+                dataKey="purchases"
+                color="visits"
+              />
+            ) : (
+              <ChartEmpty
+                title="No busy days yet"
+                text="Your busiest day stands out here after the first purchases."
+              />
+            )}
+          </ChartCard>
+        </div>
+
+        <div className="report-row" data-split="wide">
+          <ChartCard
+            title="Points in and out"
+            description={`By ${step}. Earned above the line, used below it.`}
+            legend={[
+              [`${count(totals.points_earned)} earned`, "points"],
+              [`${count(totals.points_redeemed)} used`, "rewards"],
+            ]}
+          >
+            {totals.points_earned || totals.points_redeemed ? (
+              <PointsFlow data={groups} />
+            ) : (
+              <ChartEmpty
+                title="No point activity yet"
+                text="Earned and used points will appear here."
+              />
+            )}
+          </ChartCard>
+          <ChartCard
+            title="Members coming back"
+            description={`${count(data.members)} members in total`}
+          >
+            <SplitBar
+              parts={[
+                {
+                  label: "Bought more than once",
+                  value: totals.repeat_members,
+                  color: "var(--data-members)",
+                },
+                {
+                  label: "Bought once",
+                  value: totals.active_members - totals.repeat_members,
+                  color:
+                    "color-mix(in oklab, var(--data-members) 48%, #fdfcf7)",
+                },
+                {
+                  label: "No purchase",
+                  value: Math.max(0, data.members - totals.active_members),
+                  color: "var(--data-rest)",
+                },
+              ]}
+            />
+            <div className="split-foot">
+              <span>
+                <strong>{count(totals.new_members)}</strong>
+                New members
+              </span>
+              <span>
+                <strong>{money(totals.average_purchase_minor)}</strong>
+                Average purchase
+              </span>
+            </div>
+          </ChartCard>
+        </div>
+
+        <div className="report-row" data-split="even">
+          <ChartCard
+            title="Top members"
+            description="Highest recorded spend in this period"
+          >
+            {data.top_members.length ? (
+              <RankedBars
+                color="spend"
+                rows={data.top_members.slice(0, 5).map((row) => ({
+                  id: row.id,
+                  name: row.name,
+                  value: row.spend_minor,
+                  display: money(row.spend_minor),
+                  note: `${count(row.visits)} ${row.visits === 1 ? "purchase" : "purchases"}`,
+                }))}
+              />
+            ) : (
+              <ChartEmpty
+                title="No member purchases yet"
+                text="Members appear here after a purchase."
+              />
+            )}
+          </ChartCard>
+          <ChartCard
+            title="Rewards people chose"
+            description="Completed redemptions in this period"
+          >
+            {data.reward_redemptions.length ? (
+              <RankedBars
+                color="rewards"
+                rows={data.reward_redemptions.map((row) => ({
+                  name: row.name,
+                  value: row.count,
+                }))}
+              />
+            ) : (
+              <ChartEmpty
+                title="No rewards redeemed yet"
+                text="Completed redemptions will appear here."
+              />
+            )}
+          </ChartCard>
+        </div>
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <p className="text-sm text-muted-foreground">
+          Dates use {data.timezone}. Recorded spend covers the loyalty ledger,
+          not the café’s total sales.
+        </p>
+        <Button
+          variant="outline"
+          aria-expanded={showNumbers}
+          onClick={toggleNumbers}
+        >
+          <Table2 />
+          {showNumbers ? "Hide the numbers" : "Show the numbers"}
+        </Button>
+      </div>
+      {showNumbers && (
+        <div
+          className="report-numbers"
+          tabIndex={0}
+          role="region"
+          aria-label={`Numbers by ${step}`}
+        >
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{step === "week" ? "Week" : "Day"}</th>
+                <th scope="col">Spend</th>
+                <th scope="col">Purchases</th>
+                <th scope="col">Points earned</th>
+                <th scope="col">Points used</th>
+                <th scope="col">Rewards</th>
+                <th scope="col">New members</th>
+              </tr>
+            </thead>
+            <tbody>
+              {groups.toReversed().map((row) => (
+                <tr key={row.date}>
+                  <th scope="row">{row.label}</th>
+                  <td>{money(row.spend_minor)}</td>
+                  <td>{count(row.purchases)}</td>
+                  <td>{count(row.points_earned)}</td>
+                  <td>{count(row.points_redeemed)}</td>
+                  <td>{count(row.redemptions)}</td>
+                  <td>{count(row.new_members)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </>
   );
 }

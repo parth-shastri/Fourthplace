@@ -4,13 +4,13 @@ import os
 from typing import Literal, Self
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_prefix="LOYALTY_", env_file=".env", extra="ignore"
+        env_prefix="LOYALTY_", env_file=".env", extra="ignore", hide_input_in_errors=True
     )
 
     database_url: str = "sqlite:///data/loyalty.sqlite3"
@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     allowed_origins: list[str] = []
     session_hours: int = Field(default=12, ge=1, le=72)
     demo_mode: bool = False
+    # The server creates this administrator when there are no staff accounts.
+    admin_username: str = Field(default="", max_length=80)
+    admin_password: SecretStr = Field(default=SecretStr(""), max_length=256)
 
     @model_validator(mode="after")
     def choose_database(self) -> Self:
@@ -44,6 +47,17 @@ class Settings(BaseSettings):
         temporary = self.database_url.startswith("sqlite:///data/")
         if os.environ.get("RENDER") and temporary and not self.demo_mode:
             raise ValueError("Set LOYALTY_DATABASE_URL to a durable database on Render")
+        return self
+
+    @model_validator(mode="after")
+    def check_first_administrator(self) -> Self:
+        password = self.admin_password.get_secret_value()
+        if bool(self.admin_username.strip()) != bool(password):
+            raise ValueError(
+                "Set LOYALTY_ADMIN_USERNAME and LOYALTY_ADMIN_PASSWORD together"
+            )
+        if password and len(password) < 12:
+            raise ValueError("LOYALTY_ADMIN_PASSWORD needs at least 12 characters")
         return self
 
     @field_validator("timezone")

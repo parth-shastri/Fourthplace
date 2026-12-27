@@ -9,6 +9,7 @@ from sqlalchemy import select
 from loyalty.main import create_app
 from loyalty.models import LoginAttempt, Staff, StaffSession
 from loyalty.security import hash_password
+from loyalty.seed import DEMO_MEMBERS
 from loyalty.settings import Settings
 
 from .conftest import PASSWORD, PROGRAM
@@ -148,7 +149,11 @@ def test_demo_has_a_separate_database_and_explicit_mode(tmp_path):
         result = client.post("/api/auth/demo")
         assert result.status_code == 200
         client.headers["X-CSRF-Token"] = result.json()["csrf_token"]
-        assert len(client.get("/api/members").json()) == 4
+        members = client.get("/api/members").json()
+        assert len(members) == len(DEMO_MEMBERS)
+        report = client.get("/api/analytics?days=90").json()
+        assert report["totals"]["purchases"] and report["previous"]["purchases"]
+        assert report["outstanding_points"] == sum(row["balance"] for row in members)
 
 
 def test_currency_cannot_change_after_initialization(client):
@@ -272,3 +277,38 @@ def test_render_refuses_a_temporary_loyalty_database(monkeypatch):
     monkeypatch.setenv("RENDER", "true")
     with pytest.raises(ValueError, match="durable database"):
         Settings(_env_file=None)
+
+
+def test_first_administrator_comes_from_the_settings_once(tmp_path):
+    def open_workspace(password):
+        return TestClient(
+            create_app(
+                Settings(
+                    _env_file=None,
+                    database_url=f"sqlite:///{tmp_path / 'first.sqlite3'}",
+                    allowed_hosts=["testserver"],
+                    admin_username="Owner",
+                    admin_password=password,
+                )
+            )
+        )
+
+    def login(client, password):
+        return client.post(
+            "/api/auth/login", json={"username": "owner", "password": password}
+        ).status_code
+
+    with open_workspace(PASSWORD) as client:
+        assert login(client, PASSWORD) == 200
+        assert client.post("/api/auth/demo").status_code == 404
+    with open_workspace("another long password") as client:
+        assert login(client, "another long password") == 401
+        assert login(client, PASSWORD) == 200
+
+
+@pytest.mark.parametrize("values", [("owner", "tooshort"), ("owner", ""), ("", PASSWORD)])
+def test_first_administrator_settings_are_checked(values):
+    username, password = values
+    with pytest.raises(ValueError) as error:
+        Settings(_env_file=None, admin_username=username, admin_password=password)
+    assert not password or password not in str(error.value)

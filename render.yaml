@@ -1,5 +1,13 @@
 # A separate preview backend. The live backend does not use this file.
-# It has sample data only, and each restart resets it.
+# The free database expires 30 days after creation. Use test members only.
+# Set the four "sync: false" values in the Render dashboard.
+databases:
+  - name: fourthplace-preview-db
+    plan: free
+    region: singapore
+    databaseName: fourthplace_preview
+    ipAllowList: []
+
 services:
   - type: web
     name: fourthplace-preview
@@ -21,9 +29,23 @@ services:
       - key: ENABLE_SCHEDULED_JOBS
         value: "false"
       - key: LOYALTY_DEMO_MODE
-        value: "true"
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fourthplace-preview-db
+          property: connectionString
       - key: LOYALTY_DATABASE_URL
-        value: sqlite:///data/demo.sqlite3
+        fromDatabase:
+          name: fourthplace-preview-db
+          property: connectionString
+      - key: LOYALTY_ADMIN_USERNAME
+        sync: false
+      - key: LOYALTY_ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
       - key: LOYALTY_COOKIE_SECURE
         value: "true"
       - key: LOYALTY_ALLOWED_HOSTS
