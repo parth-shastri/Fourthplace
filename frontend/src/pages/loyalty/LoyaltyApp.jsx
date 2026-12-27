@@ -937,7 +937,8 @@ function Counter({ demo, version, changed }) {
     [results, setResults] = useState(null);
   const scanner = useRef(null);
   useEffect(() => {
-    if (!member) scanner.current?.focus({ preventScroll: true });
+    // A load replaces the card field, so make it ready for the next tap.
+    if (!request.busy) scanner.current?.focus({ preventScroll: true });
   }, [request.busy]);
   useEffect(() => {
     if (member && window.matchMedia("(max-width: 900px)").matches)
@@ -950,6 +951,8 @@ function Counter({ demo, version, changed }) {
   }, [member?.id]);
   async function lookup(value) {
     if (!value.trim()) return;
+    // The reader types into this field, so empty it before the next card.
+    setIdentifier("");
     setPending(true);
     setMember(null);
     setError("");
@@ -1084,10 +1087,7 @@ function Counter({ demo, version, changed }) {
                         variant="link"
                         className="mt-3 px-0"
                         disabled={pending}
-                        onClick={() => {
-                          setIdentifier("DEMO1001");
-                          lookup("DEMO1001");
-                        }}
+                        onClick={() => lookup("DEMO1001")}
                       >
                         Try a sample card
                       </Button>
