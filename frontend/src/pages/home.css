@@ -143,10 +143,12 @@
 .home-favorites-heading {
   position: relative;
   z-index: 4;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
+}
+.home-favorites-menu.action {
+  position: absolute;
+  top: calc(5 * var(--u));
+  right: var(--gutter);
+  z-index: 4;
 }
 .home-favorites-lettering {
   --tilt: 1.2deg;
@@ -287,10 +289,9 @@
     --u: min(1cqw, 22px);
   }
   .page-main > .home-hero:first-child .stage {
-    --gutter: 20px;
     min-height: 0;
     padding-top: calc(27 * var(--u));
-    padding-bottom: calc(77 * var(--u));
+    padding-bottom: calc(69 * var(--u));
   }
   .home-hero .room-photo {
     object-position: 36% 50%;
@@ -324,17 +325,9 @@
   .home-hero .lede {
     margin-top: calc(6 * var(--u));
   }
+  /* The action sits in the space beside the fingertips. */
   .home-hero-actions {
-    gap: 12px;
-    padding-top: 22px;
-  }
-  .home-hero-actions .action[data-slot="button"] {
-    flex: 1 1 auto;
-    justify-content: center;
-    gap: 8px;
-    padding-inline: 10px;
-    font-size: 15px;
-    white-space: nowrap;
+    padding-top: calc(14 * var(--u));
   }
 
   .home-coffee .stage {
@@ -370,7 +363,7 @@
   }
 
   .home-favorites .stage {
-    padding: calc(12 * var(--u)) 14px calc(14 * var(--u));
+    padding: calc(12 * var(--u)) var(--gutter) calc(14 * var(--u));
   }
   .home-favorites-pine {
     left: -34cqw;
@@ -382,12 +375,14 @@
     top: 200cqw;
     width: 150cqw;
   }
-  .home-favorites-heading {
-    display: block;
-  }
   .home-favorites-lettering {
     width: calc(88 * var(--u));
-    margin-bottom: 26px;
+  }
+  /* The link follows the dishes on a phone. */
+  .home-favorites-menu.action {
+    position: relative;
+    inset: auto;
+    margin-top: 20px;
   }
   .home-favorites-grid {
     grid-template-columns: 1fr;
@@ -445,10 +440,7 @@
   .home-happening .stage {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
-    padding: calc(14 * var(--u)) 14px calc(12 * var(--u));
-  }
-  .home-happening h2 {
-    padding-inline: 6px;
+    padding: calc(14 * var(--u)) var(--gutter) calc(12 * var(--u));
   }
   .home-happening-wash {
     left: -20cqw;

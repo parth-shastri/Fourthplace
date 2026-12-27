@@ -63,11 +63,7 @@
   }
   .location-page .stage {
     display: block;
-    padding-inline: 14px;
     padding-bottom: calc(12 * var(--u));
-  }
-  .location-page :is(h1, .location-details) {
-    margin-inline: 6px;
   }
   .location-wash {
     left: -40cqw;

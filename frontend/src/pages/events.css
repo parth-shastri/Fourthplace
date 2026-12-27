@@ -181,10 +181,10 @@
     inset: auto;
     width: auto;
     height: calc(100 * var(--u));
-    margin: calc(-12 * var(--u)) -20px 0 calc(10 * var(--u));
+    margin: calc(-12 * var(--u)) calc(-1 * var(--gutter)) 0 calc(10 * var(--u));
   }
   .events-opening figcaption[class] {
-    right: 14px;
+    right: var(--gutter);
     bottom: 14px;
   }
   .events-opening-lettering {
@@ -197,10 +197,7 @@
   }
 
   .events-weekend .stage {
-    padding: calc(12 * var(--u)) 14px calc(12 * var(--u));
-  }
-  .events-weekend h2 {
-    padding-inline: 6px;
+    padding: calc(12 * var(--u)) var(--gutter) calc(12 * var(--u));
   }
   .events-weekend-gold {
     left: -30cqw;

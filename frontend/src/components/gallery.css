@@ -44,7 +44,7 @@
 .gallery-feature-open.action {
   position: absolute;
   top: max(24px, 3 * var(--u));
-  right: calc(4 * var(--u) + var(--bleed));
+  right: var(--gutter);
 }
 .gallery-text {
   position: absolute;
@@ -120,7 +120,7 @@
 @media (max-width: 860px) {
   .gallery > .stage:first-child {
     min-height: 0;
-    padding-top: calc(10 * var(--u));
+    padding-top: 0;
   }
   .gallery > .stage > h2.gallery-heading {
     position: absolute;
@@ -132,7 +132,7 @@
   .gallery-text {
     position: static;
     width: auto;
-    margin-bottom: 26px;
+    margin-block: 24px 20px;
     font-size: 17px;
   }
   .gallery-feature {
@@ -146,8 +146,14 @@
     display: flex;
     flex-direction: column;
   }
-  .gallery-text {
-    order: -1;
+  .gallery-feature::after {
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      #15362e00 12%,
+      #15362eb3 48%,
+      #15362ee6
+    );
   }
   .gallery-feature .gallery-heading {
     left: calc(4.4 * var(--u));
@@ -160,15 +166,16 @@
     width: calc(80 * var(--u));
     margin-top: calc(2 * var(--u));
   }
-  .gallery-feature-open.action {
-    top: 14px;
-    right: 14px;
+  .gallery .gallery-feature-open.action {
+    --glass: var(--glass-solid);
+    position: relative;
+    inset: auto;
   }
   .gallery-prints.stage {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px 14px;
-    margin-top: calc(-5 * var(--u));
-    padding: 0 14px calc(13 * var(--u));
+    margin-top: 32px;
+    padding: 0 var(--gutter) calc(13 * var(--u));
   }
   .gallery-prints figure:nth-child(n) {
     grid-column: auto;

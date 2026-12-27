@@ -334,7 +334,7 @@
 
 @media (max-width: 860px) {
   .site {
-    --gutter: 20px;
+    --gutter: 16px;
   }
   .lede {
     font-size: 17px;
@@ -352,8 +352,19 @@
       [data-variant="outline"],
       [data-variant="secondary"]
     ):where([data-size="default"], [data-size="lg"]) {
-    padding-inline: 20px;
+    justify-content: center;
     font-size: 16px;
+    text-align: center;
+    text-wrap: balance;
+  }
+  /* Page actions fit their label and start at the page edge. */
+  .page-main .action[data-slot="button"] {
+    width: fit-content;
+    max-width: 100%;
+  }
+  .page-main :is(.action, form *)[data-slot="button"][data-size="default"] {
+    min-height: 48px;
+    padding-inline: 18px;
   }
   .page-main > .room:first-child .stage {
     padding-top: 118px;

@@ -73,20 +73,20 @@ export default function GalleryMasonry() {
             <span className="display">The people.</span>
             <Lettering name="paint-place" stacked="paint-place-stacked" />
           </div>
-          <Button
-            data-tone="glass-forest"
-            className="action paint-glass gallery-feature-open"
-            aria-label={`View ${feature.title || "café photograph"}`}
-            onClick={(event) => open(event, feature)}
-          >
-            {feature.title || "View the photograph"}
-            <Maximize2 className="action-icon" aria-hidden="true" />
-          </Button>
         </div>
         <p className="lede gallery-text">
           A few moments from the café. Finished canvases, coffee breaks, and
           room to make a little mess.
         </p>
+        <Button
+          data-tone="glass-forest"
+          className="action paint-glass gallery-feature-open"
+          aria-label={`View ${feature.title || "café photograph"}`}
+          onClick={(event) => open(event, feature)}
+        >
+          {feature.title || "View the photograph"}
+          <Maximize2 className="action-icon" aria-hidden="true" />
+        </Button>
       </div>
       <div className="stage gallery-prints">
         {prints.map((image) => (

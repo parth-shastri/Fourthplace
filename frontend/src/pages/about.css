@@ -228,7 +228,7 @@
   }
   .story-opening-photo figcaption[class] {
     right: auto;
-    left: 14px;
+    left: var(--gutter);
     bottom: 16px;
   }
   .story-opening-text {

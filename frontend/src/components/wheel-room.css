@@ -48,10 +48,7 @@
     width: calc(84 * var(--u));
   }
   .wheel-room .stage {
-    padding: calc(12 * var(--u)) 14px calc(12 * var(--u));
-  }
-  .wheel-room h2 {
-    padding-inline: 6px;
+    padding: calc(12 * var(--u)) var(--gutter) calc(12 * var(--u));
   }
   .wheel-room-sage {
     left: -34cqw;

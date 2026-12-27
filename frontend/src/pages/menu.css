@@ -376,8 +376,8 @@
   .menu-opening-cold-coffee .cutout {
     right: calc(8 * var(--u));
     top: auto;
-    bottom: calc(48 * var(--u));
-    width: calc(18 * var(--u));
+    bottom: calc(42 * var(--u));
+    width: calc(16 * var(--u));
   }
   .menu-opening-burgers .cutout {
     left: calc(4 * var(--u));
@@ -393,7 +393,7 @@
     --tools-top: 82px;
   }
   .menu-book .stage {
-    padding: 14px 14px calc(14 * var(--u));
+    padding: 14px var(--gutter) calc(14 * var(--u));
   }
   .cafe-tools[class] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -422,10 +422,6 @@
   .cafe-diet > svg:first-child {
     display: none;
   }
-  .menu-status,
-  .menu-section {
-    padding-inline: 6px;
-  }
   .menu-section + .menu-section {
     margin-top: calc(17 * var(--u));
   }
@@ -446,7 +442,7 @@
   .menu-section figure {
     position: absolute;
     top: 0;
-    right: 6px;
+    right: 0;
     z-index: -1;
     width: calc(46 * var(--u));
     height: calc(46 * var(--u));

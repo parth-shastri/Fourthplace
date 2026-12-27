@@ -252,7 +252,7 @@ export default function Menu() {
                   showResults();
                 }}
                 type="search"
-                placeholder="Find a dish, drink, or ingredient"
+                placeholder="Dish, drink, or ingredient"
                 aria-label="Search the menu"
                 className="pl-11"
               />

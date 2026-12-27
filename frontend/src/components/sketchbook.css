@@ -105,10 +105,7 @@
 }
 @media (max-width: 860px) {
   .sketchbook .stage {
-    padding: calc(12 * var(--u)) 14px calc(10 * var(--u));
-  }
-  .sketchbook :is(h2, .sketchbook-text) {
-    margin-inline: 6px;
+    padding: calc(12 * var(--u)) var(--gutter) calc(10 * var(--u));
   }
   .sketchbook-cream {
     left: -30cqw;
@@ -137,5 +134,27 @@
   }
   .sketch-surface {
     height: calc(96 * var(--u));
+  }
+  /* Drawing tools stay above the page. Undo, clear and save go below it. */
+  .sketch-toolbar {
+    display: contents;
+  }
+  .sketch-tools {
+    justify-content: space-between;
+    gap: 4px 8px;
+  }
+  .sketch-colors {
+    order: 1;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .sketch-actions,
+  .sketch-notes {
+    order: 1;
+  }
+  .sketch-save.sketch-save[data-slot="button"] {
+    flex: 1;
+    min-height: 52px;
+    font-size: 16px;
   }
 }

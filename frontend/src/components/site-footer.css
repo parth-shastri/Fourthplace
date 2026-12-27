@@ -68,7 +68,8 @@
 }
 @media (max-width: 860px) {
   .site-footer {
-    min-height: 196cqw;
+    min-height: 0;
+    padding-bottom: 78cqw;
   }
   .site-footer-art {
     right: -34cqw;
@@ -82,12 +83,12 @@
     grid-column: 1 / -1;
   }
   .site-footer-copyright {
-    left: 14px;
+    left: var(--gutter);
     bottom: 18px;
     font-size: 13px;
   }
   .site-footer-brand[class] {
-    right: 14px;
+    right: var(--gutter);
     bottom: 64px;
     padding: 13px 17px;
   }

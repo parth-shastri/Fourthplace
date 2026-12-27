@@ -125,9 +125,6 @@ function Favorites() {
               className="home-favorites-lettering"
             />
           </h2>
-          <ActionLink to="/menu" tone="glass">
-            The full menu
-          </ActionLink>
         </div>
         <div className="home-favorites-grid">
           <div className="home-favorites-food">
@@ -165,6 +162,9 @@ function Favorites() {
             </Favorite>
           </div>
         </div>
+        <ActionLink to="/menu" tone="glass" className="home-favorites-menu">
+          The full menu
+        </ActionLink>
       </div>
     </section>
   );
