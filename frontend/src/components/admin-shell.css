@@ -1,0 +1,202 @@
+/* One navigation for the website studio and the loyalty workspace. */
+.studio {
+  --admin-sidebar: 248px;
+}
+.admin-panel[class] {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 26px 16px 18px;
+  overflow-y: auto;
+  color: #f5f3ec;
+  background: #15362e url("/assets/washes/pine.webp") -260px 105% / 900px auto
+    no-repeat;
+}
+.admin-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 35;
+  width: var(--admin-sidebar);
+}
+.admin-logo {
+  display: block;
+  width: fit-content;
+  border-radius: 6px;
+}
+.admin-logo img {
+  width: 148px;
+}
+.admin-sidebar .admin-logo {
+  margin: 0 0 4px 12px;
+}
+
+.admin-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #0b241d8c;
+}
+.admin-switch a {
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  border-radius: 9px;
+  color: #c9d6cb;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+.admin-switch a:hover {
+  color: #fff;
+}
+.admin-switch a[aria-current] {
+  color: #fff;
+  background: #ffffff24;
+  font-weight: 600;
+}
+
+.admin-nav {
+  display: grid;
+  gap: 4px;
+}
+.admin-nav a,
+.admin-account-links > * {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: #dfe7dc;
+  font-size: 15px;
+  text-align: left;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+.admin-panel :is(.admin-nav a, .admin-account-links > *):hover {
+  color: #fff;
+  background: #ffffff17;
+}
+.admin-panel .admin-nav a[aria-current="page"] {
+  color: #15362e;
+  background: #f9d290;
+  font-weight: 600;
+}
+.admin-panel :is(.admin-nav, .admin-account-links) svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.75;
+}
+
+.admin-account {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff2b;
+}
+.admin-account-name,
+.admin-account-role {
+  padding-inline: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.admin-account-name {
+  font-weight: 600;
+}
+.admin-account-role {
+  margin-top: 2px;
+  color: #c9d6cb;
+}
+.admin-account-links {
+  display: grid;
+  margin-top: 10px;
+}
+.admin-account-links > * {
+  min-height: 40px;
+}
+
+.admin-topbar {
+  display: none;
+}
+.studio-content {
+  margin-left: var(--admin-sidebar);
+  padding: 44px clamp(24px, 3vw, 48px) 64px;
+  outline: none;
+}
+.studio-content > * {
+  max-width: 1400px;
+  margin-inline: auto;
+}
+
+@media (max-width: 900px) {
+  .admin-sidebar[class] {
+    display: none;
+  }
+  .admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 68px;
+    padding: 0 12px 0 20px;
+    color: #f5f3ec;
+    background: #15362e url("/assets/washes/pine.webp") right -120px center /
+      620px auto no-repeat;
+  }
+  .admin-topbar .admin-logo img {
+    width: 116px;
+  }
+  .admin-menu-button[data-slot] {
+    width: 44px;
+    height: 44px;
+    color: #f5f3ec;
+  }
+  .admin-menu-button[data-slot]:hover {
+    color: #fff;
+    background: #ffffff1f;
+  }
+  .admin-menu-button[data-slot] svg {
+    width: 24px;
+    height: 24px;
+  }
+  .admin-sheet[class] {
+    width: min(84vw, 320px);
+    border: 0;
+  }
+  .admin-sheet-title {
+    padding-left: 12px;
+    color: #fff;
+    font-size: 22px;
+  }
+  .admin-sheet > [data-slot="sheet-close"],
+  .admin-sheet > button {
+    display: grid;
+    place-items: center;
+    top: 14px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    opacity: 1;
+  }
+  .admin-sheet > button svg {
+    width: 22px;
+    height: 22px;
+  }
+  .studio-content {
+    margin-left: 0;
+    padding: 28px 20px 56px;
+  }
+}
+.admin-panel,
+.admin-topbar {
+  --focus: #f9d290;
+}

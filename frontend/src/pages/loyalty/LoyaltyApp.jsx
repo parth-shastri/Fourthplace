@@ -1,7 +1,9 @@
 import { imageProps } from "@/lib/media";
+import AdminShell from "@/components/AdminShell";
+import PageLoading from "@/components/PageLoading";
 import TeamDoor from "@/components/TeamDoor";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Activity,
   ReceiptText,
@@ -13,8 +15,6 @@ import {
   Download,
   Gift,
   LayoutDashboard,
-  LogOut,
-  Menu,
   Plus,
   RefreshCw,
   Search,
@@ -63,7 +63,6 @@ import {
   SheetHeader,
   SheetTitle,
   SheetDescription,
-  SheetTrigger,
 } from "@/components/ui/sheet";
 import {
   Select,
@@ -93,14 +92,14 @@ import {
   staffDate,
 } from "@/lib/loyalty-api";
 
-const navItems = [
-  ["overview", "Overview", LayoutDashboard, true],
-  ["counter", "Counter", CreditCard],
-  ["members", "Members", Users],
-  ["rewards", "Rewards", Gift],
-  ["activity", "Activity", Activity],
-  ["settings", "Earning rules", Settings, true],
-  ["staff", "Staff accounts", ShieldCheck, true],
+const PAGES = [
+  { id: "overview", label: "Overview", icon: LayoutDashboard, adminOnly: true },
+  { id: "counter", label: "Counter", icon: CreditCard },
+  { id: "members", label: "Members", icon: Users },
+  { id: "rewards", label: "Rewards", icon: Gift },
+  { id: "activity", label: "Activity", icon: Activity },
+  { id: "settings", label: "Earning rules", icon: Settings, adminOnly: true },
+  { id: "staff", label: "Staff accounts", icon: ShieldCheck, adminOnly: true },
 ];
 function useLoad(loader, deps = []) {
   const [data, setData] = useState(null),
@@ -243,7 +242,6 @@ export default function LoyaltyApp() {
     [boot, setBoot] = useState(null),
     [loading, setLoading] = useState(true),
     [error, setError] = useState(""),
-    [mobile, setMobile] = useState(false),
     [version, setVersion] = useState(0);
   const location = useLocation(),
     navigate = useNavigate();
@@ -297,12 +295,7 @@ export default function LoyaltyApp() {
       toast.error(e.message);
     }
   }
-  if (loading)
-    return (
-      <div className="page-width py-24" role="status">
-        Loading the staff workspace…
-      </div>
-    );
+  if (loading) return <PageLoading label="Opening the counter…" />;
   if (error)
     return (
       <div className="page-width py-24">
@@ -316,136 +309,53 @@ export default function LoyaltyApp() {
       </div>
     );
   if (!session) return <StaffLogin boot={boot} onLogin={acceptSession} />;
-  const allowed = navItems.filter(
-    ([, , , adminOnly]) => !adminOnly || session.staff.is_admin,
+  const allowed = PAGES.filter(
+    ({ adminOnly }) => !adminOnly || session.staff.is_admin,
   );
-  const activePage = allowed.some(([id]) => id === page) ? page : "counter";
-  const navigation = (
-    <nav
-      className="studio-nav flex flex-col gap-1"
-      aria-label="Loyalty navigation"
-    >
-      {allowed.map(([id, title, Icon]) => (
-        <NavLink key={id} to={`/staff/${id}`} onClick={() => setMobile(false)}>
-          <Icon />
-          {title}
-        </NavLink>
-      ))}
-    </nav>
-  );
+  const activePage = allowed.some(({ id }) => id === page) ? page : "counter";
   return (
-    <div className="studio">
-      <a href="#staff-content" className="skip-link">
-        Skip to content
-      </a>
-      <aside className="studio-sidebar p-5">
-        <Link to="/" aria-label="Fourth Place website">
-          <img
-            src="/assets/fourthplace-logo-night.svg"
-            alt="Fourth Place"
-            className="mb-8 mt-3 w-44"
-          />
-        </Link>
-        {navigation}
-        <div className="studio-account mt-auto border-t pt-5">
-          <p className="text-sm font-medium">{session.staff.name}</p>
-          <p className="mt-1 text-sm opacity-80">
-            {session.staff.is_admin ? "Administrator" : "Counter staff"}
-          </p>
-          <Button
-            variant="ghost"
-            className="mt-3 w-full justify-start"
-            onClick={logout}
-          >
-            <LogOut />
-            Sign out
-          </Button>
+    <AdminShell
+      base="/staff"
+      items={allowed}
+      active={activePage}
+      account={{
+        name: session.staff.name,
+        role: session.staff.is_admin
+          ? "Loyalty administrator"
+          : "Counter staff",
+      }}
+      canSwitch={session.staff.is_admin}
+      onSignOut={logout}
+    >
+      {boot.demo_mode && (
+        <div
+          role="note"
+          className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-[#d2c49e] bg-[#f6efdb] px-4 py-3 text-sm"
+        >
+          <Badge variant="outline">Demo workspace</Badge>
+          <span>
+            Sample members, balances, and earning rules. No real customer data.
+          </span>
         </div>
-      </aside>
-      <div className="studio-main">
-        <header className="studio-topbar">
-          <div className="flex items-center gap-3">
-            <Sheet open={mobile} onOpenChange={setMobile}>
-              <SheetTrigger asChild>
-                <Button
-                  className="studio-mobile-nav"
-                  size="icon"
-                  variant="ghost"
-                  aria-label="Open staff navigation"
-                >
-                  <Menu />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left">
-                <SheetHeader>
-                  <SheetTitle>Fourth Place staff</SheetTitle>
-                  <SheetDescription>
-                    Counter and loyalty administration.
-                  </SheetDescription>
-                </SheetHeader>
-                <div className="p-5">
-                  {navigation}
-                  <Button className="mt-6" variant="outline" onClick={logout}>
-                    <LogOut />
-                    Sign out
-                  </Button>
-                </div>
-              </SheetContent>
-            </Sheet>
-            <span className="text-sm">
-              Fourth Place{" "}
-              <span className="ml-2 text-muted-foreground">/ Loyalty</span>
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/">Website</Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="hidden sm:inline-flex"
-            >
-              <Link to="/admin">Website admin</Link>
-            </Button>
-          </div>
-        </header>
-        <main id="staff-content" className="studio-content">
-          {boot.demo_mode && (
-            <div
-              role="note"
-              className="mb-6 flex flex-wrap items-center gap-3 rounded-lg border border-[#d2c49e] bg-[#f6efdb] px-4 py-3 text-sm"
-            >
-              <Badge variant="outline">Demo workspace</Badge>
-              <span>
-                Sample members, balances, and earning rules. No real customer
-                data.
-              </span>
-            </div>
-          )}
-          <div key={activePage}>
-            {activePage === "overview" && <Overview />}
-            {activePage === "counter" && (
-              <Counter
-                demo={boot.demo_mode}
-                version={version}
-                changed={() => setVersion((v) => v + 1)}
-              />
-            )}
-            {activePage === "members" && (
-              <Members changed={() => setVersion((v) => v + 1)} />
-            )}
-            {activePage === "rewards" && (
-              <Rewards admin={session.staff.is_admin} />
-            )}
-            {activePage === "activity" && <ActivityPage />}
-            {activePage === "settings" && <Program />}
-            {activePage === "staff" && <StaffAccounts me={session.staff.id} />}
-          </div>
-        </main>
+      )}
+      <div key={activePage}>
+        {activePage === "overview" && <Overview />}
+        {activePage === "counter" && (
+          <Counter
+            demo={boot.demo_mode}
+            version={version}
+            changed={() => setVersion((v) => v + 1)}
+          />
+        )}
+        {activePage === "members" && (
+          <Members changed={() => setVersion((v) => v + 1)} />
+        )}
+        {activePage === "rewards" && <Rewards admin={session.staff.is_admin} />}
+        {activePage === "activity" && <ActivityPage />}
+        {activePage === "settings" && <Program />}
+        {activePage === "staff" && <StaffAccounts me={session.staff.id} />}
       </div>
-    </div>
+    </AdminShell>
   );
 }
 
@@ -592,7 +502,7 @@ function Overview() {
         description="A clear view of recorded purchases, member activity, and rewards."
       >
         <Tabs value={days} onValueChange={setDays}>
-          <TabsList aria-label="Report period" className="report-period">
+          <TabsList aria-label="Report period">
             {["7", "30", "90"].map((value) => (
               <TabsTrigger key={value} value={value}>
                 {value} days

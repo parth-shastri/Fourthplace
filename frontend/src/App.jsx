@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Layout from "./components/Layout.jsx";
+import PageLoading from "./components/PageLoading.jsx";
+import { closeWelcome } from "./lib/welcome";
 import Home from "./pages/Home.jsx";
 const Menu = lazy(() => import("./pages/Menu.jsx"));
 const About = lazy(() => import("./pages/About.jsx"));
@@ -19,6 +21,13 @@ function RequireAdmin({ children }) {
   const { admin } = useAuth();
   return admin ? children : <Navigate to="/admin/login" replace />;
 }
+/** Suspense runs this effect only after the first page has loaded. */
+function PageReady() {
+  useEffect(() => {
+    closeWelcome();
+  }, []);
+  return null;
+}
 export default function App() {
   const location = useLocation();
   useEffect(() => {
@@ -34,13 +43,8 @@ export default function App() {
     }
   }, [location.pathname, location.hash, location.key]);
   return (
-    <Suspense
-      fallback={
-        <div className="page-width py-20" role="status">
-          Loading the page…
-        </div>
-      }
-    >
+    <Suspense fallback={<PageLoading />}>
+      <PageReady />
       <Routes>
         <Route path="/staff/*" element={<LoyaltyApp />} />
         <Route

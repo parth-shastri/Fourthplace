@@ -293,10 +293,10 @@
   width: 19px;
   height: 19px;
 }
-.room:is([data-tone="moss"], [data-tone="forest"]) :focus-visible,
-.site-header :focus-visible,
-.mobile-navigation :focus-visible {
-  outline-color: #f9d290;
+.room:is([data-tone="moss"], [data-tone="forest"]),
+.site-header,
+.mobile-navigation {
+  --focus: #f9d290;
 }
 @media (prefers-reduced-motion: no-preference) {
   .action .action-icon {

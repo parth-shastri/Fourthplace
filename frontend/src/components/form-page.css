@@ -47,6 +47,7 @@
   margin-top: 16px;
 }
 .form-page-panel[class] {
+  --focus: #2c6853;
   --glass: linear-gradient(135deg, #ffffffc7, #ffffff94 50%, #ffffffb3);
   z-index: 4;
   padding: clamp(24px, calc(2.6 * var(--u)), 44px);

@@ -94,9 +94,10 @@ button:disabled {
   background: #b7d6bf;
   color: #15362e;
 }
+/* One highlight for keyboard focus. Dark surfaces set --focus to honey. */
 :focus-visible {
-  outline: 3px solid #a37a32;
-  outline-offset: 4px;
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 input,
 textarea {
@@ -166,11 +167,20 @@ a {
   }
 }
 [data-slot="button"] {
+  border-radius: var(--control-radius);
   box-shadow: none;
   transition-property: background-color, color, border-color, transform;
   transition-duration: 180ms;
 }
 [data-slot="button"][data-size="default"]:not([data-variant="link"]) {
-  min-height: 42px;
+  min-height: var(--control-height);
   padding-inline: 20px;
+}
+[data-slot="button"][data-variant="outline"] {
+  border-color: var(--control-border);
+  background-color: var(--card);
+}
+[data-slot="button"][data-variant="outline"]:hover {
+  border-color: var(--control-border-strong);
+  background-color: #fff;
 }

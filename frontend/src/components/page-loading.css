@@ -1,0 +1,30 @@
+/* It waits a moment, so a fast page never shows it. */
+.page-loading {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  min-height: 100svh;
+  color: #3f5a4e;
+  background: #f5f3ec;
+  font-size: 15px;
+  animation: page-loading-in 300ms ease 250ms both;
+}
+.page-loading-mark {
+  width: 76px;
+  aspect-ratio: 250 / 220;
+  background: linear-gradient(100deg, #15362e 40%, #b98a35 50%, #15362e 60%)
+    100% 0 / 300% 100%;
+  mask: url("/assets/fourthplace-mark.svg") center / 100% 100%;
+  animation: page-loading-shine 1.6s ease-in-out infinite;
+}
+@keyframes page-loading-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes page-loading-shine {
+  to {
+    background-position: 0 0;
+  }
+}

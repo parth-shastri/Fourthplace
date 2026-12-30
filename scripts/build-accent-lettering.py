@@ -38,6 +38,7 @@ RECIPES = {
     "not-here": ["IS NOT HERE."],
     "studio": ["STUDIO"],
     "the-counter": ["THE COUNTER."],
+    "opening": ["OPENING THE GALLERY"],
 }
 
 

@@ -1,27 +1,91 @@
+/*
+ * Fields and buttons share one height, radius, border, and highlight. The
+ * highlight for everything that is not a field is in index.css.
+ */
+:root {
+  --control-height: 42px;
+  --control-radius: 10px;
+  --control-border: #15362e33;
+  --control-border-strong: #15362e73;
+  --focus: #2c6853;
+}
+
 :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"]) {
-  border: 1px solid #15362e33;
-  border-radius: 9px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--control-radius);
   background-color: var(--card);
   color: var(--foreground);
   box-shadow: none;
   outline: none;
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-:is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"]):hover:not(:disabled) {
-  border-color: #15362e80;
+:is([data-slot="input"], [data-slot="native-select"], [data-slot="select-trigger"]):not([data-size="sm"]) {
+  min-height: var(--control-height);
 }
 
-:is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"]):focus-visible {
-  border-color: var(--primary);
-  outline: 2px solid var(--primary);
-  outline-offset: -2px;
-  box-shadow: none;
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"]):hover:not(:disabled, :focus-visible) {
+  border-color: var(--control-border-strong);
+}
+
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"]):is(:focus-visible, [data-state="open"]) {
+  border-color: #2c6853;
+  outline: none;
+  box-shadow: 0 0 0 3px #2c685333;
 }
 
 :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"])[aria-invalid="true"] {
   border-color: var(--color-destructive);
-  outline-color: var(--color-destructive);
+}
+
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"])[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 3px #ab35312e;
+}
+
+[data-slot="checkbox"][data-state="unchecked"] {
+  border-color: var(--control-border-strong);
+  background-color: #fff;
+}
+
+[data-slot="select-content"] {
+  border-radius: var(--control-radius);
+}
+
+/* The open list already fills the current item, so it needs no outline. */
+[data-slot="select-item"] {
+  border-radius: 7px;
+}
+
+[data-slot="select-item"]:focus-visible {
+  outline: none;
+}
+
+[data-slot="tabs-list"][data-variant="default"] {
+  height: auto;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: #15362e12;
+}
+
+[data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-trigger"] {
+  min-height: 36px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 8px;
+  color: #3f5a4e;
+}
+
+[data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-trigger"][data-state="active"] {
+  color: var(--foreground);
+  background-color: #fff;
+  font-weight: 600;
+}
+
+/* Windows high contrast mode removes shadows, so it keeps a real outline. */
+@media (forced-colors: active) {
+  :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"]):focus-visible {
+    outline: 2px solid Highlight;
+  }
 }
 
 #main-content :is([data-slot="input"], [data-slot="select-trigger"], [data-slot="native-select"]) {
@@ -30,10 +94,4 @@
 
 #main-content :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"]) {
   font-size: 16px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="native-select"]) {
-    transition: none;
-  }
 }

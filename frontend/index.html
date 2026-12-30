@@ -4,11 +4,140 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/assets/fourthplace-mark.svg" />
     <meta name="theme-color" content="#15362e" />
-    <meta name="description" content="Fourth Place Art Cafe in Satara. Explore the menu, make something in the sketchbook, and find your next table." />
+    <meta
+      name="description"
+      content="Fourth Place Art Cafe in Satara. Explore the menu, make something in the sketchbook, and find your next table."
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fourth Place | Art, food, music</title>
+    <style>
+      /* The opening screen. It shows before the scripts load, once per tab. */
+      #welcome {
+        display: none;
+      }
+      [data-welcome] #welcome {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        overflow: hidden;
+        background: #15362e;
+      }
+      [data-welcome] body {
+        overflow: hidden;
+      }
+      .welcome-paint {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: max(108vw, 940px);
+        aspect-ratio: 1200 / 880;
+        background: url("/assets/washes/leaf.webp") center / 100% 100%;
+        opacity: 0.85;
+        translate: -50% -50%;
+        animation: welcome-bloom 1.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .welcome-mark,
+      .welcome-words {
+        position: relative;
+        -webkit-mask: linear-gradient(100deg, #000 42%, #0000 58%) 0 0 / 260%
+          100%;
+        mask: linear-gradient(100deg, #000 42%, #0000 58%) 0 0 / 260% 100%;
+        animation: welcome-stroke 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
+      }
+      .welcome-mark {
+        width: clamp(128px, 15vw, 190px);
+      }
+      .welcome-mark::before {
+        content: "";
+        display: block;
+        aspect-ratio: 250 / 220;
+        background: linear-gradient(
+          112deg,
+          #b98a35,
+          #f9d290 32%,
+          #fff0cd 46%,
+          #d9a94f 64%,
+          #f9d290
+        );
+        -webkit-mask: url("/assets/fourthplace-mark.svg") center / 100% 100%;
+        mask: url("/assets/fourthplace-mark.svg") center / 100% 100%;
+      }
+      .welcome-words {
+        width: clamp(250px, 29vw, 380px);
+        margin-top: 30px;
+        rotate: -2deg;
+        animation-delay: 0.65s;
+      }
+      .welcome-words::before {
+        content: "";
+        display: block;
+        aspect-ratio: 1076 / 120;
+        background: #f5f3ec;
+        -webkit-mask: url("/assets/lettering/opening.svg") center / 100% 100%;
+        mask: url("/assets/lettering/opening.svg") center / 100% 100%;
+      }
+      [data-welcome="leaving"] #welcome {
+        pointer-events: none;
+        -webkit-mask: linear-gradient(to top, #0000 38%, #000 62%) 0 0 / 100%
+          300%;
+        mask: linear-gradient(to top, #0000 38%, #000 62%) 0 0 / 100% 300%;
+        animation: welcome-lift 0.75s cubic-bezier(0.65, 0, 0.35, 1) both;
+      }
+      [data-welcome="leaving"] :is(.welcome-mark, .welcome-words) {
+        opacity: 0;
+        transition: opacity 0.22s ease;
+      }
+      @keyframes welcome-bloom {
+        from {
+          opacity: 0;
+          scale: 0.45;
+          rotate: -14deg;
+        }
+      }
+      @keyframes welcome-stroke {
+        from {
+          -webkit-mask-position: 100% 0;
+          mask-position: 100% 0;
+        }
+      }
+      @keyframes welcome-lift {
+        from {
+          -webkit-mask-position: 0 0;
+          mask-position: 0 0;
+        }
+        to {
+          -webkit-mask-position: 0 100%;
+          mask-position: 0 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #welcome,
+        #welcome * {
+          animation: none !important;
+        }
+      }
+    </style>
+    <script>
+      try {
+        if (
+          !/^\/(admin|staff)(\/|$)/.test(location.pathname) &&
+          !sessionStorage.getItem("fp_welcomed")
+        )
+          document.documentElement.dataset.welcome = "open";
+      } catch {
+        // Without session storage, the page opens directly.
+      }
+    </script>
   </head>
   <body>
+    <div id="welcome" role="status" aria-label="Opening Fourth Place">
+      <div class="welcome-paint"></div>
+      <div class="welcome-mark"></div>
+      <div class="welcome-words"></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

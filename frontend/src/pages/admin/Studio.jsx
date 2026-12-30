@@ -1,6 +1,16 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import { BookOpen, Gift, Star, Users } from "lucide-react";
+import { Navigate, useLocation } from "react-router-dom";
+import {
+  BookOpen,
+  Coffee,
+  Gift,
+  Images,
+  LayoutDashboard,
+  Mail,
+  Star,
+  Users,
+} from "lucide-react";
+import AdminShell from "@/components/AdminShell";
 import {
   ChartCard,
   ChartEmpty,
@@ -14,7 +24,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { NativeSelect } from "@/components/ui/native-select";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -42,7 +51,6 @@ import {
 } from "@/components/ActionConfirmation";
 import { useAuth } from "../../auth.jsx";
 
-const TABS = ["Overview", "Guests", "Guestbook", "Offers", "Menu", "Gallery"];
 function authOpts() {
   return { auth: true, role: "admin" };
 }
@@ -58,56 +66,74 @@ async function uploadImage(file) {
   return result.url;
 }
 
+const PAGES = [
+  {
+    id: "overview",
+    label: "Overview",
+    icon: LayoutDashboard,
+    description: "Guests, feedback, and wheel results from the website.",
+    Page: Overview,
+  },
+  {
+    id: "guests",
+    label: "Guests",
+    icon: Users,
+    description: "People who registered on the website.",
+    Page: Guests,
+  },
+  {
+    id: "guestbook",
+    label: "Guestbook",
+    icon: BookOpen,
+    description: "Ratings and notes that guests left.",
+    Page: Guestbook,
+  },
+  {
+    id: "offers",
+    label: "Offers",
+    icon: Mail,
+    description: "Write an offer and email it to registered guests.",
+    Page: Offers,
+  },
+  {
+    id: "menu",
+    label: "Menu",
+    icon: Coffee,
+    description: "Items, prices, and what guests can order today.",
+    Page: MenuAdmin,
+  },
+  {
+    id: "gallery",
+    label: "Gallery",
+    icon: Images,
+    description: "Photos in the website gallery.",
+    Page: GalleryAdmin,
+  },
+];
+
 export default function AdminStudio() {
   const { admin, logoutAdmin } = useAuth();
-  const [tab, setTab] = useState("Overview");
+  const { pathname } = useLocation();
+  const current = PAGES.find(({ id }) => id === pathname.split("/")[2]);
+  if (!current) return <Navigate to="/admin/overview" replace />;
+  const { id, label, description, Page } = current;
   return (
-    <div className="studio legacy-studio">
-      <header className="studio-header">
-        <div className="page-width flex min-h-20 flex-wrap items-center justify-between gap-4 py-4">
-          <Link to="/">
-            <img
-              src="/assets/fourthplace-logo-night.svg"
-              alt="Fourth Place"
-              className="w-40"
-            />
-          </Link>
-          <div className="flex items-center gap-3">
-            <Button asChild variant="outline">
-              <Link to="/staff">NFC loyalty</Link>
-            </Button>
-            <Button variant="ghost" onClick={logoutAdmin}>
-              Sign out
-            </Button>
-          </div>
-        </div>
-      </header>
-      <div className="page-width py-9">
-        <div className="mb-7">
-          <h1 className="text-4xl">Website studio</h1>
-          <p className="mt-3 text-muted-foreground">
-            Menu, gallery, guest feedback, and offers. Signed in as{" "}
-            {admin?.email}.
-          </p>
-        </div>
-        <Tabs value={tab} onValueChange={setTab}>
-          <TabsList className="mb-8 flex h-auto w-full justify-start overflow-x-auto p-1">
-            {TABS.map((t) => (
-              <TabsTrigger key={t} value={t} className="min-h-10 px-5">
-                {t}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          {tab === "Overview" && <Overview />}
-          {tab === "Guests" && <Guests />}
-          {tab === "Guestbook" && <Guestbook />}
-          {tab === "Offers" && <Offers />}
-          {tab === "Menu" && <MenuAdmin />}
-          {tab === "Gallery" && <GalleryAdmin />}
-        </Tabs>
+    <AdminShell
+      base="/admin"
+      items={PAGES}
+      active={id}
+      account={{ name: admin.email, role: "Website administrator" }}
+      onSignOut={logoutAdmin}
+    >
+      <div key={id} className="legacy-studio">
+        <header className="mb-8">
+          <h1>{label}</h1>
+          <p className="mt-3 text-muted-foreground">{description}</p>
+        </header>
+        <Page />
       </div>
       <ActionConfirmation />
-    </div>
+    </AdminShell>
   );
 }
 
@@ -267,8 +293,9 @@ function Guests() {
   return (
     <div>
       <Input
+        aria-label="Search name or phone"
         placeholder="Search name or phone"
-        className="w-full max-w-md bg-transparent border-b border-cream/20 py-3 outline-none"
+        className="max-w-md"
         value={q}
         onChange={(e) => setQ(e.target.value)}
       />
@@ -525,32 +552,33 @@ function Offers() {
     <div className="grid lg:grid-cols-2 gap-10">
       {err && <p className="text-terracotta lg:col-span-2">{err}</p>}
       <form onSubmit={create} className="space-y-4">
-        <h2 className="font-display italic text-3xl">Compose an offer</h2>
+        <h2>Compose an offer</h2>
         <Input
           required
+          aria-label="Title"
           placeholder="Title"
-          className="w-full bg-transparent border-b border-cream/20 py-2 outline-none"
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
         />
         <Input
           required
+          aria-label="Discount line"
           placeholder="Discount line"
-          className="w-full bg-transparent border-b border-cream/20 py-2 outline-none"
           value={form.discount}
           onChange={(e) => setForm({ ...form, discount: e.target.value })}
         />
         <Textarea
+          aria-label="Description for the email"
           placeholder="Description for the email"
-          className="w-full bg-transparent border border-cream/20 rounded-xl p-3 min-h-[100px] outline-none"
+          className="min-h-[110px]"
           value={form.description}
           onChange={(e) => setForm({ ...form, description: e.target.value })}
         />
         <label className="block text-sm opacity-80">
           Schedule (optional)
           <Input
+            className="mt-2"
             type="datetime-local"
-            className="w-full bg-transparent border-b border-cream/20 py-2 outline-none"
             value={form.scheduled_at}
             onChange={(e) => setForm({ ...form, scheduled_at: e.target.value })}
           />
@@ -695,8 +723,7 @@ function MenuAdmin() {
     <>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl">The menu</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {rows.filter((row) => row.is_available).length} available items.
             Prices are in rupees.
           </p>
@@ -1086,18 +1113,20 @@ function GalleryAdmin() {
           />
         </label>
         <Input
+          aria-label="Title"
           placeholder="Title"
-          className="bg-transparent border-b border-cream/20 py-2 outline-none"
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
         />
         <Input
+          aria-label="Caption"
           placeholder="Caption"
-          className="bg-transparent border-b border-cream/20 py-2 outline-none"
           value={form.caption}
           onChange={(e) => setForm({ ...form, caption: e.target.value })}
         />
-        <Button type="submit">Add to gallery</Button>
+        <Button type="submit" className="justify-self-start">
+          Add to gallery
+        </Button>
       </form>
       <div className="grid sm:grid-cols-3 gap-4 mt-8">
         {rows.map((img) => (
