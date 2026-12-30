@@ -1,4 +1,6 @@
 export const site = {
+  // The public address. Loyalty cards store it, so keep it permanent.
+  url: "https://www.fourthplace.cafe",
   instagram:
     import.meta.env.VITE_INSTAGRAM_URL ||
     "https://www.instagram.com/fourthplace__/",

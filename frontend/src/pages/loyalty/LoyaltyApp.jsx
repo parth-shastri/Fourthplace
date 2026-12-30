@@ -1,4 +1,6 @@
 import { imageProps } from "@/lib/media";
+import CardLinkDialog from "@/components/CardLinkDialog";
+import { canWriteCards } from "@/lib/card-link";
 import AdminShell from "@/components/AdminShell";
 import PageLoading from "@/components/PageLoading";
 import TeamDoor from "@/components/TeamDoor";
@@ -1055,24 +1057,33 @@ function Counter({ demo, version, changed }) {
 
 function EnrollDialog({ identifier, close, saved }) {
   const [pending, setPending] = useState(false),
-    [error, setError] = useState("");
+    [error, setError] = useState(""),
+    [created, setCreated] = useState(null);
   async function submit(event) {
     event.preventDefault();
     setPending(true);
     setError("");
     try {
-      await saved(
-        await api("/members", {
-          method: "POST",
-          body: Object.fromEntries(new FormData(event.currentTarget)),
-        }),
-      );
+      const member = await api("/members", {
+        method: "POST",
+        body: Object.fromEntries(new FormData(event.currentTarget)),
+      });
+      if (canWriteCards()) setCreated(member);
+      else await saved(member);
     } catch (e) {
       setError(e.message);
     } finally {
       setPending(false);
     }
   }
+  if (created)
+    return (
+      <CardLinkDialog
+        registered
+        name={created.name}
+        close={() => saved(created)}
+      />
+    );
   return (
     <Dialog open onOpenChange={(open) => !open && !pending && close()}>
       <DialogContent>
@@ -1139,7 +1150,8 @@ function EnrollDialog({ identifier, close, saved }) {
 }
 
 function MemberProfile({ member, program, rewards, refresh }) {
-  const [action, setAction] = useState(null);
+  const [action, setAction] = useState(null),
+    [linking, setLinking] = useState(false);
   const history = useLoad(
     () => api(`/members/${member.id}/activity?limit=10`),
     [member.id, member.balance],
@@ -1237,19 +1249,33 @@ function MemberProfile({ member, program, rewards, refresh }) {
                 {activeCard?.identifier || "No active card"}
               </span>
             </p>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setAction({ type: "replace" })}
-            >
-              Replace card
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              {activeCard && canWriteCards() && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setLinking(true)}
+                >
+                  Add website link
+                </Button>
+              )}
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setAction({ type: "replace" })}
+              >
+                Replace card
+              </Button>
+            </div>
           </div>
           {member.notes && (
             <p className="mt-3 text-sm text-muted-foreground">{member.notes}</p>
           )}
         </CardContent>
       </Card>
+      {linking && (
+        <CardLinkDialog name={member.name} close={() => setLinking(false)} />
+      )}
       {action && (
         <MemberAction
           member={member}

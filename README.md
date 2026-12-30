@@ -50,6 +50,8 @@ The analytics workspace shows recorded spend, purchases, earned points, redeemed
 
 The website studio and loyalty workspace use separate accounts. Website stamp cards and NFC point balances remain separate. This release does not merge identities or balances.
 
+A loyalty card can also store the public website link. Staff write the link after they register a member, or from the profile of the member. The option shows only in Chrome on an Android phone with NFC. It does not change the card ID. The link is `site.url` in `frontend/src/lib/site.js`.
+
 ## Isolated demo
 
 Use separate files for the website preview and loyalty demo. Disable scheduled messages during a local preview.
