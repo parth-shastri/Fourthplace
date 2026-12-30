@@ -120,6 +120,8 @@ The server creates the first administrator when there are no staff accounts. Lat
 
 `render.yaml` describes a separate preview backend. It uses real staff accounts and a free PostgreSQL database. Render expires that database 30 days after creation. Do not enter real customers there.
 
+The free preview server stops after 15 minutes without visitors. The first request then fails while the server starts. `frontend/src/lib/server.js` waits for the server, and then sends a read again. It sends a change only once, so a purchase cannot repeat.
+
 ## Checks
 
 ```sh
@@ -131,6 +133,7 @@ cd backend
 
 ```sh
 cd frontend
+node --test src/lib/*.test.js
 npm run build
 npm audit
 ```

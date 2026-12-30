@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,11 +7,16 @@ import TeamDoor from "@/components/TeamDoor";
 import { CutOut } from "@/components/Paint";
 import { api } from "@/api";
 import { useAuth } from "@/auth";
+import { wakeServer } from "@/lib/server";
 export default function AdminLogin() {
   const { loginAdmin, admin } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState(""),
     [pending, setPending] = useState(false);
+  // Start the server while the person types.
+  useEffect(() => {
+    wakeServer().catch(() => {});
+  }, []);
   async function submit(event) {
     event.preventDefault();
     setPending(true);

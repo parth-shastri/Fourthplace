@@ -1,3 +1,5 @@
+import { ASLEEP_MESSAGE, isAsleep, serverFetch } from "./server.js";
+
 let csrf = "";
 let workspaceCurrency = "INR";
 let workspaceTimezone = "Asia/Kolkata";
@@ -11,7 +13,7 @@ export function setLoyaltyCsrf(value) {
 export async function loyaltyApi(path, { method = "GET", body } = {}) {
   let response;
   try {
-    response = await fetch(`/loyalty-api/api${path}`, {
+    response = await serverFetch(`/loyalty-api/api${path}`, {
       method,
       credentials: "same-origin",
       headers: {
@@ -33,7 +35,11 @@ export async function loyaltyApi(path, { method = "GET", body } = {}) {
     const message = Array.isArray(data.detail)
       ? data.detail.map((item) => item.msg).join(". ")
       : data.detail;
-    const error = new Error(message || "The request failed. Please try again.");
+    const error = new Error(
+      isAsleep(response)
+        ? ASLEEP_MESSAGE
+        : message || "The request failed. Please try again.",
+    );
     error.status = response.status;
     if (
       response.status === 401 &&

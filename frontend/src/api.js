@@ -1,3 +1,5 @@
+import { ASLEEP_MESSAGE, isAsleep, serverFetch } from "./lib/server.js";
+
 const BASE = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
 
 function token(role) {
@@ -12,11 +14,12 @@ export async function api(path, { method = "GET", body, role = "admin", auth = f
     if (t) headers.Authorization = `Bearer ${t}`;
   }
   const route = path.replace(/^\/api(?=\/|$)/, "");
-  const res = await fetch(`${BASE}${route}`, {
+  const res = await serverFetch(`${BASE}${route}`, {
     method,
     headers,
     body: body ? (isForm ? body : JSON.stringify(body)) : undefined,
   });
+  if (isAsleep(res)) throw new Error(ASLEEP_MESSAGE);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const detail = data.detail;
