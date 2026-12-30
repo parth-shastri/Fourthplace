@@ -130,7 +130,7 @@ class StaffOutput(Schema):
 
 class StaffCreate(Schema):
     model_config = ConfigDict(str_strip_whitespace=False, extra="forbid")
-    username: str = Field(min_length=1, max_length=80, pattern=r"^[A-Za-z0-9._-]+$")
+    username: str = Field(min_length=1, max_length=80, pattern=r"^[A-Za-z0-9._@+-]+$")
     name: str = Field(min_length=1, max_length=100)
     password: str = Field(min_length=12, max_length=256)
     is_admin: bool = False

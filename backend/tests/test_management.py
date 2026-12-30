@@ -1,6 +1,7 @@
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
+import pytest
 from fastapi.testclient import TestClient
 
 from loyalty.models import Transaction
@@ -32,6 +33,32 @@ def test_analytics_uses_ledger_amounts(client, member, reward):
     assert sum(row["spend_minor"] for row in data["series"]) == 25050
     assert data["top_members"][0]["id"] == member["id"]
     assert data["reward_redemptions"][0]["count"] == 1
+
+
+def test_staff_can_use_an_email_as_the_username(client):
+    account = {
+        "username": "Sample.Person+cafe@Example.com",
+        "name": "Sample Person",
+        "password": PASSWORD,
+    }
+    result = client.post("/api/staff", json=account)
+    assert result.status_code == 201
+    assert result.json()["username"] == "sample.person+cafe@example.com"
+    assert client.post("/api/staff", json=account).status_code == 409
+    login = client.post(
+        "/api/auth/login",
+        json={"username": account["username"], "password": PASSWORD},
+    )
+    assert login.status_code == 200
+
+
+@pytest.mark.parametrize("username", ["two words", "name/other", "<name>", ""])
+def test_staff_username_rejects_other_characters(client, username):
+    result = client.post(
+        "/api/staff",
+        json={"username": username, "name": "Sample", "password": PASSWORD},
+    )
+    assert result.status_code == 422
 
 
 def test_staff_cannot_read_reports_or_manage_accounts(workspace, client):

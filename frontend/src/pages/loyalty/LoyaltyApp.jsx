@@ -422,8 +422,10 @@ function StaffLogin({ boot, onLogin }) {
               <Field
                 id="username"
                 name="username"
-                label="Username"
+                label="Username or email"
                 autoComplete="username"
+                autoCapitalize="none"
+                spellCheck={false}
                 required
                 maxLength={80}
               />
@@ -2176,7 +2178,7 @@ function StaffEditor({ staff, me, close, saved }) {
           <DialogDescription>
             {staff.id
               ? "Changes to access permissions end this person’s active sessions."
-              : "Use a unique username and a password of at least 12 characters."}
+              : "Use a unique username or email, and a password of at least 12 characters."}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-5">
@@ -2193,10 +2195,13 @@ function StaffEditor({ staff, me, close, saved }) {
               <Field
                 id="staff-username"
                 name="username"
-                label="Username"
+                label="Username or email"
                 autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
                 maxLength={80}
-                pattern="[A-Za-z0-9._\-]+"
+                pattern="[A-Za-z0-9._@+\-]+"
+                title="Use letters, numbers, and . _ @ + - only, with no spaces."
                 required
               />
               <Field
