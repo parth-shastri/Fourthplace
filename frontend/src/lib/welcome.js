@@ -1,4 +1,4 @@
-const SHOW_FOR = 1900;
+const SHOW_FOR = 2000;
 const WAIT_FOR_PHOTOS = 3500;
 const LEAVE_FOR = 750;
 
@@ -21,7 +21,7 @@ export async function closeWelcome() {
   closing = true;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   await Promise.all([
-    wait(still ? 0 : Math.max(0, SHOW_FOR - performance.now())),
+    window.welcomeStarted.then(() => wait(still ? 0 : SHOW_FOR)),
     Promise.race([firstPhotos(), wait(WAIT_FOR_PHOTOS)]),
   ]);
   try {

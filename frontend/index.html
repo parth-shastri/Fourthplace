@@ -86,6 +86,9 @@
         mask: linear-gradient(to top, #0000 38%, #000 62%) 0 0 / 100% 300%;
         animation: welcome-lift 0.75s cubic-bezier(0.65, 0, 0.35, 1) both;
       }
+      [data-welcome="waiting"] #welcome * {
+        animation-play-state: paused;
+      }
       [data-welcome="leaving"] :is(.welcome-mark, .welcome-words) {
         opacity: 0;
         transition: opacity 0.22s ease;
@@ -125,8 +128,26 @@
         if (
           !/^\/(admin|staff)(\/|$)/.test(location.pathname) &&
           !sessionStorage.getItem("fp_welcomed")
-        )
-          document.documentElement.dataset.welcome = "open";
+        ) {
+          const root = document.documentElement;
+          root.dataset.welcome = "waiting";
+          // Hold the animation until its artwork arrives, for 2.5 seconds at most.
+          const artwork = [
+            "washes/leaf.webp",
+            "fourthplace-mark.svg",
+            "lettering/opening.svg",
+          ].map((file) => {
+            const image = new Image();
+            image.src = "/assets/" + file;
+            return image.decode().catch(() => {});
+          });
+          window.welcomeStarted = Promise.race([
+            Promise.all(artwork),
+            new Promise((resolve) => setTimeout(resolve, 2500)),
+          ]).then(() => {
+            root.dataset.welcome = "open";
+          });
+        }
       } catch {
         // Without session storage, the page opens directly.
       }
