@@ -2,6 +2,7 @@ import { imageProps } from "@/lib/media";
 import CardLinkDialog from "@/components/CardLinkDialog";
 import { canWriteCards } from "@/lib/card-link";
 import AdminShell from "@/components/AdminShell";
+import MemberCover from "@/components/MemberCover";
 import PageLoading from "@/components/PageLoading";
 import TeamDoor from "@/components/TeamDoor";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -1159,11 +1160,14 @@ function MemberProfile({ member, program, rewards, refresh }) {
   const activeCard = member.cards.find((card) => card.active);
   return (
     <>
-      <Card>
-        <CardHeader className="border-b border-border">
-          <div className="flex flex-wrap items-start justify-between gap-5">
-            <div>
-              <CardTitle className="text-2xl">{member.name}</CardTitle>
+      <Card className="pt-0">
+        <MemberCover member={member} />
+        <CardHeader className="border-b border-border pt-5">
+          <div className="flex items-start justify-between gap-5">
+            <div className="min-w-0">
+              <CardTitle className="text-2xl wrap-anywhere">
+                {member.name}
+              </CardTitle>
               <CardDescription className="mt-2">{member.phone}</CardDescription>
             </div>
             <div className="text-right">
@@ -1184,14 +1188,14 @@ function MemberProfile({ member, program, rewards, refresh }) {
             </span>
           </div>
         </CardHeader>
-        <CardContent className="pt-6">
+        <CardContent>
           <Tabs defaultValue="purchase">
             <TabsList className="mb-6 w-full">
               <TabsTrigger value="purchase" className="flex-1">
-                Record purchase
+                Purchase
               </TabsTrigger>
               <TabsTrigger value="rewards" className="flex-1">
-                Redeem reward
+                Rewards
               </TabsTrigger>
               <TabsTrigger value="history" className="flex-1">
                 History

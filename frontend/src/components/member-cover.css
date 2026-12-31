@@ -1,0 +1,83 @@
+.member-cover {
+  position: relative;
+  --cover: #15362e;
+  --line: #f9d290;
+}
+.member-cover[data-tone="moss"] {
+  --cover: #2c6853;
+  --line: #f5f3ec;
+}
+.member-cover[data-tone="honey"] {
+  --cover: #f9d290;
+  --line: #15362e;
+}
+.member-cover[data-tone="sage"] {
+  --cover: #bdd0c3;
+  --line: #15362e;
+}
+.member-cover-art {
+  position: relative;
+  height: 128px;
+  overflow: hidden;
+  /* The card border takes one pixel from the corner. */
+  border-radius: 11px 11px 0 0;
+  background: var(--cover);
+}
+.member-cover-art > * {
+  position: absolute;
+  max-width: none;
+}
+.member-cover-art img {
+  height: auto;
+}
+.member-cover-art svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.member-cover-art path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.4;
+}
+.member-cover-art path[data-strong] {
+  stroke-width: 2;
+  opacity: 0.75;
+}
+.member-avatar {
+  position: absolute;
+  bottom: -28px;
+  left: 24px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  color: #15362e;
+  background: #f9d290;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--card);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.member-avatar[data-tone="sage"] {
+  background: #bdd0c3;
+}
+.member-avatar[data-tone="cream"] {
+  background: #edf0e9;
+}
+.member-avatar[data-tone="forest"] {
+  color: #f9d290;
+  background: #15362e;
+}
+.member-avatar[data-tone="moss"] {
+  color: #f5f3ec;
+  background: #2c6853;
+}
+@media (max-width: 640px) {
+  .member-cover-art {
+    height: 104px;
+  }
+}
