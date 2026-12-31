@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 import pytest
 from sqlalchemy import func, select
@@ -192,7 +193,7 @@ def test_concurrent_purchase_retry_credits_once(client, member, workspace):
     def attempt():
         with app.state.sessions() as db:
             staff = db.scalar(select(Staff).where(Staff.username == "admin"))
-            return record_purchase(db, member["id"], staff, data).id
+            return record_purchase(db, member["id"], staff, data, ZoneInfo("Asia/Kolkata")).id
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(lambda _: attempt(), range(2)))

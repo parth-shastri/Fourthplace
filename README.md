@@ -46,6 +46,31 @@ An administrator must set the earning rule and add rewards before staff record p
 
 A card tap opens a member profile. It does not add points or record a purchase. Staff enter a purchase amount and a unique receipt number. Redemptions deduct points and write a ledger entry together. Retries reuse an operation ID.
 
+### Extra earning rules
+
+An administrator adds extra rules in **Earning rules**. Each rule has its own values and an active switch. A new workspace has no extra rules.
+
+| Rule | Effect |
+| --- | --- |
+| Welcome bonus | Gives points when a member joins |
+| Visit milestone | Gives points on every nth qualifying purchase |
+| Minimum spend or daily cap | Stops points for small purchases or extra purchases on one day |
+| Quiet hours | Multiplies points on set days and times |
+| Birthday bonus | Multiplies points near the birthday of the member |
+| Referral | Gives points to both members after the first qualifying purchase of the new member |
+| Tier | Multiplies points after enough purchases or spend in a period |
+| Item bonus | Gives points for each item that staff enter |
+
+The limits apply first. If two or more multipliers match, the member gets the highest one. Bonuses add together. Each bonus has its own ledger entry.
+
+### Coupons
+
+An administrator adds coupons in **Rewards**. A coupon gives an amount off, a percentage off, a free item, or bonus points. It can have a minimum bill, dates, and use limits.
+
+A coupon is for everyone or for chosen members. An administrator gives a coupon to a chosen member from the profile of the member. Staff enter the code with the full bill. The member earns points on the amount left to pay.
+
+These coupons are separate from the birthday, spin, and offer coupons on the website.
+
 The analytics workspace shows recorded spend, purchases, earned points, redeemed points, and member activity. Recorded spend covers qualifying purchases in the loyalty ledger. It does not represent all café sales.
 
 The website studio and loyalty workspace use separate accounts. Website stamp cards and NFC point balances remain separate. This release does not merge identities or balances.
@@ -138,6 +163,6 @@ npm run build
 npm audit
 ```
 
-The tests cover authorization, sessions, CSRF, idempotency, duplicate receipts, concurrent redemption, card replacement, analytics, and menu imports.
+The tests cover authorization, sessions, CSRF, idempotency, duplicate receipts, concurrent redemption, card replacement, earning rules, coupons, analytics, and menu imports.
 
 See [the website analysis](docs/website-analysis.md) for the implementation decisions.

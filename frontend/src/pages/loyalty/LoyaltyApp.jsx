@@ -75,6 +75,7 @@ import {
   SelectItem,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   Table,
   TableHeader,
@@ -176,8 +177,9 @@ function Empty({ title, text }) {
   );
 }
 function Field({ id, label, children, ...props }) {
+  // A grid ignores the hidden native select, so every field has the same height.
   return (
-    <div className="space-y-2">
+    <div className="grid content-start gap-2">
       <Label htmlFor={id}>{label}</Label>
       {children || <Input id={id} {...props} />}
     </div>
@@ -345,13 +347,17 @@ export default function LoyaltyApp() {
         {activePage === "overview" && <Overview />}
         {activePage === "counter" && (
           <Counter
+            admin={session.staff.is_admin}
             demo={boot.demo_mode}
             version={version}
             changed={() => setVersion((v) => v + 1)}
           />
         )}
         {activePage === "members" && (
-          <Members changed={() => setVersion((v) => v + 1)} />
+          <Members
+            admin={session.staff.is_admin}
+            changed={() => setVersion((v) => v + 1)}
+          />
         )}
         {activePage === "rewards" && <Rewards admin={session.staff.is_admin} />}
         {activePage === "activity" && <ActivityPage />}
@@ -775,7 +781,7 @@ function Report({ data, busy, showNumbers, toggleNumbers }) {
   );
 }
 
-function Counter({ demo, version, changed }) {
+function Counter({ admin, demo, version, changed }) {
   const request = useLoad(
     () => Promise.all([api("/program"), api("/rewards"), api("/dashboard")]),
     [version],
@@ -1013,6 +1019,7 @@ function Counter({ demo, version, changed }) {
               {member ? (
                 <div id="active-member-profile" className="min-w-0 scroll-mt-6">
                   <MemberProfile
+                    admin={admin}
                     member={member}
                     program={request.data[0]}
                     rewards={request.data[1]}
@@ -1056,18 +1063,75 @@ function Counter({ demo, version, changed }) {
   );
 }
 
+const MONTHS = Array.from({ length: 12 }, (_, index) =>
+  new Intl.DateTimeFormat("en-IN", { month: "long", timeZone: "UTC" }).format(
+    new Date(Date.UTC(2000, index, 1)),
+  ),
+);
+function toBirthday(day, month) {
+  if (!day && !month) return null;
+  if (!day || !month)
+    throw new Error("Choose both the day and the month of the birthday.");
+  return `${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+}
+function birthdayLabel(birthday) {
+  const [month, day] = birthday.split("-").map(Number);
+  return `${day} ${MONTHS[month - 1]}`;
+}
+function BirthdayFields({ birthday }) {
+  const [month, day] = birthday ? birthday.split("-").map(Number) : [];
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      <Field id="birth-day" label="Birthday (optional)">
+        <Select name="birth_day" defaultValue={day && String(day)}>
+          <SelectTrigger id="birth-day" className="w-full">
+            <SelectValue placeholder="Day" />
+          </SelectTrigger>
+          <SelectContent>
+            {Array.from({ length: 31 }, (_, index) => (
+              <SelectItem key={index} value={String(index + 1)}>
+                {index + 1}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Field>
+      <Field id="birth-month" label="Month">
+        <Select name="birth_month" defaultValue={month && String(month)}>
+          <SelectTrigger id="birth-month" className="w-full">
+            <SelectValue placeholder="Month" />
+          </SelectTrigger>
+          <SelectContent>
+            {MONTHS.map((name, index) => (
+              <SelectItem key={name} value={String(index + 1)}>
+                {name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Field>
+    </div>
+  );
+}
+
 function EnrollDialog({ identifier, close, saved }) {
   const [pending, setPending] = useState(false),
     [error, setError] = useState(""),
     [created, setCreated] = useState(null);
   async function submit(event) {
     event.preventDefault();
+    const { birth_day, birth_month, referrer_phone, ...details } =
+      Object.fromEntries(new FormData(event.currentTarget));
     setPending(true);
     setError("");
     try {
       const member = await api("/members", {
         method: "POST",
-        body: Object.fromEntries(new FormData(event.currentTarget)),
+        body: {
+          ...details,
+          birthday: toBirthday(birth_day, birth_month),
+          referrer_phone: referrer_phone.trim() || null,
+        },
       });
       if (canWriteCards()) setCreated(member);
       else await saved(member);
@@ -1087,7 +1151,7 @@ function EnrollDialog({ identifier, close, saved }) {
     );
   return (
     <Dialog open onOpenChange={(open) => !open && !pending && close()}>
-      <DialogContent>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Register a member</DialogTitle>
           <DialogDescription>
@@ -1123,6 +1187,16 @@ function EnrollDialog({ identifier, close, saved }) {
             pattern="[A-Za-z0-9]+"
             autoComplete="off"
           />
+          <BirthdayFields />
+          <Field
+            id="member-referrer"
+            name="referrer_phone"
+            label="Referred by, phone number (optional)"
+            type="tel"
+            placeholder="+91 98765 43210"
+            maxLength={24}
+            autoComplete="off"
+          />
           <Field id="member-notes" label="Notes (optional)">
             <Textarea id="member-notes" name="notes" maxLength={1000} />
           </Field>
@@ -1150,9 +1224,15 @@ function EnrollDialog({ identifier, close, saved }) {
   );
 }
 
-function MemberProfile({ member, program, rewards, refresh }) {
+function MemberProfile({ admin, member, program, rewards, refresh }) {
   const [action, setAction] = useState(null),
-    [linking, setLinking] = useState(false);
+    [linking, setLinking] = useState(false),
+    [tab, setTab] = useState("purchase"),
+    [coupon, setCoupon] = useState("");
+  useEffect(() => {
+    setTab("purchase");
+    setCoupon("");
+  }, [member.id]);
   const history = useLoad(
     () => api(`/members/${member.id}/activity?limit=10`),
     [member.id, member.balance],
@@ -1186,10 +1266,13 @@ function MemberProfile({ member, program, rewards, refresh }) {
             <span>
               {money(member.total_spent_minor, program.currency)} recorded spend
             </span>
+            {member.birthday && (
+              <span>Birthday {birthdayLabel(member.birthday)}</span>
+            )}
           </div>
         </CardHeader>
         <CardContent>
-          <Tabs defaultValue="purchase">
+          <Tabs value={tab} onValueChange={setTab}>
             <TabsList className="mb-6 w-full">
               <TabsTrigger value="purchase" className="flex-1">
                 Purchase
@@ -1202,10 +1285,46 @@ function MemberProfile({ member, program, rewards, refresh }) {
               </TabsTrigger>
             </TabsList>
             <TabsContent value="purchase">
-              <PurchaseForm member={member} program={program} saved={refresh} />
+              <PurchaseForm
+                member={member}
+                program={program}
+                coupon={coupon}
+                setCoupon={setCoupon}
+                saved={refresh}
+              />
             </TabsContent>
             <TabsContent value="rewards">
               <div className="space-y-3">
+                {member.coupons.map((row) => (
+                  <div
+                    key={row.code}
+                    className="flex items-center justify-between gap-4 rounded-lg border border-border p-4"
+                  >
+                    <div>
+                      <p className="font-medium">{row.name}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {[
+                          `Coupon ${row.code}`,
+                          row.min_spend_minor &&
+                            `bills from ${money(row.min_spend_minor)}`,
+                          row.ends_on && `until ${dayLabel(row.ends_on)}`,
+                        ]
+                          .filter(Boolean)
+                          .join(", ")}
+                      </p>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        setCoupon(row.code);
+                        setTab("purchase");
+                      }}
+                    >
+                      Use
+                    </Button>
+                  </div>
+                ))}
                 {rewards.filter((row) => row.active).length ? (
                   rewards
                     .filter((row) => row.active)
@@ -1238,6 +1357,16 @@ function MemberProfile({ member, program, rewards, refresh }) {
                     text="An administrator can add rewards in the Rewards section."
                   />
                 )}
+                {admin && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setAction({ type: "coupon" })}
+                  >
+                    <Plus />
+                    Give a coupon
+                  </Button>
+                )}
               </div>
             </TabsContent>
             <TabsContent value="history">
@@ -1266,6 +1395,13 @@ function MemberProfile({ member, program, rewards, refresh }) {
               <Button
                 variant="outline"
                 size="sm"
+                onClick={() => setAction({ type: "birthday" })}
+              >
+                {member.birthday ? "Change birthday" : "Add birthday"}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={() => setAction({ type: "replace" })}
               >
                 Replace card
@@ -1280,7 +1416,27 @@ function MemberProfile({ member, program, rewards, refresh }) {
       {linking && (
         <CardLinkDialog name={member.name} close={() => setLinking(false)} />
       )}
-      {action && (
+      {action?.type === "birthday" && (
+        <BirthdayDialog
+          member={member}
+          close={() => setAction(null)}
+          saved={async () => {
+            await refresh();
+            setAction(null);
+          }}
+        />
+      )}
+      {action?.type === "coupon" && (
+        <GiveCouponDialog
+          member={member}
+          close={() => setAction(null)}
+          saved={async () => {
+            await refresh();
+            setAction(null);
+          }}
+        />
+      )}
+      {["replace", "redeem"].includes(action?.type) && (
         <MemberAction
           member={member}
           action={action}
@@ -1295,46 +1451,97 @@ function MemberProfile({ member, program, rewards, refresh }) {
   );
 }
 
-function PurchaseForm({ member, program, saved }) {
+function PurchaseForm({ member, program, coupon, setCoupon, saved }) {
   const [amount, setAmount] = useState(""),
     [receipt, setReceipt] = useState(""),
+    [items, setItems] = useState({}),
+    [quote, setQuote] = useState(null),
     [pending, setPending] = useState(false),
     [error, setError] = useState("");
-  const operation = useRef(crypto.randomUUID());
+  const rules = useLoad(() => api("/rules"));
+  const itemRules = (rules.data || []).filter(
+    (rule) => rule.active && rule.config.kind === "item",
+  );
+  const operation = useRef({ key: "", id: "" });
   useEffect(() => {
     setAmount("");
     setReceipt("");
+    setItems({});
     setError("");
-    operation.current = crypto.randomUUID();
+    operation.current = { key: "", id: "" };
   }, [member.id]);
-  const minor = toMinor(amount);
-  const points =
-    minor && program.configured
-      ? program.earn_mode === "visit"
-        ? program.points_per_step
-        : Math.floor(minor / program.spend_step_minor) * program.points_per_step
-      : 0;
+  const code = coupon.trim().toUpperCase();
+  // A free item coupon also works when there is nothing else on the bill.
+  const minor =
+    code && /^0+(\.0{1,2})?$/.test(amount.trim()) ? 0 : toMinor(amount);
+  const bill = JSON.stringify({
+    amount_minor: minor,
+    coupon_code: code || null,
+    items: Object.fromEntries(
+      Object.entries(items)
+        .map(([id, quantity]) => [id, Number(quantity)])
+        .filter(([, quantity]) => quantity > 0),
+    ),
+  });
+  // The server owns every rule, so the preview asks it.
+  useEffect(() => {
+    setQuote(null);
+    if (minor === null || !program.configured) return;
+    let current = true;
+    const timer = setTimeout(async () => {
+      try {
+        const result = await api(`/members/${member.id}/quote`, {
+          method: "POST",
+          body: JSON.parse(bill),
+        });
+        if (current) {
+          setQuote(result);
+          setError("");
+        }
+      } catch (e) {
+        if (current) setError(e.message);
+      }
+    }, 300);
+    return () => {
+      current = false;
+      clearTimeout(timer);
+    };
+  }, [bill, member.id, member.visits, program.configured]);
   async function submit(event) {
     event.preventDefault();
-    if (!minor) {
+    if (minor === null) {
       setError(
         "Enter an amount greater than zero with no more than two decimal places.",
       );
       return;
     }
+    // A retry of the same purchase keeps its ID. A changed purchase gets a new one.
+    const key = `${member.id} ${bill} ${receipt.trim().toUpperCase()}`;
+    if (operation.current.key !== key)
+      operation.current = { key, id: crypto.randomUUID() };
     setPending(true);
     setError("");
     try {
       const result = await api(`/members/${member.id}/purchases`, {
         method: "POST",
-        body: { operation_id: operation.current, amount_minor: minor, receipt },
+        body: {
+          ...JSON.parse(bill),
+          operation_id: operation.current.id,
+          receipt,
+        },
       });
       toast.success(
-        `Purchase recorded. ${result.points} ${program.point_label} earned.`,
+        `Purchase recorded. ${count(result.total_points)} ${program.point_label} earned.${
+          code
+            ? ` ${money(result.amount_minor, program.currency)} to pay.`
+            : ""
+        }`,
       );
-      operation.current = crypto.randomUUID();
+      operation.current = { key: "", id: "" };
       setAmount("");
       setReceipt("");
+      setItems({});
+      setCoupon("");
       await saved();
     } catch (e) {
       setError(e.message);
@@ -1342,6 +1549,7 @@ function PurchaseForm({ member, program, saved }) {
       setPending(false);
     }
   }
+  const disabled = !program.configured || pending;
   return (
     <form onSubmit={submit} className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -1353,7 +1561,7 @@ function PurchaseForm({ member, program, saved }) {
           onChange={(e) => setAmount(e.target.value)}
           placeholder="0.00"
           required
-          disabled={!program.configured || pending}
+          disabled={disabled}
         />
         <Field
           id="purchase-receipt"
@@ -1362,31 +1570,223 @@ function PurchaseForm({ member, program, saved }) {
           onChange={(e) => setReceipt(e.target.value)}
           maxLength={80}
           required
-          disabled={!program.configured || pending}
+          disabled={disabled}
         />
+        <Field
+          id="purchase-coupon"
+          label="Coupon code (optional)"
+          value={coupon}
+          onChange={(e) => setCoupon(e.target.value.toUpperCase())}
+          maxLength={32}
+          pattern="[A-Za-z0-9]{3,32}"
+          autoComplete="off"
+          spellCheck={false}
+          disabled={disabled}
+        />
+        {itemRules.map((rule) => (
+          <Field
+            key={rule.id}
+            id={`item-${rule.id}`}
+            label={`${rule.name}, quantity (+${count(rule.config.points)} each)`}
+            type="number"
+            min={0}
+            max={50}
+            step={1}
+            placeholder="0"
+            value={items[rule.id] ?? ""}
+            onChange={(e) =>
+              setItems((value) => ({ ...value, [rule.id]: e.target.value }))
+            }
+            disabled={disabled}
+          />
+        ))}
       </div>
-      <div className="flex items-center justify-between rounded-lg bg-[#edf3e9] p-4">
-        <span className="text-sm">Points for this purchase</span>
-        <strong className="numeric text-xl">+{points}</strong>
+      <div className="space-y-2 rounded-lg bg-[#edf3e9] p-4">
+        <div className="flex items-center justify-between">
+          <span className="text-sm">Points for this purchase</span>
+          <strong className="numeric text-xl">
+            +{count(quote?.total_points ?? 0)}
+          </strong>
+        </div>
+        {quote?.bonuses.length > 0 && (
+          <>
+            {quote.points > 0 && (
+              <QuoteLine label="Purchase" value={`+${count(quote.points)}`} />
+            )}
+            {quote.bonuses.map((bonus) => (
+              <QuoteLine
+                key={bonus.description}
+                label={bonus.description}
+                value={`+${count(bonus.points)}`}
+              />
+            ))}
+          </>
+        )}
+        {quote && !quote.qualifying && !quote.coupon_name && (
+          <p className="text-sm text-muted-foreground">
+            This purchase is outside the earning limits. It is still recorded.
+          </p>
+        )}
+        {quote?.coupon_name && (
+          <>
+            <QuoteLine
+              label={quote.coupon_name}
+              value={
+                quote.discount_minor
+                  ? `-${money(quote.discount_minor, program.currency)}`
+                  : "Applied"
+              }
+            />
+            <div className="flex items-center justify-between border-t border-border pt-2">
+              <span className="text-sm">Left to pay</span>
+              <strong className="numeric">
+                {money(quote.pay_minor, program.currency)}
+              </strong>
+            </div>
+          </>
+        )}
       </div>
       <p className="text-xs text-muted-foreground">
-        Use the receipt total for a qualifying purchase. Each receipt can only
-        be recorded once.
+        Use the receipt total before any coupon. Each receipt can only be
+        recorded once.
       </p>
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
-      <Button
-        type="submit"
-        className="w-full"
-        disabled={pending || !program.configured}
-      >
+      <Button type="submit" className="w-full" disabled={disabled}>
         {pending ? "Recording purchase…" : "Record purchase"}
         <Check />
       </Button>
     </form>
+  );
+}
+function QuoteLine({ label, value }) {
+  return (
+    <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground">
+      <span>{label}</span>
+      <span className="numeric">{value}</span>
+    </div>
+  );
+}
+
+/* A dialog with one form. `submit` receives the form and saves it. */
+function FormDialog({ title, description, action, submit, close, children }) {
+  const [pending, setPending] = useState(false),
+    [error, setError] = useState("");
+  async function save(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setPending(true);
+    setError("");
+    try {
+      await submit(new FormData(form));
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setPending(false);
+    }
+  }
+  return (
+    <Dialog open onOpenChange={(value) => !value && !pending && close()}>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
+        <form onSubmit={save} className="space-y-4">
+          {children}
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={pending}
+              onClick={close}
+            >
+              Cancel
+            </Button>
+            <Button type="submit" disabled={pending || !action}>
+              {pending ? "Saving…" : action || "Save"}
+            </Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+function BirthdayDialog({ member, close, saved }) {
+  return (
+    <FormDialog
+      title={member.birthday ? "Change the birthday" : "Add a birthday"}
+      description={`Only the day and month are stored for ${member.name}.`}
+      action="Save birthday"
+      close={close}
+      submit={async (form) => {
+        await api(`/members/${member.id}/birthday`, {
+          method: "PUT",
+          body: {
+            birthday: toBirthday(form.get("birth_day"), form.get("birth_month")),
+          },
+        });
+        toast.success("Birthday saved.");
+        await saved();
+      }}
+    >
+      <BirthdayFields birthday={member.birthday} />
+    </FormDialog>
+  );
+}
+function GiveCouponDialog({ member, close, saved }) {
+  const request = useLoad(() => api("/coupons"));
+  const held = new Set(member.coupons.map((row) => row.code));
+  const available = (request.data || []).filter(
+    (row) => row.active && row.audience === "selected" && !held.has(row.code),
+  );
+  return (
+    <FormDialog
+      title="Give a coupon"
+      description={`The coupon appears when ${member.name} taps their card.`}
+      action={available.length ? "Give coupon" : ""}
+      close={close}
+      submit={async (form) => {
+        await api(`/coupons/${form.get("coupon_id")}/grants`, {
+          method: "POST",
+          body: { member_id: member.id },
+        });
+        toast.success("Coupon given.");
+        await saved();
+      }}
+    >
+      <LoadState request={request}>
+        {available.length ? (
+          <Field id="give-coupon" label="Coupon">
+            <Select name="coupon_id" defaultValue={available[0].id}>
+              <SelectTrigger id="give-coupon" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {available.map((row) => (
+                  <SelectItem key={row.id} value={row.id}>
+                    {row.name} ({row.code})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
+        ) : (
+          <Empty
+            title="No coupons to give"
+            text="Add an active coupon for chosen members in the Rewards section."
+          />
+        )}
+      </LoadState>
+    </FormDialog>
   );
 }
 
@@ -1487,7 +1887,7 @@ function MemberAction({ member, action, close, saved }) {
   );
 }
 
-function Members({ changed }) {
+function Members({ admin, changed }) {
   const [search, setSearch] = useState(""),
     [query, setQuery] = useState(""),
     [page, setPage] = useState(0),
@@ -1617,6 +2017,7 @@ function Members({ changed }) {
           <div className="p-4">
             {selected && config.data && (
               <MemberProfile
+                admin={admin}
                 member={selected}
                 program={config.data[0]}
                 rewards={config.data[1]}
@@ -1716,6 +2117,7 @@ function Rewards({ admin }) {
           </Card>
         )}
       </LoadState>
+      {admin && <Coupons />}
       {editing && (
         <RewardEditor
           reward={editing}
@@ -1825,6 +2227,11 @@ function RewardEditor({ reward, close, saved }) {
   );
 }
 
+const ACTIVITY = {
+  purchase: "Purchase",
+  redemption: "Redemption",
+  bonus: "Bonus",
+};
 function ActivityTable({ rows, compact = false }) {
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-white/70">
@@ -1851,10 +2258,12 @@ function ActivityTable({ rows, compact = false }) {
                   <p className="flex items-center gap-2">
                     {row.kind === "purchase" ? (
                       <ReceiptText size={14} className="text-primary" />
+                    ) : row.kind === "bonus" ? (
+                      <Coins size={14} className="text-primary" />
                     ) : (
                       <Gift size={14} className="text-[#9b7129]" />
                     )}
-                    {row.kind === "purchase" ? "Purchase" : "Redemption"}
+                    {ACTIVITY[row.kind]}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     {row.receipt || row.description}
@@ -1888,6 +2297,320 @@ function ActivityTable({ rows, compact = false }) {
     </div>
   );
 }
+const COUPON_KINDS = {
+  amount_off: "Amount off",
+  percent_off: "Percentage off",
+  free_item: "Free item",
+  bonus_points: "Bonus points",
+};
+const dayLabel = (value) =>
+  new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${value}T00:00:00Z`));
+function couponOffer(row) {
+  if (row.kind === "amount_off") return `${money(row.value)} off`;
+  if (row.kind === "percent_off")
+    return `${row.value}% off${row.max_discount_minor ? `, up to ${money(row.max_discount_minor)}` : ""}`;
+  if (row.kind === "bonus_points") return `${count(row.value)} bonus points`;
+  return "Free item";
+}
+function Coupons() {
+  const request = useLoad(() => api("/coupons"));
+  const [editing, setEditing] = useState(null);
+  return (
+    <section className="mt-10">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+        <h2>Coupons</h2>
+        <Button
+          variant="outline"
+          onClick={() =>
+            setEditing({
+              kind: "amount_off",
+              audience: "everyone",
+              max_uses_per_member: 1,
+              active: false,
+            })
+          }
+        >
+          <Plus />
+          Add coupon
+        </Button>
+      </div>
+      <LoadState request={request}>
+        {request.data && (
+          <Card>
+            <CardContent className="pt-2">
+              {request.data.length ? (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Coupon</TableHead>
+                      <TableHead>Who can use it</TableHead>
+                      <TableHead className="text-right">Used</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead className="text-right">Manage</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {request.data.map((row) => (
+                      <TableRow key={row.id}>
+                        <TableCell>
+                          <p className="font-medium">
+                            {row.name} ({row.code})
+                          </p>
+                          <p className="mt-1 text-sm text-muted-foreground">
+                            {[
+                              couponOffer(row),
+                              row.min_spend_minor &&
+                                `bills from ${money(row.min_spend_minor)}`,
+                              row.ends_on && `until ${dayLabel(row.ends_on)}`,
+                            ]
+                              .filter(Boolean)
+                              .join(", ")}
+                          </p>
+                        </TableCell>
+                        <TableCell>
+                          {row.audience === "everyone"
+                            ? "Everyone"
+                            : "Chosen members"}
+                        </TableCell>
+                        <TableCell className="numeric text-right">
+                          {count(row.uses)}
+                          {row.max_uses ? ` of ${count(row.max_uses)}` : ""}
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant={row.active ? "secondary" : "outline"}>
+                            {row.active ? "Active" : "Paused"}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setEditing(row)}
+                          >
+                            Edit
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              ) : (
+                <Empty
+                  title="No coupons yet"
+                  text="Add a coupon that staff can enter with a purchase."
+                />
+              )}
+            </CardContent>
+          </Card>
+        )}
+      </LoadState>
+      {editing && (
+        <CouponEditor
+          coupon={editing}
+          close={() => setEditing(null)}
+          saved={() => {
+            setEditing(null);
+            request.reload();
+          }}
+        />
+      )}
+    </section>
+  );
+}
+
+const decimal = (minor) => (minor ? String(minor / 100) : "");
+function readMoney(text, label) {
+  if (!text?.trim()) return null;
+  const minor = toMinor(text);
+  if (minor === null)
+    throw new Error(`${label}: enter an amount like 200 or 199.50.`);
+  return minor;
+}
+function readCount(text, label) {
+  if (!text?.trim()) return null;
+  if (!/^\d+$/.test(text.trim()))
+    throw new Error(`${label}: enter a whole number.`);
+  return Number(text);
+}
+function CouponEditor({ coupon, close, saved }) {
+  const [kind, setKind] = useState(coupon.kind),
+    [active, setActive] = useState(coupon.active);
+  const valueLabel = {
+    amount_off: "Amount off",
+    percent_off: "Percent off",
+    bonus_points: "Points to give",
+  }[kind];
+  async function submit(form) {
+    const read = kind === "amount_off" ? readMoney : readCount;
+    await api(`/coupons${coupon.id ? `/${coupon.id}` : ""}`, {
+      method: coupon.id ? "PUT" : "POST",
+      body: {
+        name: form.get("name"),
+        code: form.get("code"),
+        kind,
+        value: valueLabel ? (read(form.get("value"), valueLabel) ?? 0) : 0,
+        max_discount_minor: readMoney(
+          form.get("max_discount"),
+          "Maximum discount",
+        ),
+        min_spend_minor: readMoney(form.get("min_spend"), "Minimum bill") ?? 0,
+        audience: form.get("audience"),
+        starts_on: form.get("starts_on") || null,
+        ends_on: form.get("ends_on") || null,
+        max_uses_per_member: readCount(
+          form.get("max_uses_per_member"),
+          "Uses per member",
+        ),
+        max_uses: readCount(form.get("max_uses"), "Uses in total"),
+        active,
+      },
+    });
+    toast.success("Coupon saved.");
+    saved();
+  }
+  return (
+    <FormDialog
+      title={coupon.id ? "Edit coupon" : "Add a coupon"}
+      description="Staff enter the code with the full bill. Points are earned on the amount left to pay."
+      action="Save coupon"
+      close={close}
+      submit={submit}
+    >
+      <Field
+        id="coupon-name"
+        name="name"
+        label="Coupon name"
+        defaultValue={coupon.name}
+        required
+        maxLength={100}
+      />
+      <div className="grid grid-cols-2 gap-4">
+        <Field
+          id="coupon-code"
+          name="code"
+          label="Code"
+          defaultValue={coupon.code}
+          required
+          maxLength={32}
+          pattern="[A-Za-z0-9]{3,32}"
+          title="Use 3 to 32 letters and numbers."
+          autoComplete="off"
+          spellCheck={false}
+        />
+        <Field id="coupon-kind" label="Type">
+          <Select value={kind} onValueChange={setKind}>
+            <SelectTrigger id="coupon-kind" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {Object.entries(COUPON_KINDS).map(([value, label]) => (
+                <SelectItem key={value} value={value}>
+                  {label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+        {valueLabel && (
+          <Field
+            key={kind}
+            id="coupon-value"
+            name="value"
+            label={valueLabel}
+            inputMode="decimal"
+            defaultValue={
+              kind !== coupon.kind
+                ? ""
+                : kind === "amount_off"
+                  ? decimal(coupon.value)
+                  : coupon.value
+            }
+            required
+          />
+        )}
+        {kind === "percent_off" && (
+          <Field
+            id="coupon-max"
+            name="max_discount"
+            label="Maximum discount"
+            inputMode="decimal"
+            defaultValue={decimal(coupon.max_discount_minor)}
+            placeholder="No maximum"
+          />
+        )}
+        <Field
+          id="coupon-min"
+          name="min_spend"
+          label="Minimum bill"
+          inputMode="decimal"
+          defaultValue={decimal(coupon.min_spend_minor)}
+          placeholder="No minimum"
+        />
+        <Field id="coupon-audience" label="Who can use it">
+          <Select name="audience" defaultValue={coupon.audience}>
+            <SelectTrigger id="coupon-audience" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="everyone">Everyone</SelectItem>
+              <SelectItem value="selected">Chosen members</SelectItem>
+            </SelectContent>
+          </Select>
+        </Field>
+        <Field
+          id="coupon-member-uses"
+          name="max_uses_per_member"
+          label="Uses per member"
+          type="number"
+          min={1}
+          max={1000}
+          defaultValue={coupon.max_uses_per_member ?? ""}
+          placeholder="No limit"
+        />
+        <Field
+          id="coupon-uses"
+          name="max_uses"
+          label="Uses in total"
+          type="number"
+          min={1}
+          max={1000000}
+          defaultValue={coupon.max_uses ?? ""}
+          placeholder="No limit"
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <Field
+          id="coupon-start"
+          name="starts_on"
+          label="First day"
+          type="date"
+          defaultValue={coupon.starts_on ?? ""}
+        />
+        <Field
+          id="coupon-end"
+          name="ends_on"
+          label="Last day"
+          type="date"
+          defaultValue={coupon.ends_on ?? ""}
+        />
+      </div>
+      <div className="flex items-center justify-between">
+        <Label htmlFor="coupon-active">Active</Label>
+        <Switch
+          id="coupon-active"
+          checked={active}
+          onCheckedChange={setActive}
+        />
+      </div>
+    </FormDialog>
+  );
+}
+
 function ActivityPage() {
   const [page, setPage] = useState(0);
   const request = useLoad(
@@ -1898,7 +2621,7 @@ function ActivityPage() {
     <>
       <PageTitle
         title="Activity"
-        description="A record of purchases and redemptions. Ledger entries cannot be edited or deleted."
+        description="A record of purchases, bonuses, and redemptions. Ledger entries cannot be edited or deleted."
       >
         <Button
           variant="outline"
@@ -1947,6 +2670,7 @@ function Program() {
           />
         )}
       </LoadState>
+      <ExtraRules />
     </>
   );
 }
@@ -2082,6 +2806,339 @@ function ProgramForm({ program, saved }) {
         </form>
       </CardContent>
     </Card>
+  );
+}
+
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const times = (percent) => `${percent / 100}x points`;
+const plural = (value, word) => `${count(value)} ${word}${value === 1 ? "" : "s"}`;
+/* Each rule type: its help text, its fields, and how a saved rule reads. */
+const RULES = {
+  welcome: {
+    label: "Welcome bonus",
+    help: "Points when a new member joins.",
+    fields: [["points", "Points on joining", "count"]],
+    summary: (c) => `${plural(c.points, "point")} on joining`,
+  },
+  milestone: {
+    label: "Visit milestone",
+    help: "Points on every nth qualifying purchase.",
+    fields: [
+      ["every_visits", "Every how many purchases", "count", { min: 2, max: 1000 }],
+      ["points", "Points to give", "count"],
+    ],
+    summary: (c) =>
+      `${plural(c.points, "point")} every ${count(c.every_visits)} purchases`,
+  },
+  limit: {
+    label: "Minimum spend or daily cap",
+    help: "A purchase outside the limits is recorded, but it earns nothing. Set one limit or both.",
+    fields: [
+      ["min_spend_minor", "Minimum spend", "money", { empty: 0 }],
+      [
+        "max_per_day",
+        "Earning purchases a day",
+        "count",
+        { empty: null, max: 100 },
+      ],
+    ],
+    summary: (c) =>
+      [
+        c.min_spend_minor && `Purchases from ${money(c.min_spend_minor)}`,
+        c.max_per_day && `${plural(c.max_per_day, "earning purchase")} a day`,
+      ]
+        .filter(Boolean)
+        .join(", "),
+  },
+  hours: {
+    label: "Quiet hours",
+    help: "Multiply points on chosen days, between two times.",
+    fields: [
+      ["days", "Days", "days"],
+      ["start", "From", "time"],
+      ["end", "Until", "time"],
+      ["multiplier_percent", "Multiply points by", "multiplier"],
+    ],
+    summary: (c) =>
+      `${times(c.multiplier_percent)}, ${c.days.map((day) => WEEKDAYS[day]).join(", ")}, ${c.start} to ${c.end}`,
+  },
+  birthday: {
+    label: "Birthday bonus",
+    help: "Multiply points near a birthday. Three days before and after makes a week.",
+    fields: [
+      ["days_either_side", "Days before and after", "count", { min: 0, max: 30 }],
+      ["multiplier_percent", "Multiply points by", "multiplier"],
+    ],
+    summary: (c) =>
+      `${times(c.multiplier_percent)} within ${plural(c.days_either_side, "day")} of a birthday`,
+  },
+  referral: {
+    label: "Referral",
+    help: "Points for both members, once, after the new member’s first qualifying purchase.",
+    fields: [
+      ["referrer_points", "Points for the referrer", "count", { min: 0 }],
+      ["member_points", "Points for the new member", "count", { min: 0 }],
+    ],
+    summary: (c) =>
+      `${plural(c.referrer_points, "point")} for the referrer, ${count(c.member_points)} for the new member`,
+  },
+  tier: {
+    label: "Tier",
+    help: "Multiply points after enough purchases or spend in a recent period. Add one rule for each tier.",
+    fields: [
+      ["qualify_by", "Qualify by", "qualify"],
+      ["threshold", "Amount needed", "threshold"],
+      ["period_days", "Period in days", "count", { max: 730 }],
+      ["multiplier_percent", "Multiply points by", "multiplier"],
+    ],
+    summary: (c) =>
+      `${times(c.multiplier_percent)} after ${c.qualify_by === "spend" ? `${money(c.threshold)} spent` : plural(c.threshold, "purchase")} in ${plural(c.period_days, "day")}`,
+  },
+  item: {
+    label: "Item bonus",
+    help: "Staff enter the quantity with the purchase. Name the rule after the item.",
+    fields: [["points", "Points for each item", "count"]],
+    summary: (c) => `${plural(c.points, "point")} for each one`,
+  },
+};
+function ExtraRules() {
+  const request = useLoad(() => api("/rules"));
+  const [editing, setEditing] = useState(null);
+  return (
+    <section className="mt-10 max-w-3xl">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+        <h2>Extra rules</h2>
+        <Button variant="outline" onClick={() => setEditing({})}>
+          <Plus />
+          Add rule
+        </Button>
+      </div>
+      <LoadState request={request}>
+        {request.data && (
+          <Card>
+            <CardHeader>
+              <CardDescription>
+                Limits apply first. When several multipliers match, the member
+                gets the best one. Bonuses add up.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {request.data.length ? (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Rule</TableHead>
+                      <TableHead>Status</TableHead>
+                      <TableHead className="text-right">Manage</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {request.data.map((row) => (
+                      <TableRow key={row.id}>
+                        <TableCell className="whitespace-normal">
+                          <p className="font-medium">{row.name}</p>
+                          <p className="mt-1 text-sm text-muted-foreground">
+                            {RULES[row.config.kind].summary(row.config)}
+                          </p>
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant={row.active ? "secondary" : "outline"}>
+                            {row.active ? "Active" : "Paused"}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setEditing(row)}
+                          >
+                            Edit
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              ) : (
+                <Empty
+                  title="No extra rules yet"
+                  text="Members earn with the program above."
+                />
+              )}
+            </CardContent>
+          </Card>
+        )}
+      </LoadState>
+      {editing && (
+        <RuleEditor
+          rule={editing}
+          close={() => setEditing(null)}
+          saved={() => {
+            setEditing(null);
+            request.reload();
+          }}
+        />
+      )}
+    </section>
+  );
+}
+function RuleEditor({ rule, close, saved }) {
+  const config = rule.config || {};
+  const [kind, setKind] = useState(config.kind || "welcome"),
+    [active, setActive] = useState(rule.active || false),
+    [days, setDays] = useState((config.days || []).map(String)),
+    [qualifyBy, setQualifyBy] = useState(config.qualify_by || "visits");
+  const type = RULES[kind];
+  function read(form, [name, label, control, options = {}]) {
+    if (control === "days") {
+      if (!days.length) throw new Error("Choose at least one day.");
+      return days.map(Number);
+    }
+    if (control === "qualify") return qualifyBy;
+    const text = form.get(name);
+    if (control === "time") return text;
+    if (control === "multiplier") return Math.round(Number(text) * 100);
+    const isMoney =
+      control === "money" || (control === "threshold" && qualifyBy === "spend");
+    return (isMoney ? readMoney : readCount)(text, label) ?? options.empty;
+  }
+  async function submit(form) {
+    await api(`/rules${rule.id ? `/${rule.id}` : ""}`, {
+      method: rule.id ? "PUT" : "POST",
+      body: {
+        name: form.get("name"),
+        active,
+        config: {
+          kind,
+          ...Object.fromEntries(
+            type.fields.map((field) => [field[0], read(form, field)]),
+          ),
+        },
+      },
+    });
+    toast.success("Rule saved.");
+    saved();
+  }
+  function control([name, label, control, options = {}]) {
+    const id = `rule-${name}`;
+    const value = config[name];
+    if (control === "days")
+      return (
+        <div key={name} className="col-span-2 space-y-2">
+          <Label>{label}</Label>
+          <ToggleGroup
+            type="multiple"
+            variant="outline"
+            value={days}
+            onValueChange={setDays}
+            aria-label={label}
+            className="w-full"
+          >
+            {WEEKDAYS.map((day, index) => (
+              <ToggleGroupItem
+                key={day}
+                value={String(index)}
+                className="flex-1 px-1"
+              >
+                {day}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </div>
+      );
+    if (control === "qualify")
+      return (
+        <Field key={name} id={id} label={label}>
+          <Select value={qualifyBy} onValueChange={setQualifyBy}>
+            <SelectTrigger id={id} className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="visits">Purchases</SelectItem>
+              <SelectItem value="spend">Amount spent</SelectItem>
+            </SelectContent>
+          </Select>
+        </Field>
+      );
+    const isMoney =
+      control === "money" || (control === "threshold" && qualifyBy === "spend");
+    const input = isMoney
+      ? { inputMode: "decimal", defaultValue: decimal(value) }
+      : control === "time"
+        ? { type: "time", defaultValue: value }
+        : control === "multiplier"
+          ? {
+              type: "number",
+              min: 1.01,
+              max: 10,
+              step: 0.01,
+              placeholder: "2",
+              defaultValue: value && value / 100,
+            }
+          : {
+              type: "number",
+              min: options.min ?? 1,
+              max: options.max ?? 100000,
+              step: 1,
+              defaultValue: value ?? "",
+            };
+    return (
+      <Field
+        key={`${name}-${control === "threshold" ? qualifyBy : ""}`}
+        id={id}
+        name={name}
+        label={
+          control === "threshold" && qualifyBy === "visits"
+            ? "Purchases needed"
+            : label
+        }
+        required={!("empty" in options)}
+        placeholder={"empty" in options ? "No limit" : undefined}
+        {...input}
+      />
+    );
+  }
+  return (
+    <FormDialog
+      title={rule.id ? "Edit rule" : "Add a rule"}
+      description={type.help}
+      action="Save rule"
+      close={close}
+      submit={submit}
+    >
+      {!rule.id && (
+        <Field id="rule-kind" label="Type">
+          <Select value={kind} onValueChange={setKind}>
+            <SelectTrigger id="rule-kind" className="w-full">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {Object.entries(RULES).map(([value, { label }]) => (
+                <SelectItem key={value} value={value}>
+                  {label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+      )}
+      <Field
+        key={kind}
+        id="rule-name"
+        name="name"
+        label="Rule name"
+        defaultValue={rule.name ?? (kind === "item" ? "" : type.label)}
+        required
+        maxLength={100}
+      />
+      <div key={`${kind}-fields`} className="grid grid-cols-2 gap-4">
+        {type.fields.map(control)}
+      </div>
+      <div className="flex items-center justify-between">
+        <Label htmlFor="rule-active">Active</Label>
+        <Switch id="rule-active" checked={active} onCheckedChange={setActive} />
+      </div>
+    </FormDialog>
   );
 }
 

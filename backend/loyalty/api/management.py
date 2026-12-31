@@ -128,10 +128,10 @@ def analytics(
             select(func.count(Card.identifier)).where(Card.active.is_(True))
         )
         or 0,
-        "outstanding_points": db.scalar(
-            select(func.coalesce(func.sum(Member.balance), 0))
-        )
-        or 0,
+        # PostgreSQL returns the sum of a BIGINT column as a decimal.
+        "outstanding_points": int(
+            db.scalar(select(func.coalesce(func.sum(Member.balance), 0))) or 0
+        ),
         "top_members": [
             {"id": key, "name": names.get(key, "Member"), **values}
             for key, values in sorted(

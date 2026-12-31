@@ -2,13 +2,23 @@
 
 from datetime import UTC, datetime, time, timedelta
 from random import Random
+from typing import Any
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from loyalty.models import Card, Member, Program, Reward, Staff, Transaction
+from loyalty.models import (
+    Card,
+    Coupon,
+    EarningRule,
+    Member,
+    Program,
+    Reward,
+    Staff,
+    Transaction,
+)
 from loyalty.security import hash_password
 
 # Two full 90-day reports, so every period has an earlier one to compare with.
@@ -67,6 +77,33 @@ def seed_demo(db: Session, timezone: str) -> None:
         ),
     ]
     db.add_all(rewards)
+    rules: list[tuple[str, dict[str, Any]]] = [
+        ("Welcome to the club", {"kind": "welcome", "points": 20}),
+        ("Every tenth visit", {"kind": "milestone", "every_visits": 10, "points": 50}),
+        ("Pour-over", {"kind": "item", "points": 5}),
+        (
+            "Slow afternoons",
+            {
+                "kind": "hours",
+                "days": [0, 1, 2, 3, 4],
+                "start": "15:00",
+                "end": "18:00",
+                "multiplier_percent": 200,
+            },
+        ),
+    ]
+    db.add_all(EarningRule(name=name, active=True, config=config) for name, config in rules)
+    db.add(
+        Coupon(
+            code="HELLO10",
+            name="Ten percent hello",
+            kind="percent_off",
+            value=10,
+            max_discount_minor=10_000,
+            max_uses_per_member=1,
+            active=True,
+        )
+    )
     db.flush()
     seed_history(db, staff, rewards, timezone)
     db.commit()

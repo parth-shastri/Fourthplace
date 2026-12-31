@@ -4,6 +4,7 @@ import secrets
 import time
 from collections.abc import Iterator
 from typing import Annotated
+from zoneinfo import ZoneInfo
 
 from fastapi import Depends, HTTPException, Request
 from sqlalchemy.orm import Session
@@ -20,6 +21,13 @@ def get_db(request: Request) -> Iterator[Session]:
 
 
 Database = Annotated[Session, Depends(get_db)]
+
+
+def get_zone(request: Request) -> ZoneInfo:
+    return ZoneInfo(request.app.state.settings.timezone)
+
+
+BusinessZone = Annotated[ZoneInfo, Depends(get_zone)]
 
 
 def get_session(request: Request, db: Database) -> StaffSession:

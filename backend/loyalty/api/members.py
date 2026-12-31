@@ -1,18 +1,23 @@
 """Card lookup, enrollment and member transactions."""
 
+from datetime import datetime
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Query
 from sqlalchemy import or_, select
 
 from loyalty import service
-from loyalty.api.dependencies import CurrentStaff, Database
+from loyalty.api.dependencies import BusinessZone, CurrentStaff, Database
 from loyalty.models import Card, Member
 from loyalty.schemas import (
+    BirthdayInput,
     CardInput,
     MemberInput,
     MemberOutput,
     PurchaseInput,
+    PurchaseOutput,
+    QuoteInput,
+    QuoteOutput,
     RedemptionInput,
     TransactionOutput,
 )
@@ -39,22 +44,28 @@ def list_members(
 
 @router.post("", status_code=201, response_model=MemberOutput)
 def register(data: MemberInput, db: Database, staff: CurrentStaff) -> Member:
-    return service.register_member(db, data)
+    return service.register_member(db, staff, data)
 
 
 @router.get("/card/{identifier}")
-def lookup_card(identifier: str, db: Database, staff: CurrentStaff) -> dict[str, Any]:
+def lookup_card(
+    identifier: str, db: Database, staff: CurrentStaff, zone: BusinessZone
+) -> dict[str, Any]:
     card = db.get(Card, identifier)
     if card is None:
         raise service.LoyaltyError("This card has not been registered", 404)
     if not card.active:
         raise service.LoyaltyError("This card has been retired. Ask for the replacement card.", 410)
-    return service.member_details(db, service.get_member(db, card.member_id))
+    member = service.get_member(db, card.member_id)
+    return service.member_details(db, member, datetime.now(zone).date())
 
 
 @router.get("/{member_id}")
-def member_profile(member_id: str, db: Database, staff: CurrentStaff) -> dict[str, Any]:
-    return service.member_details(db, service.get_member(db, member_id))
+def member_profile(
+    member_id: str, db: Database, staff: CurrentStaff, zone: BusinessZone
+) -> dict[str, Any]:
+    member = service.get_member(db, member_id)
+    return service.member_details(db, member, datetime.now(zone).date())
 
 
 @router.get("/{member_id}/activity")
@@ -74,9 +85,24 @@ def change_card(member_id: str, data: CardInput, db: Database, staff: CurrentSta
     service.replace_card(db, service.get_member(db, member_id), data.identifier)
 
 
-@router.post("/{member_id}/purchases", response_model=TransactionOutput)
-def purchase(member_id: str, data: PurchaseInput, db: Database, staff: CurrentStaff) -> Any:
-    return service.record_purchase(db, member_id, staff, data)
+@router.put("/{member_id}/birthday", status_code=204)
+def change_birthday(member_id: str, data: BirthdayInput, db: Database, staff: CurrentStaff) -> None:
+    service.get_member(db, member_id).birthday = data.birthday
+    db.commit()
+
+
+@router.post("/{member_id}/quote", response_model=QuoteOutput)
+def quote(
+    member_id: str, data: QuoteInput, db: Database, staff: CurrentStaff, zone: BusinessZone
+) -> Any:
+    return service.quote_purchase(db, member_id, data, zone)
+
+
+@router.post("/{member_id}/purchases", response_model=PurchaseOutput)
+def purchase(
+    member_id: str, data: PurchaseInput, db: Database, staff: CurrentStaff, zone: BusinessZone
+) -> Any:
+    return service.purchase_result(db, service.record_purchase(db, member_id, staff, data, zone))
 
 
 @router.post("/{member_id}/redemptions", response_model=TransactionOutput)

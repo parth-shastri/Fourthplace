@@ -2,19 +2,17 @@
 
 from datetime import UTC, datetime, time, timedelta
 from typing import Annotated, Any
-from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter, Query, Request
+from fastapi import APIRouter, Query
 
 from loyalty import service
-from loyalty.api.dependencies import CurrentStaff, Database
+from loyalty.api.dependencies import BusinessZone, CurrentStaff, Database
 
 router = APIRouter(prefix="/api", tags=["Activity"])
 
 
 @router.get("/dashboard")
-def overview(request: Request, db: Database, staff: CurrentStaff) -> dict[str, Any]:
-    zone = ZoneInfo(request.app.state.settings.timezone)
+def overview(db: Database, staff: CurrentStaff, zone: BusinessZone) -> dict[str, Any]:
     today = datetime.now(zone).date()
     start = datetime.combine(today, time.min, tzinfo=zone).astimezone(UTC)
     end = datetime.combine(today + timedelta(days=1), time.min, tzinfo=zone).astimezone(UTC)
