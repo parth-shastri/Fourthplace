@@ -126,7 +126,9 @@ Use HTTPS and `LOYALTY_COOKIE_SECURE=true` in production. Set `LOYALTY_ALLOWED_H
 
 Vercel serves the website. Render runs the backend, which includes the loyalty service. Vercel forwards `/api`, `/loyalty-api`, and `/uploads` to Render, so the browser uses one address. The staff cookie and the origin check need this.
 
-Set `BACKEND_URL` on Vercel to select the backend. Without it, `frontend/vercel.mjs` uses the live backend.
+Set `BACKEND_URL` on Vercel to select the backend. Without it, `frontend/vercel.mjs` uses the old live backend.
+
+The website uses `www.fourthplace.cafe`. On Vercel, redirect `fourthplace.cafe` to it. Every other address sends a `noindex` header, so search engines ignore it.
 
 Set these values on Render for the live loyalty service:
 
@@ -143,9 +145,45 @@ The loyalty service uses the PostgreSQL server in `DATABASE_URL` when `LOYALTY_D
 
 The server creates the first administrator when there are no staff accounts. Later changes to these two values do not change the account.
 
-`render.yaml` describes a separate preview backend. It uses real staff accounts and a free PostgreSQL database. Render expires that database 30 days after creation. Do not enter real customers there.
+`render.yaml` describes the backend for the Vercel website. It uses real staff accounts and a PostgreSQL database on Supabase.
 
 The free preview server stops after 15 minutes without visitors. The first request then fails while the server starts. `frontend/src/lib/server.js` waits for the server, and then sends a read again. It sends a change only once, so a purchase cannot repeat.
+
+### Database
+
+Supabase hosts the database and the uploaded images. Its free plan pauses a project after a week without activity. If that occurs, select **Resume project** in the Supabase dashboard.
+
+1. Create a Supabase project in the **Southeast Asia (Singapore)** region. Use only letters and digits in the database password.
+2. Under **Integrations > Data API**, set **Enable Data API** to off. The website does not use this API.
+3. Under **Storage**, create a public bucket with the name `fourthplace-uploads`.
+4. Select **Connect**, then copy the **Session pooler** address. It uses port `5432`. Render cannot use the direct address, because that address needs IPv6.
+5. Add `?sslmode=require` to the end of the address.
+6. On Render, set `DATABASE_URL` to this address.
+7. On Render, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. This key gives full access to the project, so set it only on Render.
+8. On Render, delete `LOYALTY_DATABASE_URL`. If you keep it, loyalty continues to use the old database.
+9. Deploy the backend.
+
+The first startup creates the tables, the menu, and the two administrators. It does not copy data from an earlier database.
+
+Each startup also enables row level security on the website tables. The public keys of Supabase then cannot read them, even if the Data API is on.
+
+The free plan accepts 15 connections through the session pooler. `POSTGRES_POOL` in `backend/loyalty/db.py` keeps one server at six connections. Two servers overlap during a deployment.
+
+### Backups
+
+The free plan has no backups. Save a copy each day on a private computer. Do not store a backup in this public repository or in its GitHub Actions. A backup contains customer data.
+
+The script needs `pg_dump` 17 or later. It saves the database, but not the uploaded images.
+
+```sh
+BACKUP_DATABASE_URL='the session pooler address' scripts/backup-database.sh ~/FourthPlaceBackups
+```
+
+The script deletes its own backups after 30 days. To restore a backup, create a new Supabase project and use its address. Restore before the backend starts with that project.
+
+```sh
+pg_restore --clean --if-exists --no-owner --no-privileges --exit-on-error --dbname='the new address' ~/FourthPlaceBackups/FILE.dump
+```
 
 ## Checks
 

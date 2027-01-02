@@ -9,15 +9,14 @@ const forward = (path) => ({
   destination: `${backend}/${path}/:path*`,
 });
 
-// Only a preview sets its own backend. Keep previews out of search results.
-const headers = process.env.BACKEND_URL
-  ? [
-      {
-        source: "/(.*)",
-        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
-      },
-    ]
-  : [];
+// Search results show only the public address, not the vercel.app addresses.
+const headers = [
+  {
+    source: "/(.*)",
+    missing: [{ type: "host", value: "www.fourthplace.cafe" }],
+    headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+  },
+];
 
 export const config = {
   headers,

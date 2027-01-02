@@ -1,5 +1,6 @@
 import logging
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 
 from apscheduler.schedulers.background import BackgroundScheduler
@@ -13,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 
 from auth import hash_password
 from config import get_settings
-from database import Base, SessionLocal, engine, ensure_schema
+from database import Base, SessionLocal, engine, ensure_schema, protect_tables
 from limiter import limiter
 from models import Admin
 from routers import admin, auth as auth_router, customers, feedback, menu, offers, public, spinwheel
@@ -42,6 +43,19 @@ def scheduled_jobs():
         logger.exception("Scheduled job failed")
     finally:
         db.close()
+
+
+def schedule_jobs():
+    # Run once immediately. A free server can stop before the first interval ends.
+    scheduler.add_job(
+        scheduled_jobs,
+        "interval",
+        minutes=15,
+        id="fourthplace-jobs",
+        next_run_time=datetime.now(UTC),
+        misfire_grace_time=None,
+        replace_existing=True,
+    )
 
 
 # Create the website administrator from the configured credentials.
@@ -73,11 +87,12 @@ def ensure_admin_exists():
 async def lifespan(_app: FastAPI):
     Base.metadata.create_all(bind=engine)
     ensure_schema()
+    protect_tables()
     with SessionLocal() as db:
         import_catalogue(db)
     ensure_admin_exists()
     if settings.enable_scheduled_jobs:
-        scheduler.add_job(scheduled_jobs, "interval", minutes=15, id="fourthplace-jobs", replace_existing=True)
+        schedule_jobs()
         scheduler.start()
     async with loyalty_app.router.lifespan_context(loyalty_app):
         yield

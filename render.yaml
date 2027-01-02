@@ -1,13 +1,6 @@
-# A separate preview backend. The live backend does not use this file.
-# The free database expires 30 days after creation. Use test members only.
-# Set the four "sync: false" values in the Render dashboard.
-databases:
-  - name: fourthplace-preview-db
-    plan: free
-    region: singapore
-    databaseName: fourthplace_preview
-    ipAllowList: []
-
+# The backend for the Vercel website. The old live backend does not use this file.
+# Supabase hosts the database and the uploaded images. See "Database" in README.md.
+# Set the "sync: false" values in the Render dashboard.
 services:
   - type: web
     name: fourthplace-preview
@@ -25,19 +18,20 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_ORIGIN
-        value: https://fourthplace-preview.vercel.app
+        value: https://www.fourthplace.cafe
+      # Set this to "true" after you set the email values.
       - key: ENABLE_SCHEDULED_JOBS
         value: "false"
       - key: LOYALTY_DEMO_MODE
         value: "false"
+      # The website and loyalty share this database. Use the session pooler address.
       - key: DATABASE_URL
-        fromDatabase:
-          name: fourthplace-preview-db
-          property: connectionString
-      - key: LOYALTY_DATABASE_URL
-        fromDatabase:
-          name: fourthplace-preview-db
-          property: connectionString
+        sync: false
+      # Render deletes local files on each restart, so images need Supabase Storage.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
       - key: LOYALTY_ADMIN_USERNAME
         sync: false
       - key: LOYALTY_ADMIN_PASSWORD
@@ -51,4 +45,4 @@ services:
       - key: LOYALTY_ALLOWED_HOSTS
         value: '["fourthplace-preview.onrender.com"]'
       - key: LOYALTY_ALLOWED_ORIGINS
-        value: '["https://fourthplace-preview.vercel.app"]'
+        value: '["https://www.fourthplace.cafe", "https://fourthplace-preview.vercel.app"]'
